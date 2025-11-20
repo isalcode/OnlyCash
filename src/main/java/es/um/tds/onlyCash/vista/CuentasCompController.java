@@ -1,4 +1,4 @@
-package es.um.tds.cuentaConmigo.vista;
+package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
 import es.um.tds.App;

@@ -5,7 +5,7 @@ module es.um.tds.cuentaConmigo {
 	requires javafx.base;
 
     opens es.um.tds to javafx.fxml;
-    opens es.um.tds.cuentaConmigo.vista;
+    opens es.um.tds.onlyCash.vista;
     exports es.um.tds;
-    exports es.um.tds.cuentaConmigo.vista;
+    exports es.um.tds.onlyCash.vista;
 }

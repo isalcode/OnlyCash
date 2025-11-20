@@ -1,4 +1,4 @@
-package es.um.tds.cuentaConmigo.vista;
+package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -8,8 +8,8 @@ import es.um.tds.App;
 import java.util.LinkedList;
 import java.util.List;
 
-import es.um.tds.cuentaConmigo.controlador.ControladorDeModelo;
-import es.um.tds.cuentaConmigo.modelo.Gasto;
+import es.um.tds.onlyCash.controlador.ControladorDeModelo;
+import es.um.tds.onlyCash.modelo.Gasto;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

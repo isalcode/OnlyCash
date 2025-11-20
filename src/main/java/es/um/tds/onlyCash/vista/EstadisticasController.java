@@ -1,12 +1,12 @@
-package es.um.tds.cuentaConmigo.vista;
+package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.*;
 
 import es.um.tds.App;
-import es.um.tds.cuentaConmigo.controlador.ControladorDeModelo;
-import es.um.tds.cuentaConmigo.modelo.Gasto;
+import es.um.tds.onlyCash.controlador.ControladorDeModelo;
+import es.um.tds.onlyCash.modelo.Gasto;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;

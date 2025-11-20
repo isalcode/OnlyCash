@@ -1,4 +1,4 @@
-package es.um.tds.cuentaConmigo.controlador;
+package es.um.tds.onlyCash.controlador;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -6,16 +6,16 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import es.um.tds.cuentaConmigo.modelo.Categoria;
-import es.um.tds.cuentaConmigo.modelo.FactoriaCategorias;
-import es.um.tds.cuentaConmigo.modelo.FactoriaGastos;
-import es.um.tds.cuentaConmigo.modelo.FactoriaLimites;
-import es.um.tds.cuentaConmigo.modelo.Gasto;
-import es.um.tds.cuentaConmigo.modelo.Limite;
-import es.um.tds.cuentaConmigo.modelo.RepositorioCategorias;
-import es.um.tds.cuentaConmigo.modelo.RepositorioGastos;
-import es.um.tds.cuentaConmigo.modelo.RepositorioLimites;
-import es.um.tds.cuentaConmigo.modelo.TipoLimite;
+import es.um.tds.onlyCash.modelo.Categoria;
+import es.um.tds.onlyCash.modelo.FactoriaCategorias;
+import es.um.tds.onlyCash.modelo.FactoriaGastos;
+import es.um.tds.onlyCash.modelo.FactoriaLimites;
+import es.um.tds.onlyCash.modelo.Gasto;
+import es.um.tds.onlyCash.modelo.Limite;
+import es.um.tds.onlyCash.modelo.RepositorioCategorias;
+import es.um.tds.onlyCash.modelo.RepositorioGastos;
+import es.um.tds.onlyCash.modelo.RepositorioLimites;
+import es.um.tds.onlyCash.modelo.TipoLimite;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 

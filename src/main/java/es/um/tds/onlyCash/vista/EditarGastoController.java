@@ -1,8 +1,8 @@
-package es.um.tds.cuentaConmigo.vista;
+package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
 
-import es.um.tds.cuentaConmigo.modelo.Gasto;
+import es.um.tds.onlyCash.modelo.Gasto;
 import javafx.fxml.*;
 import javafx.scene.control.*;
 

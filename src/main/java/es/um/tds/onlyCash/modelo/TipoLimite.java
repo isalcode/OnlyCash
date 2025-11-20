@@ -1,4 +1,4 @@
-package es.um.tds.cuentaConmigo.modelo;
+package es.um.tds.onlyCash.modelo;
 
 public enum TipoLimite {
 	
