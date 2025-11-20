@@ -22,6 +22,13 @@ public class RepositorioGastos {
             .findFirst()
             .orElse(null);
     }
+    
+    public static void editarGasto(int id, String descripcion, Categoria categoria, double cantidad) {
+		Gasto gasto = buscarGastoPorId(id);
+		gasto.setDescripcion(descripcion);
+		gasto.setCategoria(categoria);
+		gasto.setCantidad(cantidad);
+	}
 
     public static void eliminarGasto(int id) {
         gastos.removeIf(g -> g.getId() == id);

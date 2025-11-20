@@ -32,6 +32,10 @@ public class ControladorDeModelo {
 	}
 	
 	//Método para editar gasto
+	public void editarGasto(int id, String descripcion, String nombreCategoria, double cantidad) {
+		Categoria categoria = new Categoria(nombreCategoria);
+		RepositorioGastos.editarGasto(id, descripcion, categoria, cantidad);
+	}
 	
 	//Método para borrar gasto
 	public void borrarGasto(int idGasto) {

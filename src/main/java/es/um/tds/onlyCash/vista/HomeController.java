@@ -2,19 +2,27 @@ package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-
-import es.um.tds.App;
 import java.util.LinkedList;
 import java.util.List;
 
+import es.um.tds.App;
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Gasto;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
-import javafx.scene.control.*;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -22,6 +30,8 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import javafx.util.StringConverter;
 
 public class HomeController {
@@ -236,6 +246,10 @@ public class HomeController {
                 numResultados.setText(gastosFiltrados.size() + " resultados");
                 mostrarResultados(gastosFiltrados);
             });
+            
+            editarBtn.setOnAction(e -> {
+            	abrirVentanaEdicion(g);
+            });
 
             // --- HBox para botones ---
             HBox botonesBox = new HBox(10);
@@ -440,6 +454,29 @@ public class HomeController {
     	
     }
     
+    
+    public void abrirVentanaEdicion(Gasto gastoSeleccionado) {	
+        try {
+        	FXMLLoader loader = new FXMLLoader(getClass().getResource("/es/um/tds/editarGasto.fxml"));
+            Parent root = loader.load();
+
+            // --- AQUÍ ESTÁ LA CLAVE ---
+            // Obtenemos el controlador de la vista que acabamos de cargar
+            EditarGastoController editGastoController = loader.getController();
+            
+            // Pasamos los datos y la referencia al padre ANTES de mostrar la ventana
+            editGastoController.initData(gastoSeleccionado, this.controlador);
+
+            // Mostramos la ventana
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL); // Bloquea la ventana anterior
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
     
     
     
