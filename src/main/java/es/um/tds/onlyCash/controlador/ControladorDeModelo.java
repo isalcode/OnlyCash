@@ -7,9 +7,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import es.um.tds.onlyCash.modelo.Categoria;
-import es.um.tds.onlyCash.modelo.FactoriaCategorias;
 import es.um.tds.onlyCash.modelo.FactoriaGastos;
-import es.um.tds.onlyCash.modelo.FactoriaLimites;
 import es.um.tds.onlyCash.modelo.Gasto;
 import es.um.tds.onlyCash.modelo.Limite;
 import es.um.tds.onlyCash.modelo.RepositorioCategorias;
@@ -27,8 +25,8 @@ public class ControladorDeModelo {
 	//Método para añadir gasto
 	public void addGasto(String descripcion, String nombreCategoria, double cantidad) {
 		
-		Categoria categoria = FactoriaCategorias.crearCategoria(nombreCategoria);
-		Gasto gasto = FactoriaGastos.crearGasto(descripcion, categoria, cantidad);
+		Categoria categoria = new Categoria(nombreCategoria);
+		Gasto gasto = new Gasto(descripcion, categoria, cantidad);
 		RepositorioGastos.guardarGasto(gasto);
 		
 	}
@@ -42,14 +40,14 @@ public class ControladorDeModelo {
 	
 	//Método para crear nuevas categorias
 	public void addNuevaCategoria(String nombreCategoria) {
-		Categoria categoria = FactoriaCategorias.crearCategoria(nombreCategoria);
+		Categoria categoria = new Categoria(nombreCategoria);
 		RepositorioCategorias.guardarCategoria(categoria);
 	}
 	
 	//Filtrar 
 	public List<Gasto> filtrarGastos(List<String> listaCategorias, List<String> listaMeses) {
 		if(!listaCategorias.isEmpty()) {
-			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> FactoriaCategorias.crearCategoria(nombre)).collect(Collectors.toList());
+			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> new Categoria(nombre)).collect(Collectors.toList());
 			if(listaMeses.isEmpty()) {
 				return RepositorioGastos.filtrarGastosCategoria(listaCat);
 			} else {
@@ -66,7 +64,7 @@ public class ControladorDeModelo {
 		if(listaCategorias.isEmpty()) {
 			return RepositorioGastos.filtrarGastosPorIntervalo(fecha1, fecha2);
 		} else {
-			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> FactoriaCategorias.crearCategoria(nombre)).collect(Collectors.toList());
+			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> new Categoria(nombre)).collect(Collectors.toList());
 			return RepositorioGastos.filtrarGastosIntervaloCategorias(fecha1, fecha2, listaCat);
 		}
 	}
@@ -87,8 +85,8 @@ public class ControladorDeModelo {
 			}
 		}
 		
-		Categoria categoria = FactoriaCategorias.crearCategoria(nombreCategoria);
-		Limite limite = FactoriaLimites.crearLimite(cantidad, tipoLim, categoria);
+		Categoria categoria = new Categoria(nombreCategoria);
+		Limite limite = new Limite(cantidad, tipoLim, categoria);
 		RepositorioLimites.guardarLimite(limite);
 		System.out.println("Limite nuevo: " + cantidad + " | " + tipoLim + " | " + categoria);
 	}
