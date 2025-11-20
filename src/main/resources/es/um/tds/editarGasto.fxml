@@ -38,8 +38,9 @@
             <TextField fx:id="descripcionEdit" styleClass="Input" />
          </children>
       </FlowPane>
-      <FlowPane alignment="CENTER" prefHeight="200.0" prefWidth="200.0" styleClass="centerPane" GridPane.columnIndex="1" GridPane.rowIndex="1">
+      <FlowPane alignment="CENTER" orientation="VERTICAL" prefHeight="200.0" prefWidth="200.0" styleClass="centerPane" GridPane.columnIndex="1" GridPane.rowIndex="1">
          <children>
+            <Label fx:id="errorEditarGasto" styleClass="errorTexto" />
             <Button fx:id="guardarBtn" mnemonicParsing="false" prefHeight="50.0" prefWidth="200.0" styleClass="CommonButton" text="Guardar">
                <font>
                   <Font size="24.0" />

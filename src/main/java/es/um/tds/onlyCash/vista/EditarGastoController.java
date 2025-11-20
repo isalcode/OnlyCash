@@ -19,6 +19,9 @@ public class EditarGastoController {
 	private TextField cantidadEdit;
 	
 	@FXML
+	private Label errorEditarGasto;
+	
+	@FXML
 	private TextField descripcionEdit;
 	
 	@FXML
@@ -29,11 +32,36 @@ public class EditarGastoController {
 	
 	@FXML
     public void initialize() {
+		errorEditarGasto.setText("");
 		categoriaEdit.getItems().addAll("Trasnporte", "Alimentación", "Entretenimiento");
 		
 		
 		guardarBtn.setOnAction(e -> {
-			controlador.editarGasto(this.gasto.getId(), descripcionEdit.getText(), categoriaEdit.getValue(), Double.parseDouble(cantidadEdit.getText()));
+			
+			String cantidad = cantidadEdit.getText().trim();
+	        String descripcion = descripcionEdit.getText().trim();
+			
+			if (cantidad.isEmpty() || descripcion.isEmpty()) {
+	            errorEditarGasto.setText("Debes rellenar todos los campos.");
+	            return;
+	        }
+			
+			String cantidadNormalizada = cantidad.replace(",", ".");
+	        double cantidadNum;
+	        try {
+	            cantidadNum = Double.parseDouble(cantidadNormalizada);
+	        } catch (NumberFormatException x) {
+	            errorEditarGasto.setText("La cantidad debe ser un número válido.");
+	            return;
+	        }
+
+	        //Cantidad mayor que cero
+	        if (cantidadNum <= 0) {
+	            errorEditarGasto.setText("La cantidad debe ser mayor que cero.");
+	            return;
+	        }
+			
+			controlador.editarGasto(this.gasto.getId(), descripcion, categoriaEdit.getValue(), cantidadNum);
 			
 			Stage stage = (Stage) guardarBtn.getScene().getWindow();
 		    stage.close();
