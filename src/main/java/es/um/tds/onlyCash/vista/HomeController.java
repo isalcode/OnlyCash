@@ -8,6 +8,7 @@ import java.util.List;
 import es.um.tds.App;
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Gasto;
+import es.um.tds.onlyCash.modelo.Limite;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -136,6 +137,15 @@ public class HomeController {
         // limpiar campos
         cantidadGasto.clear();
         descripcionGasto.clear();
+        
+        List<Limite> limitesSuperados = controlador.LimitesSuperados();
+        for(Limite limite : limitesSuperados) {
+        	 Alert alertSuperado = new Alert(Alert.AlertType.INFORMATION);
+             alertSuperado.setTitle("Límite superado");
+             alertSuperado.setHeaderText(null);
+             alertSuperado.setContentText(limite.getTextoNotificacion());
+             alertSuperado.show();
+        }
     }
     
     @FXML
@@ -178,6 +188,8 @@ public class HomeController {
         String tipo = cbTipoLimite.getValue();
         
         controlador.addLimite(cantidad, tipo, categoria);
+        
+        cantidadLimite.setText("");
     	
     	
     }

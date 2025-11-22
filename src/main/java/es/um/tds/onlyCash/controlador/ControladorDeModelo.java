@@ -29,6 +29,7 @@ public class ControladorDeModelo {
 		Gasto gasto = new Gasto(descripcion, categoria, cantidad);
 		RepositorioGastos.guardarGasto(gasto);
 		
+		
 	}
 	
 	//Método para editar gasto
@@ -92,16 +93,46 @@ public class ControladorDeModelo {
 		Categoria categoria = new Categoria(nombreCategoria);
 		Limite limite = new Limite(cantidad, tipoLim, categoria);
 		RepositorioLimites.guardarLimite(limite);
-		System.out.println("Limite nuevo: " + cantidad + " | " + tipoLim + " | " + categoria);
+		//System.out.println("Limite nuevo: " + cantidad + " | " + tipoLim + " | " + categoria);
+	}
+	
+	//Recorrer limites
+	public List<Limite> LimitesSuperados() {
+		List<Limite> superados = new LinkedList<>();
+		List<Limite> limites = RepositorioLimites.getLimites();
+		for(Limite limite : limites) {
+			if(isLimiteSuperado(limite.getId())) superados.add(limite);
+		}
+		return superados;
+	}
+	
+	//Calcular si se ha superado un limite
+	public boolean isLimiteSuperado(int limiteId) {
+		boolean superado = false;
+		Limite limite = RepositorioLimites.buscarLimitePorId(limiteId);
+		switch(limite.getTipo()) {
+		case SEMANAL: {
+			if(RepositorioGastos.cantidadGastosSemana() >= limite.getCantidad()) superado = true;
+		}
+		break;
+		case MENSUAL: {
+			if(RepositorioGastos.cantidadGastosMes() >= limite.getCantidad()) superado = true;
+		}
+		break;
+		case SEMANAL_CATEGORIA: {
+			if(RepositorioGastos.cantidadGastosSemanaCategoria(limite.getCategoria()) >= limite.getCantidad()) superado = true;
+		}
+		break;
+		case MENSUAL_CATEGORIA: {
+			if(RepositorioGastos.cantidadGastosMesCategoria(limite.getCategoria()) >= limite.getCantidad()) superado = true;
+		}
+		}
+		return superado;
 	}
 	
 	
 	
-	
-	//Notificar de un limite
-		//y añadirlo al historial
-	
-	
+
 	//Conseguir todos los gastos
 	
 	public List<Gasto> getGastos(){

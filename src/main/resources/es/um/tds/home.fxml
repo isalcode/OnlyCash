@@ -202,10 +202,10 @@
                            </VBox.margin></TextArea>
                           </VBox>
       
-                          <HBox alignment="CENTER" spacing="40">
+                          <HBox alignment="TOP_CENTER" spacing="40">
                               <VBox alignment="TOP_CENTER" />
       
-                              <VBox alignment="CENTER">
+                              <VBox>
                                   <Button fx:id="anadirGastoBtn" onAction="#manejadorAnadirGasto" style="-fx-font-size: 24;" styleClass="CommonButton" text="Añadir" />
                            <Label fx:id="errorLabel" styleClass="errorTexto">
                               <font>
@@ -216,6 +216,11 @@
                               </VBox.margin>
                            </Label>
                               </VBox>
+                        <Button mnemonicParsing="false" styleClass="CommonButton" text="Importar">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Button>
                           </HBox>
                   </children>
                </VBox>

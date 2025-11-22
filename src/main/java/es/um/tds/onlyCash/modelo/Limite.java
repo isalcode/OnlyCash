@@ -3,12 +3,15 @@ package es.um.tds.onlyCash.modelo;
 public class Limite {
 
 	//propiedades
+	private final int id;
+	private static int contador = 0;
 	private double cantidad;
 	private TipoLimite tipo;
 	private Categoria categoria = null;
 	
 	//constructores
 	public Limite(double cantidad, TipoLimite tipo) {
+		this.id = contador++;
 		this.cantidad = cantidad;
 		this.tipo = tipo;
 	}
@@ -23,9 +26,21 @@ public class Limite {
 	public double getCantidad() {
 		return cantidad;
 	}
+	
+	public Categoria getCategoria() {
+		return categoria;
+	}
 
 	public void setCantidad(double cantidad) {
 		this.cantidad = cantidad;
+	}
+	
+	public int getId() {
+		return id;
+	}
+	
+	public TipoLimite getTipo() {
+		return tipo;
 	}
 	
 	//métodos

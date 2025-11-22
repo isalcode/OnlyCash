@@ -14,6 +14,13 @@ private static List<Limite> limites = new LinkedList<>();
 	public static List<Limite> getLimites() {
         return new LinkedList<>(limites);
     }
+	
+	public static Limite buscarLimitePorId(int id) {
+		return limites.stream()
+				.filter(g -> g.getId() == id)
+	            .findFirst()
+	            .orElse(null);
+	}
 
 
 }
