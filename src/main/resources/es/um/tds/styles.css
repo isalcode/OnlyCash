@@ -172,4 +172,13 @@
 	-fx-font-size: 14px;
 }
 
+.alerta{
+	-fx-background-color: #fee;
+	-fx-text-fill: #245;
+	-fx-font-size: 16px;
+	-fx-padding: 10px 0px 10px 10px;
+	-fx-font-weight: bold;
+	-fx-border-color: #245;
+}
+
 

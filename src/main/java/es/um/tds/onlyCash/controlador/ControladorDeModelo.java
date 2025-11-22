@@ -2,8 +2,10 @@ package es.um.tds.onlyCash.controlador;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.temporal.WeekFields;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 import es.um.tds.onlyCash.modelo.Categoria;
@@ -76,7 +78,7 @@ public class ControladorDeModelo {
 	//Definir un limite
 	public void addLimite(double cantidad, String tipo, String nombreCategoria) {
 		TipoLimite tipoLim;
-		if(nombreCategoria.equals("Sin categoría")) {
+		if(nombreCategoria == null) {
 			if(tipo.equals("Mensual")) {
 				tipoLim = TipoLimite.MENSUAL;
 			} else {
@@ -90,19 +92,37 @@ public class ControladorDeModelo {
 			}
 		}
 		
-		Categoria categoria = new Categoria(nombreCategoria);
-		Limite limite = new Limite(cantidad, tipoLim, categoria);
+		Limite limite = null;
+		
+		if(nombreCategoria == null) {
+			limite = new Limite(cantidad, tipoLim);
+		} else {
+			Categoria categoria = new Categoria(nombreCategoria);
+			limite = new Limite(cantidad, tipoLim, categoria);
+		}
+		
 		RepositorioLimites.guardarLimite(limite);
 		//System.out.println("Limite nuevo: " + cantidad + " | " + tipoLim + " | " + categoria);
+	}
+	
+	//para los limites
+	public static boolean isSameWeek(LocalDate d1, LocalDate d2, Locale locale) {
+	    WeekFields wf = WeekFields.of(locale);
+	    // "Truncamos" ambas fechas al primer día de su semana respectiva
+	    LocalDate start1 = d1.with(wf.dayOfWeek(), 1);
+	    LocalDate start2 = d2.with(wf.dayOfWeek(), 1);
+
+	    return start1.equals(start2);
 	}
 	
 	//Recorrer limites
 	public List<Limite> LimitesSuperados() {
 		List<Limite> superados = new LinkedList<>();
 		List<Limite> limites = RepositorioLimites.getLimites();
-		for(Limite limite : limites) {
-			if(isLimiteSuperado(limite.getId())) superados.add(limite);
-		}
+		limites.stream().filter(l -> isLimiteSuperado(l.getId()) && !l.getSuperado()).forEach(l -> {
+			superados.add(l);
+			l.setSuperado(true);
+		});
 		return superados;
 	}
 	
@@ -112,20 +132,61 @@ public class ControladorDeModelo {
 		Limite limite = RepositorioLimites.buscarLimitePorId(limiteId);
 		switch(limite.getTipo()) {
 		case SEMANAL: {
-			if(RepositorioGastos.cantidadGastosSemana() >= limite.getCantidad()) superado = true;
+			if(RepositorioGastos.cantidadGastosSemana() > limite.getCantidad()) {
+				superado = true;
+				limite.setFechaSuperacion(LocalDate.now());
+			} else {
+				limite.setSuperado(false);//se vuelve a poner como no superado
+			}
+			if(limite.getSuperado() && isSameWeek(limite.getFechaSuperacion(), LocalDate.now(), Locale.UK)) {
+				superado = false;//ya se ha superado esta misma semana
+			} else {
+				limite.setFechaSuperacion(LocalDate.now());
+			}
 		}
 		break;
 		case MENSUAL: {
-			if(RepositorioGastos.cantidadGastosMes() >= limite.getCantidad()) superado = true;
+			if(RepositorioGastos.cantidadGastosMes() > limite.getCantidad()) {
+				superado = true;
+				limite.setFechaSuperacion(LocalDate.now());
+			} else {
+				limite.setSuperado(false);//se vuelve a poner como no superado
+			}
+			if(limite.getSuperado() && limite.getFechaSuperacion().getMonth().equals(LocalDate.now().getMonth())) {
+				superado = false;//ya se ha superado esta misma semana
+			} else {
+				limite.setFechaSuperacion(LocalDate.now());
+			}
 		}
 		break;
 		case SEMANAL_CATEGORIA: {
-			if(RepositorioGastos.cantidadGastosSemanaCategoria(limite.getCategoria()) >= limite.getCantidad()) superado = true;
+			if(RepositorioGastos.cantidadGastosSemanaCategoria(limite.getCategoria()) > limite.getCantidad()) {
+				superado = true;
+				limite.setFechaSuperacion(LocalDate.now());
+			} else {
+				limite.setSuperado(false);//se vuelve a poner como no superado
+			}
+			if(limite.getSuperado() && isSameWeek(limite.getFechaSuperacion(), LocalDate.now(), Locale.UK)) {
+				superado = false;//ya se ha superado esta misma semana
+			} else {
+				limite.setFechaSuperacion(LocalDate.now());
+			}
 		}
 		break;
 		case MENSUAL_CATEGORIA: {
-			if(RepositorioGastos.cantidadGastosMesCategoria(limite.getCategoria()) >= limite.getCantidad()) superado = true;
+			if(RepositorioGastos.cantidadGastosMesCategoria(limite.getCategoria()) > limite.getCantidad()) {
+				superado = true;
+				limite.setFechaSuperacion(LocalDate.now());
+			} else {
+				limite.setSuperado(false);//se vuelve a poner como no superado
+			}
+			if(limite.getSuperado() && limite.getFechaSuperacion().getMonth().equals(LocalDate.now().getMonth())) {
+				superado = false;//ya se ha superado esta misma semana
+			} else {
+				limite.setFechaSuperacion(LocalDate.now());
+			}
 		}
+		break;
 		}
 		return superado;
 	}

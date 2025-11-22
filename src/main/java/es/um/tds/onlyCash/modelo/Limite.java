@@ -1,5 +1,7 @@
 package es.um.tds.onlyCash.modelo;
 
+import java.time.LocalDate;
+
 public class Limite {
 
 	//propiedades
@@ -8,12 +10,16 @@ public class Limite {
 	private double cantidad;
 	private TipoLimite tipo;
 	private Categoria categoria = null;
+	private boolean superado;
+	LocalDate fechaSuperacion;
 	
 	//constructores
 	public Limite(double cantidad, TipoLimite tipo) {
 		this.id = contador++;
 		this.cantidad = cantidad;
 		this.tipo = tipo;
+		this.superado = false;
+		this.fechaSuperacion = null;
 	}
 	
 	public Limite(double cantidad, TipoLimite tipo, Categoria categoria) {
@@ -43,6 +49,22 @@ public class Limite {
 		return tipo;
 	}
 	
+	public void setSuperado(boolean superado) {
+		this.superado = superado;
+	}
+	
+	public boolean getSuperado() {
+		return superado;
+	}
+	
+	public void setFechaSuperacion(LocalDate fechaSuperacion) {
+		this.fechaSuperacion = fechaSuperacion;
+	}
+	
+	public LocalDate getFechaSuperacion() {
+		return fechaSuperacion;
+	}
+	
 	//métodos
 	
 	//método para obtener el texto de la notificación cuando un límite se haya superado
@@ -53,6 +75,9 @@ public class Limite {
 			return "Se ha superado el límite " + this.tipo + " de " + this.cantidad + " € de la categoría " + this.categoria;
 		}
 		
+		
 	}
+	
+
 	
 }

@@ -81,6 +81,22 @@ public class HomeController {
     }
     
     @FXML
+    private VBox contenedorHistorial;
+    
+    public void addHistorial(String texto) {
+    	HBox fila = new HBox();
+    	fila.getStyleClass().add("alerta");
+    	
+    	Label textoAlerta = new Label();
+    	textoAlerta.setText(texto);
+    	textoAlerta.setWrapText(true);
+    	
+    	fila.getChildren().add(textoAlerta);
+    	
+    	contenedorHistorial.getChildren().add(fila);
+    }
+    
+    @FXML
     private TextField cantidadGasto;
 
     @FXML
@@ -93,7 +109,7 @@ public class HomeController {
     private Button anadirGastoBtn;
 
     @FXML
-    private void manejadorAnadirGasto() {
+    public void manejadorAnadirGasto() {
         errorLabel.setText(""); 
         String cantidadTexto = cantidadGasto.getText().trim();
         String descripcionTexto = descripcionGasto.getText().trim();
@@ -145,6 +161,7 @@ public class HomeController {
              alertSuperado.setHeaderText(null);
              alertSuperado.setContentText(limite.getTextoNotificacion());
              alertSuperado.show();
+             addHistorial(limite.getTextoNotificacion());
         }
     }
     
@@ -184,7 +201,13 @@ public class HomeController {
             return;
         }
         
-        String categoria = cbCategoria2.getValue();
+        String categoria = null;
+        
+        if(!cbCategoria2.getValue().equals("Sin categoría")) {
+        	categoria = cbCategoria2.getValue();
+        }
+        
+        
         String tipo = cbTipoLimite.getValue();
         
         controlador.addLimite(cantidad, tipo, categoria);
