@@ -43,7 +43,7 @@
             </Label>
             <HBox alignment="CENTER">
                <children>
-                  <TextField promptText="Ej: Claudia" styleClass="Input">
+                  <TextField fx:id="personaCuenta" promptText="Ej: Claudia" styleClass="Input">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -51,7 +51,7 @@
                         <Insets />
                      </HBox.margin>
                   </TextField>
-                  <TextField prefHeight="26.0" prefWidth="45.0" promptText="|%" styleClass="Input">
+                  <TextField fx:id="porcentajePersona" prefHeight="26.0" prefWidth="45.0" promptText="\%" styleClass="Input">
                   	 <font>
                         <Font size="18.0" />
                      </font>
@@ -59,7 +59,7 @@
                         <Insets left="10.0" right="10.0" />
                      </HBox.margin>
                   </TextField>
-                  <Button mnemonicParsing="false" styleClass="CommonButton" text="+">
+                  <Button fx:id="addPersonaBtn" mnemonicParsing="false" styleClass="CommonButton" text="+">
                      <font><Font size="24" /></font>
                      <HBox.margin>
                         <Insets />
@@ -67,7 +67,8 @@
                   </Button>
                </children>
             </HBox>
-            <Button mnemonicParsing="false" styleClass="CommonButton" text="Añadir">
+            <Label fx:id="errorCrearCuenta" styleClass="errorTexto" />
+            <Button fx:id="crearCuentaBtn" mnemonicParsing="false" styleClass="CommonButton" text="Crear cuenta">
                <font><Font size="24" /></font>
                <VBox.margin>
                   <Insets />

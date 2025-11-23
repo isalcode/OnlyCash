@@ -6,13 +6,16 @@ import java.time.temporal.WeekFields;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import es.um.tds.onlyCash.modelo.Categoria;
+import es.um.tds.onlyCash.modelo.CuentaCompartida;
 import es.um.tds.onlyCash.modelo.FactoriaGastos;
 import es.um.tds.onlyCash.modelo.Gasto;
 import es.um.tds.onlyCash.modelo.Limite;
 import es.um.tds.onlyCash.modelo.RepositorioCategorias;
+import es.um.tds.onlyCash.modelo.RepositorioCuentasCompartidas;
 import es.um.tds.onlyCash.modelo.RepositorioGastos;
 import es.um.tds.onlyCash.modelo.RepositorioLimites;
 import es.um.tds.onlyCash.modelo.TipoLimite;
@@ -202,8 +205,20 @@ public class ControladorDeModelo {
 	
 	
 	//Creacion de cuenta compartida
+	public void crearCuentaCompartida(List<String> personas) {
+		CuentaCompartida cuenta = new CuentaCompartida(personas);
+		RepositorioCuentasCompartidas.guardarCuenta(cuenta);
+	}
+	
+	public void crearCuentaCompartidaPorcentajes(Map<String, Double> personasXporcentajes) {
+		CuentaCompartida cuenta = new CuentaCompartida(personasXporcentajes);
+		RepositorioCuentasCompartidas.guardarCuenta(cuenta);
+	}
 	
 	//Repartir los gastos
+	public void addGastoCuentaCompartida(int id, String pagador, double cantidad) {
+		RepositorioCuentasCompartidas.addGastoCuentaComp(id, pagador, cantidad);
+	}
 	
 	//Importacion de gastos
 		//XML
