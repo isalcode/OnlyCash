@@ -220,6 +220,11 @@ public class ControladorDeModelo {
 		RepositorioCuentasCompartidas.addGastoCuentaComp(id, pagador, cantidad);
 	}
 	
+	//Devolver lista de cuentas compartidas
+	public List<CuentaCompartida> getCuentasCompartidas(){
+		return RepositorioCuentasCompartidas.getCuentasCompartidas();
+	}
+	
 	//Importacion de gastos
 		//XML
 		//JSON
