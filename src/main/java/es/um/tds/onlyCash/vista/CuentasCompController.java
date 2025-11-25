@@ -10,10 +10,16 @@ import es.um.tds.App;
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.CuentaCompartida;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 
 public class CuentasCompController {
 	
@@ -49,6 +55,8 @@ public class CuentasCompController {
 	public void initialize() {
 		addPersonaBtn.setOnAction(e -> addPersona());
 		crearCuentaBtn.setOnAction(e -> crearCuenta());
+		panelCentral.setVisible(false);
+		refrescarListaLateral();
 	}
 	
 	
@@ -152,6 +160,8 @@ public class CuentasCompController {
         alert.setContentText("Cuenta creada con éxito.");
         alert.setHeaderText(null);
         alert.show();
+        
+        refrescarListaLateral();
 	    
 	    // Limpieza final del formulario
 	    participantesTemporales.clear();
@@ -160,6 +170,153 @@ public class CuentasCompController {
 	    porcentajePersona.setText("");
 	    
 	};
+	
+	@FXML 
+	private VBox contenedorCuentas; // Donde van las tarjetas de cuentas
+
+    // --- FXML: CENTRO (Todo esto está oculto al principio) ---
+    @FXML 
+    private VBox panelCentral;      // El padre de todo el centro
+    
+    @FXML 
+    private VBox contenedorMiembros;// Donde van las filas de saldos
+    
+    @FXML 
+    private ChoiceBox<String> selectorPagador;
+    
+    @FXML 
+    private TextField inputImporte;
+    
+    @FXML 
+    private Button btnAnadirGasto;
+    
+    private CuentaCompartida cuentaActual = null;
+	
+	/**
+     * Dibuja las cajas de cuentas en la izquierda
+     */
+    private void refrescarListaLateral() {
+        contenedorCuentas.getChildren().clear();
+        List<CuentaCompartida> listaDeCuentas = controlador.getCuentasCompartidas();
+
+        for (CuentaCompartida c : listaDeCuentas) {
+            // HBox contenedor de la fila
+            HBox fila = new HBox();
+            fila.getStyleClass().add("cuentas"); // Tu clase CSS
+            fila.setAlignment(Pos.CENTER_LEFT);
+            fila.setPadding(new javafx.geometry.Insets(5, 5, 5, 10));
+
+            // Nombre de la cuenta
+            Label nombre = new Label("Cuenta " + c.getId());
+            // Si quieres poner estilo al label
+            // nombre.setStyle("-fx-font-weight: bold;");
+
+            // Botón Abrir
+            Button btnAbrir = new Button("Abrir");
+            btnAbrir.getStyleClass().add("abrirButton");
+            
+            
+            // ACCIÓN: Al pulsar abrir, cargamos el centro
+            btnAbrir.setOnAction(e -> cargarCuentaEnPanelCentral(c));
+
+            // Estructura: Label - Espacio - Botón
+            fila.getChildren().addAll(nombre, crearSpacer(), btnAbrir);
+            
+            contenedorCuentas.getChildren().add(fila);
+        }
+    }
+    
+    private Region crearSpacer() {
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        return spacer;
+    }
+
+    /**
+     * Muestra la cuenta seleccionada en el centro y rellena los inputs
+     */
+    private void cargarCuentaEnPanelCentral(CuentaCompartida cuenta) {
+        this.cuentaActual = cuenta;
+        
+        // 1. Hacemos visible el panel
+        panelCentral.setVisible(true);
+        
+        // 2. Rellenamos la tabla de saldos
+        actualizarTablaSaldos();
+
+        // 3. Rellenamos el ChoiceBox con los participantes
+        selectorPagador.getItems().clear();
+        selectorPagador.getItems().addAll(cuenta.getSaldos().keySet());
+        selectorPagador.getSelectionModel().selectFirst();
+        btnAnadirGasto.setOnAction(e -> accionAnadirGasto());
+        
+        // 4. Limpiamos el input de dinero anterior
+        inputImporte.setText("");
+    }
+    
+    private void accionAnadirGasto() {
+        if (cuentaActual == null) return;
+        
+        String pagador = selectorPagador.getValue();
+        String importeStr = inputImporte.getText();
+
+        if (pagador == null || importeStr.isEmpty()) {
+            // Muestra error (puedes usar un Alert o un Label de error en el centro)
+            return; 
+        }
+
+        try {
+            double importe = Double.parseDouble(importeStr);
+            
+            // 1. Llamar a tu modelo
+            controlador.addGastoCuentaCompartida(cuentaActual.getId(), pagador, importe);
+            
+            // 2. IMPORTANTE: Refrescar la tabla para ver los nuevos saldos
+            actualizarTablaSaldos();
+            
+            // 3. Limpiar input
+            inputImporte.setText("");
+            
+        } catch (NumberFormatException e) {
+            System.out.println("Importe no válido");
+        }
+    }
+
+    private void actualizarTablaSaldos() {
+        contenedorMiembros.getChildren().clear();
+
+        // --- CABECERA ---
+        HBox header = new HBox();
+        header.getStyleClass().add("personasCuenta");
+        header.setAlignment(Pos.CENTER_LEFT);
+        header.getChildren().addAll(new Label("Nombre"), crearSpacer(), new Label("Saldo"));
+        header.getStyleClass().add("cabeceraPersonasCuenta");
+        contenedorMiembros.getChildren().add(header);
+
+        // --- FILAS DE PERSONAS ---
+        for (Map.Entry<String, Double> entry : cuentaActual.getSaldos().entrySet()) {
+            HBox fila = new HBox();
+            fila.getStyleClass().add("personasCuenta"); // Reutilizo estilo para márgenes
+            fila.setAlignment(Pos.CENTER_LEFT);
+            fila.setPadding(new javafx.geometry.Insets(10, 0, 0, 0));
+
+            Label lblNombre = new Label(entry.getKey());
+            
+            // Formato de dinero: 2 decimales y €
+            double dinero = entry.getValue();
+            Label lblSaldo = new Label(String.format("%.2f €", dinero));
+            
+            // Color condicional
+            if (dinero < 0) lblSaldo.setStyle("-fx-text-fill: #e74c3c; -fx-font-weight: bold;"); // Rojo
+            else if (dinero > 0) lblSaldo.setStyle("-fx-text-fill: #27ae60; -fx-font-weight: bold;"); // Verde
+            else lblSaldo.setStyle("-fx-font-weight: bold;");
+
+            // Añadimos: Nombre - Spacer - Saldo
+            fila.getChildren().addAll(lblNombre, crearSpacer(), lblSaldo);
+            
+            contenedorMiembros.getChildren().add(fila);
+        }
+    }
 	
 	
 	

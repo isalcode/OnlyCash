@@ -45,11 +45,24 @@
 	-fx-background-color: #245;
 	-fx-text-fill: #fee;
 	-fx-font-weight: bold;
+	-fx-font-size: 24px;
 }
 
 .CommonButton:hover{
 	-fx-opacity: 0.7;
-	-fx-font-size: 24px;
+	-fx-font-size:24px;
+}
+
+.abrirButton{
+	-fx-background-color: #245;
+	-fx-text-fill: #fee;
+	-fx-font-weight: bold;
+	-fx-font-size: 16px;
+}
+
+.abrirButton:hover{
+	-fx-opacity: 0.7;
+	-fx-font-size:16px;
 }
 
 .Input{
@@ -180,5 +193,38 @@
 	-fx-font-weight: bold;
 	-fx-border-color: #245;
 }
+
+.personasCuenta{
+	-fx-background-color: #fee;
+	-fx-text-fill: #245;
+	-fx-font-size: 16px;
+	-fx-padding: 10px 10px 10px 10px;
+	-fx-font-weight: bold;
+	-fx-border-color: #245;
+}
+
+.cuentas{
+	-fx-background-color: #fee;
+	-fx-text-fill: #245;
+	-fx-font-size: 16px;
+	-fx-padding: 10px 10px 10px 10px;
+	-fx-font-weight: bold;
+	-fx-border-color: #245;
+}
+
+.cabeceraPersonasCuenta{
+	-fx-background-color: #245;
+	-fx-text-fill: #cde;
+	-fx-font-size: 16px;
+	-fx-padding: 10px 10px 10px 10px;
+	-fx-font-weight: bold;
+	-fx-border-color: #245;
+	
+}
+
+.cabeceraPersonasCuenta > Label{
+	-fx-text-fill: #cde;
+}
+
 
 
