@@ -15,6 +15,7 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -88,22 +89,19 @@
                 <CategoryAxis fx:id="ejeX" label="Categoría" side="BOTTOM" />
               </xAxis>
               <yAxis>
-                <NumberAxis fx:id="ejeY" label= "Cantidad(€)" side="LEFT" />
+                <NumberAxis fx:id="ejeY" label="Cantidad(€)" side="LEFT" />
               </yAxis>
             </BarChart>
             <Separator prefWidth="200.0" GridPane.columnSpan="2" GridPane.rowSpan="2" />
-            <PieChart GridPane.rowIndex="1" />
-            <Separator orientation="VERTICAL" prefHeight="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label text="Calendario" GridPane.columnIndex="1" GridPane.rowIndex="1">
-               <font>
-                  <Font size="24.0" />
-               </font>
-               <padding>
-                  <Insets left="60.0" />
-               </padding>
-            </Label>
             <PieChart fx:id="pieGastos" GridPane.rowIndex="1" />
+            
+            <StackPane fx:id="contenedorCalendario" GridPane.columnIndex="1" GridPane.rowIndex="1">
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </StackPane>
+            
          </children>
-      </GridPane>
+         </GridPane>
    </center>
 </BorderPane>

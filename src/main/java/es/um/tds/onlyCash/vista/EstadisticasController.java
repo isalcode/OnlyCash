@@ -1,11 +1,14 @@
 package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.*;
 
 import es.um.tds.App;
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Gasto;
+
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleObjectProperty;
@@ -13,17 +16,36 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.Parent;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
+
+// --- Imports de Gráficos ---
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
-import javafx.scene.control.*;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
-import javafx.scene.text.Text;
+
+// --- Imports de Control
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.Tooltip;
+import javafx.scene.control.Button; 
+
+//// --- Imports de CalendarFX ---
+//import com.calendarfx.view.MonthView;
+//import com.calendarfx.view.DateControl;
+//import javafx.util.Callback; // IMPORTANTE PARA LA FABRICA DE CELDAS
+
 
 public class EstadisticasController {
 	
@@ -62,6 +84,9 @@ public class EstadisticasController {
 	@FXML
 	private NumberAxis ejeY;
 	
+	@FXML 
+	private  StackPane contenedorCalendario;
+	
     @FXML
     private void switchToHome() throws IOException {
         App.setRoot("home");
@@ -81,6 +106,7 @@ public class EstadisticasController {
     	// El orden no importa, pero al llamarlos secuencialmente compartirán el mapa
     	inicializarPie();
     	inicializarGrafico();
+    	inicializarCalendario();
     }
     
     public void inicializarTabla() {
@@ -205,7 +231,7 @@ public class EstadisticasController {
         graficoGastos.lookupAll(".chart-bar").forEach(barra -> barra.setScaleX(maxBarScale));
     }
     
-    // --- NUEVO MÉTODO INTELIGENTE ---
+
     // Si la categoría ya tiene color, lo devuelve. Si no, crea uno nuevo y lo guarda.
     private String obtenerColorParaCategoria(String categoria) {
     	if (mapaColores.containsKey(categoria)) {
@@ -215,6 +241,91 @@ public class EstadisticasController {
     		mapaColores.put(categoria, nuevoColor);
     		return nuevoColor;
     	}
+    }
+    
+    
+    public void inicializarCalendario() {
+        // 1. Preparar datos de gastos
+        List<Gasto> gastos = controlador.getGastos();
+        Map<LocalDate, Double> gastosPorDia = new HashMap<>();
+        
+        for (Gasto g : gastos) {
+            LocalDate fecha = g.getFecha(); 
+            if (fecha != null) {
+                gastosPorDia.put(fecha, gastosPorDia.getOrDefault(fecha, 0.0) + g.getCantidad());
+            }
+        }
+        // Gasto máximo para calcular intensidad del rojo
+        double maxGasto = gastosPorDia.values().stream().mapToDouble(v -> v).max().orElse(1.0);
+
+        // 2. Datos del Mes Actual
+        YearMonth yearMonth = YearMonth.now();
+        LocalDate primerDiaMes = yearMonth.atDay(1);
+        int diasEnMes = yearMonth.lengthOfMonth();
+        int diaSemanaInicio = primerDiaMes.getDayOfWeek().getValue() - 1; // 0=Lunes, 6=Domingo
+
+        // 3. Crear cuadrícula (GridPane)
+        GridPane grid = new GridPane();
+        grid.setHgap(5); 
+        grid.setVgap(5);
+        grid.setAlignment(Pos.CENTER);
+
+        // 4. Cabeceras (L M X J V S D)
+        String[] diasSemana = {"L", "M", "X", "J", "V", "S", "D"};
+        for (int i = 0; i < diasSemana.length; i++) {
+            Label label = new Label(diasSemana[i]);
+            label.setStyle("-fx-font-weight: bold; -fx-text-fill: #666;");
+            StackPane celdaHeader = new StackPane(label);
+            celdaHeader.setPrefSize(35, 20);
+            grid.add(celdaHeader, i, 0);
+        }
+
+        // 5. Dibujar los días
+        int columna = diaSemanaInicio;
+        int fila = 1;
+
+        for (int dia = 1; dia <= diasEnMes; dia++) {
+            LocalDate fechaActual = yearMonth.atDay(dia);
+            
+            // Crear celda
+            StackPane celda = new StackPane();
+            celda.setPrefSize(35, 35);
+            Label labelDia = new Label(String.valueOf(dia));
+            celda.getChildren().add(labelDia);
+
+            // --- LÓGICA DE COLOR (HEATMAP) ---
+            Double gastoDia = gastosPorDia.get(fechaActual);
+            
+            if (gastoDia != null && gastoDia > 0) {
+                double porcentaje = gastoDia / maxGasto;
+                double opacidad = 0.2 + (porcentaje * 0.7); 
+                String colorCss = String.format(Locale.US, "rgba(255, 0, 0, %.2f)", opacidad);
+                
+                celda.setStyle("-fx-background-color: " + colorCss + "; -fx-background-radius: 5px; -fx-cursor: hand;");
+                if (opacidad > 0.5) labelDia.setTextFill(Color.WHITE);
+                
+                Tooltip.install(celda, new Tooltip("Gasto: " + String.format("%.2f€", gastoDia)));
+            } else {
+                celda.setStyle("-fx-background-color: #f4f4f4; -fx-background-radius: 5px;");
+            }
+
+            grid.add(celda, columna, fila);
+
+            columna++;
+            if (columna > 6) { columna = 0; fila++; }
+        }
+
+        // 6. Título del mes
+        Label titulo = new Label(yearMonth.getMonth().toString() + " " + yearMonth.getYear());
+        titulo.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;");
+
+        VBox layout = new VBox(10, titulo, grid);
+        layout.setAlignment(Pos.CENTER);
+
+        if (contenedorCalendario != null) {
+            contenedorCalendario.getChildren().clear();
+            contenedorCalendario.getChildren().add(layout);
+        }
     }
     
     private String generarColorAleatorio() {
