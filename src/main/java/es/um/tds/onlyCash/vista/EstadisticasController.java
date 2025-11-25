@@ -137,7 +137,7 @@ public class EstadisticasController {
     	
     	pieGastos.setData(datosPie);
     	
-    	// Lista auxiliar SOLO para mantener el orden en la leyenda
+    	// Lista auxiliar para mantener el orden en la leyenda
     	List<String> listaColoresOrdenada = new ArrayList<>();
     	
 		for (PieChart.Data data : pieGastos.getData()) {
@@ -262,6 +262,7 @@ public class EstadisticasController {
         YearMonth yearMonth = YearMonth.now();
         LocalDate primerDiaMes = yearMonth.atDay(1);
         int diasEnMes = yearMonth.lengthOfMonth();
+        //Esto es para saber en que dia de la semana empieza el mes
         int diaSemanaInicio = primerDiaMes.getDayOfWeek().getValue() - 1; // 0=Lunes, 6=Domingo
 
         // 3. Crear cuadrícula (GridPane)
