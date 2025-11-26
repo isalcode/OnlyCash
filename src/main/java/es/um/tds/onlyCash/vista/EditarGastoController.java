@@ -10,6 +10,7 @@ import javafx.stage.Stage;
 
 public class EditarGastoController {
 	
+	
 	private ControladorDeModelo controlador;
 	private Gasto gasto;
 	

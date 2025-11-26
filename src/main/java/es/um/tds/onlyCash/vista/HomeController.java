@@ -37,7 +37,7 @@ import javafx.util.StringConverter;
 
 public class HomeController {
 
-	private ControladorDeModelo controlador = new ControladorDeModelo();
+	private ControladorDeModelo controlador = ControladorDeModelo.getInstancia();
 
     @FXML
     private ChoiceBox<String> cbTipoLimite;
@@ -51,12 +51,12 @@ public class HomeController {
 
     @FXML
     private void switchToEstadisticas() throws IOException {
-        App.setRoot("estadisticas");
+    	SetRoot.switchTo("estadisticas");
     }
     
     @FXML
     private void switchToCuentasCompartidas() throws IOException {
-        App.setRoot("cuentasComp");
+    	SetRoot.switchTo("cuentasComp");
     }
     
     

@@ -1,6 +1,7 @@
 package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
+
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.*;
@@ -39,7 +40,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.Tooltip;
-import javafx.scene.control.Button; 
 
 //// --- Imports de CalendarFX ---
 //import com.calendarfx.view.MonthView;
@@ -49,7 +49,7 @@ import javafx.scene.control.Button;
 
 public class EstadisticasController {
 	
-	private ControladorDeModelo controlador = new ControladorDeModelo();
+	private ControladorDeModelo controlador = ControladorDeModelo.getInstancia();
 	
 	// --- NUEVO: Mapa para recordar qué color tiene asignado cada categoría ---
 	private Map<String, String> mapaColores = new HashMap<>();
@@ -89,12 +89,12 @@ public class EstadisticasController {
 	
     @FXML
     private void switchToHome() throws IOException {
-        App.setRoot("home");
+        SetRoot.switchTo("home");
     }
     
     @FXML
     private void switchToCuentasCompartidas() throws IOException {
-        App.setRoot("cuentasComp");
+        SetRoot.switchTo("cuentasComp");
     }
     
     @FXML

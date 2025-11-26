@@ -1,6 +1,6 @@
 package es.um.tds.onlyCash.controlador;
 
-import java.io.IOException;
+
 import java.time.LocalDate;
 import java.time.temporal.WeekFields;
 import java.util.LinkedList;
@@ -11,7 +11,6 @@ import java.util.stream.Collectors;
 
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.CuentaCompartida;
-import es.um.tds.onlyCash.modelo.FactoriaGastos;
 import es.um.tds.onlyCash.modelo.Gasto;
 import es.um.tds.onlyCash.modelo.Limite;
 import es.um.tds.onlyCash.modelo.RepositorioCategorias;
@@ -19,13 +18,20 @@ import es.um.tds.onlyCash.modelo.RepositorioCuentasCompartidas;
 import es.um.tds.onlyCash.modelo.RepositorioGastos;
 import es.um.tds.onlyCash.modelo.RepositorioLimites;
 import es.um.tds.onlyCash.modelo.TipoLimite;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 
 public class ControladorDeModelo {
 	
-	//private RepositorioGastos repoGastos;
-	//private RepositorioLimites repoLimites;
+	private static ControladorDeModelo instancia;
+	
+	private ControladorDeModelo() {}
+	
+	public static ControladorDeModelo getInstancia(){
+	  		
+	  		if(instancia==null) {
+	  			instancia = new ControladorDeModelo();
+	  		}
+	  		return instancia;
+	  	}
 	
 	//Método para añadir gasto
 	public void addGasto(String descripcion, String nombreCategoria, double cantidad) {

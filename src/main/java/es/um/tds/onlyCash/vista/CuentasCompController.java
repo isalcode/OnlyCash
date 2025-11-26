@@ -1,6 +1,7 @@
 package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
+
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -23,16 +24,16 @@ import javafx.scene.layout.VBox;
 
 public class CuentasCompController {
 	
-	private ControladorDeModelo controlador = new ControladorDeModelo();
+	private ControladorDeModelo controlador = ControladorDeModelo.getInstancia();
 
 	@FXML
     private void switchToHome() throws IOException {
-        App.setRoot("home");
+		SetRoot.switchTo("home");
     }
 	
 	@FXML
     private void switchToEstadisticas() throws IOException {
-        App.setRoot("estadisticas");
+		SetRoot.switchTo("estadisticas");
     }
 	
 	@FXML

@@ -5,6 +5,7 @@
 .navButton{
 	-fx-background-color: #245;
 	-fx-text-fill: #fee;
+	-fx-border-color: #245;
 }
 
 .navButton:hover{

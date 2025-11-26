@@ -17,7 +17,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("home"), 1120, 630);
+        scene = new Scene(loadFXML("home"), 1500, 830);
         stage.setScene(scene);
         
         stage.setMinWidth(800);  // ancho mínimo
