@@ -37,6 +37,11 @@ public class CuentasCompController {
     }
 	
 	@FXML
+    private void switchToConsola() throws IOException {
+    	SetRoot.switchTo("consola");
+    }
+	
+	@FXML
 	private TextField personaCuenta;
 	
 	@FXML

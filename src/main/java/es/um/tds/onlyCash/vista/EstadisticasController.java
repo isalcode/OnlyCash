@@ -98,6 +98,11 @@ public class EstadisticasController {
     }
     
     @FXML
+    private void switchToConsola() throws IOException {
+    	SetRoot.switchTo("consola");
+    }
+    
+    @FXML
     public void initialize() {
     	// Limpiamos el mapa de colores al iniciar para generar nuevos
     	mapaColores.clear();

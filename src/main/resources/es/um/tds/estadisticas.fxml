@@ -40,6 +40,9 @@
                   <Font size="18.0" />
                </font>
             </Button>
+            <Button minWidth="160" onAction="#switchToConsola" styleClass="navButton" text="Consola">
+                    <font><Font size="18" /></font>
+            </Button>
          </children>
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

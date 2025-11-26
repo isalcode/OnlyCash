@@ -3,14 +3,14 @@ package es.um.tds.onlyCash.vista;
 import java.io.IOException;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
+import es.um.tds.onlyCash.controlador.comandos.FactoriaComandos;
+import es.um.tds.onlyCash.controlador.comandos.IComando;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
 public class ConsolaController {
-	
-		private ControladorDeModelo controlador = ControladorDeModelo.getInstancia();
 	
 		
 		private final String prompt = "onlyCash@App:";
@@ -37,10 +37,19 @@ public class ConsolaController {
 	    }
 	    
 	    @FXML
-	    public void initialize(){
-	    	inicializarTerminal();
-	    	
-	    	textoConsola.setOnKeyPressed(this::procesarEventoTeclado);
+	    public void initialize() {
+	        inicializarTerminal();
+
+
+	        textoConsola.addEventFilter(KeyEvent.KEY_PRESSED, this::procesarEventoTeclado);
+	        
+	        // Opcional: Si hacen clic en el historial, al intentar escribir movemos el cursor al final
+	        textoConsola.setOnMouseClicked(e -> {
+	            if (textoConsola.getCaretPosition() < limiteEditable) {
+	                // Solo dejamos el cursor ahí para copiar texto, 
+	                // pero la lógica de teclado impedirá escribir.
+	            }
+	        });
 	    }
 	    
 	    private void inicializarTerminal() {
@@ -57,26 +66,49 @@ public class ConsolaController {
 	    }
 	    
 	    private void procesarEventoTeclado(KeyEvent event) {
-	    	
-	    	if (event.getCode() == KeyCode.ENTER) {
-	            event.consume(); // IMPORTANTE: Evita el salto de línea estándar de JavaFX
+	        // 1. Detectar ENTER
+	        if (event.getCode() == KeyCode.ENTER) {
+	            event.consume();
 	            manejarComando();
-	        } 
+	            return;
+	        }
+
+	        // 2. Zona Crítica: ¿El usuario está intentando tocar el historial?
+	        // Verificamos si el cursor O el inicio de una selección están antes del límite
+	        boolean enZonaProhibida = textoConsola.getCaretPosition() < limiteEditable 
+	                               || textoConsola.getSelection().getStart() < limiteEditable;
+
+	        if (enZonaProhibida) {
+	            // Si intenta borrar (Backspace) y hay selección en zona prohibida -> BLOQUEAR
+	            if (event.getCode() == KeyCode.BACK_SPACE) {
+	                event.consume();
+	            }
+	            // Si intenta borrar (Supr/Delete) -> BLOQUEAR
+	            else if (event.getCode() == KeyCode.DELETE) {
+	                event.consume();
+	            }
+	            // Si intenta escribir cualquier letra o número en el pasado -> BLOQUEAR Y MOVER AL FINAL
+	            else if (esTeclaDeEscritura(event)) {
+	                event.consume();
+	                textoConsola.positionCaret(textoConsola.getText().length()); // Lo mandamos al presente
+	            }
+	        }
 	        
-	        // 2. Detecta si  BORRAR 
-	        else if (event.getCode() == KeyCode.BACK_SPACE) {
-	            // No se puede borrar el prompt
-	            if (textoConsola.getCaretPosition() <= limiteEditable) {
+	        // 4. Caso especial: Cursor justo EN el límite (solo para Backspace)
+	        if (event.getCode() == KeyCode.BACK_SPACE && textoConsola.getCaretPosition() == limiteEditable) {
+	            // Si no hay selección, pero estamos justo en el borde, no dejar borrar el prompt
+	            if (textoConsola.getSelection().getLength() == 0) {
 	                event.consume();
 	            }
 	        }
-	    	
-	        else if (event.getCode() == KeyCode.LEFT || event.getCode() == KeyCode.UP) {
-	            if (textoConsola.getCaretPosition() <= limiteEditable) {
-	                event.consume();
-	            }
+	        
+	        // 5. Bloquear subir con flechas al historial (opcional, por estética)
+	        if (event.getCode() == KeyCode.UP && textoConsola.getCaretPosition() <= limiteEditable) {
+	             event.consume();
 	        }
 	    }
+	    
+	    
 	    
 	    private void manejarComando() {
 	    	String textoTotal = textoConsola.getText();
@@ -102,53 +134,33 @@ public class ConsolaController {
 	    	if(orden.trim().isEmpty()) return "";
 	    	
 	    	String[] partes = orden.trim().split("\\s+");
-	    	String comando = partes[0].toLowerCase();
+	    	String nombreComando = partes[0].toLowerCase();
 	    	
-	    	switch(comando) {
-	    	case "ayuda": 
-	    		return "Comandos disponibles:\n" +
-	    			"addgasto [Cantidad] [Categoria] [Descripción] -> Añadir un gasto.\n " +
-	    			"clear -> Limpia la pantalla.";
-	    			
-	    	case "addgasto":
-	    		if(partes.length==4) {
-	    			return procesarAddGasto(partes);
-	    		} else return "Uso: addgasto [Cantidad] [Categoria] [Descripción]";
-	    	
-	    	case "clear":
+	    	if(nombreComando.equals("clear")) {
 	    		textoConsola.setText("");
 	    		return "";
-	    	
-	    	default:
-	    		return "Comando '" + comando +"' no encontrado. Escriba 'ayuda' para ver los comando disponibles.";
 	    	}
-	    }
-	    
-	    private String procesarAddGasto(String[] partes) {
-	    	try {
-	    		
-	    		String cantidadString = partes[1].replace(',', '.');
-	    		double cantidad = Double.parseDouble(cantidadString);
-	    		
-	    		String categoria = partes[2];
-	    		String descripcion = partes[3];
-	    		
-	    		controlador.addGasto(descripcion, categoria, cantidad);
-	    		
-	    		return "✔ Gasto añadido correctamente:\n" +
-	    			"	- Importe: " + cantidad + "€\n" +
-	               "  - Descripción: " + descripcion + "\n" +
-	               "  - Categoría: " + categoria + "\n" ;
-	    		
 	    	
-	    	} catch (NumberFormatException e) {
-	            return "Error: '" + partes[1] + "' no es una cantidad válida (use formato 10.50).";
-	        } catch (Exception e) {
-	            // Captura cualquier otro error (ej. base de datos, lógica del modelo)
-	            return "Error inesperado al guardar el gasto: " + e.getMessage();
+	    	IComando comando = FactoriaComandos.getComando(nombreComando);
+
+	        if (comando != null) {
+	            return comando.ejecutar(partes);
+	        } else {
+	            return "Comando '" + nombreComando + "' no reconocido. Escriba 'ayuda'.";
 	        }
+	    	
+	    	
+	    }   
+	    
+	    
+	    //Metodo auxiliar
+	    private boolean esTeclaDeEscritura(KeyEvent event) {
+	        // Si no es una tecla de control (Ctrl, Alt, etc) y no es navegación...
+	        // Asumimos que es una letra, número o símbolo.
+	        return !event.isControlDown() && !event.isAltDown() && !event.isMetaDown()
+	                && event.getText().length() > 0 
+	                && !event.getCode().isNavigationKey()
+	                && event.getCode() != KeyCode.ENTER;
 	    }
-	    
-	    
 
 }

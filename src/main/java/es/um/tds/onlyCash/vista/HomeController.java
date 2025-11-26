@@ -133,6 +133,11 @@ public class HomeController {
     	SetRoot.switchTo("cuentasComp");
     }
     
+    @FXML
+    private void switchToConsola() throws IOException {
+    	SetRoot.switchTo("consola");
+    }
+    
     
     @FXML
     public void initialize() {

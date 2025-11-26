@@ -37,6 +37,9 @@
                 <Button minWidth="160" onAction="#switchToCuentasCompartidas" styleClass="navButton" text="Cuentas compartidas">
                     <font><Font size="18" /></font>
                 </Button>
+                <Button minWidth="160" onAction="#switchToConsola" styleClass="navButton" text="Consola">
+                    <font><Font size="18" /></font>
+                </Button>
             </children>
         </HBox>
     </top>
