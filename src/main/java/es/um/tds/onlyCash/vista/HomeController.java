@@ -39,15 +39,89 @@ public class HomeController {
 
 	private ControladorDeModelo controlador = ControladorDeModelo.getInstancia();
 
+	
+	//Campos para definir un límite
+	
     @FXML
     private ChoiceBox<String> cbTipoLimite;
     
     @FXML
-    private ChoiceBox<String> cbCategoria1;
+    private Button addLimiteBtn;
+    
+    @FXML
+    private TextField cantidadLimite;
+    
+    @FXML
+    private Label errorLimite;
     
     @FXML
     private ChoiceBox<String> cbCategoria2;
+    
+    //Campos para mostrar límite guardado y borrar
+    
+    @FXML
+    private VBox contenedorLimitesCreados;
+    
+    //contenedor para el historial de notificaciones
+    
+    @FXML
+    private VBox contenedorHistorial;
+    
+    //campos para añadir gasto
+    
+    @FXML
+    private TextField cantidadGasto;
 
+    @FXML
+    private TextArea descripcionGasto;
+
+    @FXML
+    private Label errorLabel;
+
+    @FXML
+    private ChoiceBox<String> cbCategoria1;
+
+    @FXML
+    private Button anadirGastoBtn;
+    
+    //campos para el filtrado
+    
+    @FXML
+    private VBox VBoxResultados;
+    
+    @FXML
+    private VBox VBoxCategorias;
+    
+    @FXML
+    private VBox VBoxMeses;
+    
+    @FXML
+    private Button filtrarBtn;
+    
+    @FXML
+    private Label errorFiltrar;
+    
+    @FXML
+    private DatePicker filtroFecha1;
+    
+    @FXML
+    private DatePicker filtroFecha2;
+    
+    @FXML
+    private Label numResultados;
+    
+    //creación de categorías
+    
+    @FXML
+    private Button categoriaNuevaBtn;
+    
+    @FXML
+    private TextField categoriaNuevaText;
+    
+    @FXML
+    private Label errorNuevaCategoria;
+    
+    //métodos de cambio de ventana
 
     @FXML
     private void switchToEstadisticas() throws IOException {
@@ -63,7 +137,11 @@ public class HomeController {
     @FXML
     public void initialize() {
         inicializarChoiceBoxes();
+        refrescarLimitesGuardados();
+        refrescarHistorialNotifs();
     }
+    
+    //método de inicialización para las choice boxes
 
     private void inicializarChoiceBoxes() {
 
@@ -80,8 +158,8 @@ public class HomeController {
         cbTipoLimite.getSelectionModel().selectFirst(); // seleccionar "Mensual" por defecto
     }
     
-    @FXML
-    private VBox contenedorHistorial;
+    
+    //añadir una notificación al historial
     
     public void addHistorial(String texto) {
     	HBox fila = new HBox();
@@ -96,18 +174,9 @@ public class HomeController {
     	contenedorHistorial.getChildren().add(fila);
     }
     
-    @FXML
-    private TextField cantidadGasto;
-
-    @FXML
-    private TextArea descripcionGasto;
-
-    @FXML
-    private Label errorLabel;
-
-    @FXML
-    private Button anadirGastoBtn;
-
+    
+    //método para añadir gasto
+    
     @FXML
     public void manejadorAnadirGasto() {
         errorLabel.setText(""); 
@@ -159,20 +228,22 @@ public class HomeController {
         	 Alert alertSuperado = new Alert(Alert.AlertType.INFORMATION);
              alertSuperado.setTitle("Límite superado");
              alertSuperado.setHeaderText(null);
-             alertSuperado.setContentText(limite.getTextoNotificacion());
+             alertSuperado.setContentText(controlador.getTextoLimiteNotificación(limite));
              alertSuperado.show();
              addHistorial(limite.getTextoNotificacion());
         }
     }
     
-    @FXML
-    private Button addLimiteBtn;
+    //método de inicialización del historial
     
-    @FXML
-    private TextField cantidadLimite;
+    public void refrescarHistorialNotifs() {
+    	List<Limite> limitesSuperados = controlador.limitesSuperadosPasado();
+        for(Limite limite : limitesSuperados) {
+             addHistorial(limite.getTextoNotificacion());
+        }
+    }
     
-    @FXML
-    private Label errorLimite;
+   //método para añadir límite
     
     public void manejadorAddLimite() {
     	
@@ -210,15 +281,73 @@ public class HomeController {
         
         String tipo = cbTipoLimite.getValue();
         
-        controlador.addLimite(cantidad, tipo, categoria);
+        int idLimite = controlador.addLimite(cantidad, tipo, categoria);
+        
+        HBox fila = new HBox();
+    	fila.getStyleClass().add("limite");
+    	
+    	Label textoAlerta = new Label();
+    	if(categoria == null) {
+    		textoAlerta.setText("Límite " + tipo + " de " + cantidad + "€");
+    	} else {
+    		textoAlerta.setText("Límite " + tipo + " de " + cantidad + "€ ||" + categoria);
+    	}
+    	
+    	textoAlerta.setWrapText(true);
+    	
+    	Button borrarLimite = new Button();
+    	
+    	borrarLimite.setText("Borrar");
+    	
+    	borrarLimite.getStyleClass().add("borrBtn");
+    	
+    	borrarLimite.setOnAction(e -> {
+    		controlador.borrarLimite(idLimite);
+    		contenedorLimitesCreados.getChildren().clear();
+    	});
+    	
+    	fila.getChildren().addAll(textoAlerta, crearSpacer(), borrarLimite);
+    	
+    	
+    	
+        contenedorLimitesCreados.getChildren().add(fila);
         
         cantidadLimite.setText("");
     	
     	
     }
     
-    @FXML
-    private VBox VBoxResultados;
+    public void refrescarLimitesGuardados() {
+    	List<Limite> limites = controlador.getLimites();
+    	for(Limite limite : limites) {
+    		HBox fila = new HBox();
+        	fila.getStyleClass().add("limite");
+        	
+        	Label textoAlerta = new Label();
+        	textoAlerta.setText(controlador.getTextoLimiteGuardado(limite));
+        	
+        	textoAlerta.setWrapText(true);
+        	
+        	Button borrarLimite = new Button();
+        	
+        	borrarLimite.setText("Borrar");
+        	
+        	borrarLimite.getStyleClass().add("borrBtn");
+        	
+        	borrarLimite.setOnAction(e -> {
+        		controlador.borrarLimite(limite.getId());
+        		contenedorLimitesCreados.getChildren().clear();
+        	});
+        	
+        	fila.getChildren().addAll(textoAlerta, crearSpacer(), borrarLimite);
+
+            contenedorLimitesCreados.getChildren().add(fila);
+            
+            cantidadLimite.setText("");
+    	}
+    }
+    
+   //mostrar resultados del filtro
 
     public void mostrarResultados(List<Gasto> gastosFiltrados) {
 
@@ -304,23 +433,7 @@ public class HomeController {
     }
 
     
-    @FXML
-    private VBox VBoxCategorias;
-    
-    @FXML
-    private VBox VBoxMeses;
-    
-    @FXML
-    private Button filtrarBtn;
-    
-    @FXML
-    private Label errorFiltrar;
-    
-    @FXML
-    private DatePicker filtroFecha1;
-    
-    @FXML
-    private DatePicker filtroFecha2;
+    //método para ver el estado de Date Picker
     
     public String estadoDatePicker(DatePicker dp) {
         String texto = dp.getEditor().getText();
@@ -337,11 +450,10 @@ public class HomeController {
         }
     }
     
-    @FXML
-    private Label numResultados;
+   
 
 
-    
+    //método para filtrar gastos
     
     public void filtrarGastos() {
     	
@@ -366,7 +478,6 @@ public class HomeController {
     	        	listaCategorias.add(cb.getText());
     	        	
     	            
-    	            //System.out.println("Se ha obtenido la lista de tamaño " + listaCategorias.size());
     	        }
     	    }
     	}
@@ -404,7 +515,6 @@ public class HomeController {
 	    	            break; // o puedes lanzar excepción
 	    	        };
     	            
-    	            //System.out.println("Se ha obtenido la lista de tamaño " + listaMeses.size());
     	        }
     	    }
     	}
@@ -457,14 +567,8 @@ public class HomeController {
     	
     }
     
-    @FXML
-    private Button categoriaNuevaBtn;
-    
-    @FXML
-    private TextField categoriaNuevaText;
-    
-    @FXML
-    private Label errorNuevaCategoria;
+   
+    // método para crear nueva categoría
     
     public void crearNuevaCategoria() {
     	errorNuevaCategoria.setText("");
@@ -489,13 +593,19 @@ public class HomeController {
     	
     }
     
+    private Region crearSpacer() {
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        return spacer;
+    }
+    
+    //abrir ventana para editar gasto
     
     public void abrirVentanaEdicion(Gasto gastoSeleccionado) {	
         try {
         	FXMLLoader loader = new FXMLLoader(getClass().getResource("/es/um/tds/editarGasto.fxml"));
             Parent root = loader.load();
 
-            // --- AQUÍ ESTÁ LA CLAVE ---
             // Obtenemos el controlador de la vista que acabamos de cargar
             EditarGastoController editGastoController = loader.getController();
             

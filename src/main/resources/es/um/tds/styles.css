@@ -181,12 +181,33 @@
 	-fx-font-size: 14px;
 }
 
+.borrBtn:hover{
+	-fx-opacity: 0.7;
+	-fx-font-size: 14px;
+}
+
+.borrBtn{
+	-fx-background-color: #245;
+	-fx-font-weight: bold;
+	-fx-text-fill: #fee;
+	-fx-font-size: 14px;
+}
+
 .editBtn:hover{
 	-fx-opacity: 0.7;
 	-fx-font-size: 14px;
 }
 
 .alerta{
+	-fx-background-color: #fee;
+	-fx-text-fill: #245;
+	-fx-font-size: 16px;
+	-fx-padding: 10px 0px 10px 10px;
+	-fx-font-weight: bold;
+	-fx-border-color: #245;
+}
+
+.limite{
 	-fx-background-color: #fee;
 	-fx-text-fill: #245;
 	-fx-font-size: 16px;

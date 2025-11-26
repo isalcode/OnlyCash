@@ -25,6 +25,7 @@ public class ControladorDeModelo {
 	
 	private ControladorDeModelo() {}
 	
+	//patrón Singleton
 	public static ControladorDeModelo getInstancia(){
 	  		
 	  		if(instancia==null) {
@@ -32,6 +33,8 @@ public class ControladorDeModelo {
 	  		}
 	  		return instancia;
 	  	}
+	
+	//GASTOS
 	
 	//Método para añadir gasto
 	public void addGasto(String descripcion, String nombreCategoria, double cantidad) {
@@ -60,7 +63,7 @@ public class ControladorDeModelo {
 		RepositorioCategorias.guardarCategoria(categoria);
 	}
 	
-	//Filtrar 
+	//Métodos de filtrado
 	public List<Gasto> filtrarGastos(List<String> listaCategorias, List<String> listaMeses) {
 		if(!listaCategorias.isEmpty()) {
 			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> new Categoria(nombre)).collect(Collectors.toList());
@@ -84,8 +87,11 @@ public class ControladorDeModelo {
 			return RepositorioGastos.filtrarGastosIntervaloCategorias(fecha1, fecha2, listaCat);
 		}
 	}
+	
+	// LIMITES
+	
 	//Definir un limite
-	public void addLimite(double cantidad, String tipo, String nombreCategoria) {
+	public int addLimite(double cantidad, String tipo, String nombreCategoria) {
 		TipoLimite tipoLim;
 		if(nombreCategoria == null) {
 			if(tipo.equals("Mensual")) {
@@ -112,19 +118,21 @@ public class ControladorDeModelo {
 		
 		RepositorioLimites.guardarLimite(limite);
 		//System.out.println("Limite nuevo: " + cantidad + " | " + tipoLim + " | " + categoria);
+		
+		return limite.getId();
 	}
 	
-	//para los limites
+	//Auxiliar para los limites
 	public static boolean isSameWeek(LocalDate d1, LocalDate d2, Locale locale) {
 	    WeekFields wf = WeekFields.of(locale);
-	    // "Truncamos" ambas fechas al primer día de su semana respectiva
+	    //Truncamos ambas fechas al primer día de su semana respectiva
 	    LocalDate start1 = d1.with(wf.dayOfWeek(), 1);
 	    LocalDate start2 = d2.with(wf.dayOfWeek(), 1);
 
 	    return start1.equals(start2);
 	}
 	
-	//Recorrer limites
+	//Recorrer limites y recopilar los que han sido superados
 	public List<Limite> LimitesSuperados() {
 		List<Limite> superados = new LinkedList<>();
 		List<Limite> limites = RepositorioLimites.getLimites();
@@ -200,15 +208,75 @@ public class ControladorDeModelo {
 		return superado;
 	}
 	
+	public List<Limite> limitesSuperadosPasado(){
+		List<Limite> superados = new LinkedList<>();
+		List<Limite> limites = RepositorioLimites.getLimites();
+		limites.stream().filter(l -> haSidoSuperado(l.getId())).forEach(l -> {
+			superados.add(l);
+			l.setSuperado(true);
+		});
+		return superados;
+	}
 	
+	public boolean haSidoSuperado(int limiteId) {
+		boolean superado = false;
+		Limite limite = RepositorioLimites.buscarLimitePorId(limiteId);
+		switch(limite.getTipo()) {
+		case SEMANAL: {
+			if(RepositorioGastos.cantidadGastosSemana() > limite.getCantidad()) {
+				superado = true;
+			}
+		}
+		break;
+		case MENSUAL: {
+			if(RepositorioGastos.cantidadGastosMes() > limite.getCantidad()) {
+				superado = true;
+			}
+		}
+		break;
+		case SEMANAL_CATEGORIA: {
+			if(RepositorioGastos.cantidadGastosSemanaCategoria(limite.getCategoria()) > limite.getCantidad()) {
+				superado = true;
+			}
+		}
+		break;
+		case MENSUAL_CATEGORIA: {
+			if(RepositorioGastos.cantidadGastosMesCategoria(limite.getCategoria()) > limite.getCantidad()) {
+				superado = true;
+			}
+		}
+		break;
+		}
+		return superado;
+	}
+	
+	//Recuperar texto del límite
+	public String getTextoLimiteNotificación(Limite limite) {
+		return limite.getTextoNotificacion();
+	}
+	
+	//Recuperar texto del límite guardado
+	public String getTextoLimiteGuardado(Limite limite) {
+		return limite.getTextoGuardado();
+	}
+	
+	//Conseguir todos los límites
+	public List<Limite> getLimites(){
+		return RepositorioLimites.getLimites();
+	}
+	
+	//Borrar un limite
+	public void borrarLimite(int limiteId) {
+		RepositorioLimites.borrarLimite(limiteId);
+	}
 	
 
 	//Conseguir todos los gastos
-	
 	public List<Gasto> getGastos(){
 		return RepositorioGastos.getGastos();
 	}
 	
+	//	CUENTAS COMPARTIDAS
 	
 	//Creacion de cuenta compartida
 	public void crearCuentaCompartida(List<String> personas) {
@@ -216,6 +284,7 @@ public class ControladorDeModelo {
 		RepositorioCuentasCompartidas.guardarCuenta(cuenta);
 	}
 	
+	//Creación de cuenta compartida con definición de porcentajes
 	public void crearCuentaCompartidaPorcentajes(Map<String, Double> personasXporcentajes) {
 		CuentaCompartida cuenta = new CuentaCompartida(personasXporcentajes);
 		RepositorioCuentasCompartidas.guardarCuenta(cuenta);

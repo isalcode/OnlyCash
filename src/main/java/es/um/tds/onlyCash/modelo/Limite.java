@@ -72,11 +72,22 @@ public class Limite {
 		if(this.categoria == null) {
 			return "Se ha superado el límite " + this.tipo + " de " + this.cantidad + " €";
 		} else {
-			return "Se ha superado el límite " + this.tipo + " de " + this.cantidad + " € de la categoría " + this.categoria;
+			return "Se ha superado el límite " + this.tipo + " de " + this.cantidad + " € || " + this.categoria;
 		}
 		
 		
 	}
+	
+	//método para obtener el texto de la notificación cuando un límite se haya superado
+		public String getTextoGuardado() {
+			if(this.categoria == null) {
+				return "Límite " + this.tipo + " de " + this.cantidad + " €";
+			} else {
+				return "Límite " + this.tipo + " de " + this.cantidad + " € || " + this.categoria;
+			}
+			
+			
+		}
 	
 
 	

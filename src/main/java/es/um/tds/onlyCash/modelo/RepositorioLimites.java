@@ -21,6 +21,10 @@ private static List<Limite> limites = new LinkedList<>();
 	            .findFirst()
 	            .orElse(null);
 	}
+	
+	public static void borrarLimite(int id) {
+		limites.removeIf(l -> l.getId() == id);
+	}
 
 
 }

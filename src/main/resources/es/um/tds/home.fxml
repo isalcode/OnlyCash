@@ -48,21 +48,34 @@
                 <Insets bottom="15" left="15" right="15" top="15" />
             </padding>
 
-            <Label styleClass="title" text="HISTORIAL DE ALERTAS">
+            <Label styleClass="title" text="HISTORIAL DE NOTIFICACIÓN">
                 <font><Font size="20" /></font>
             <VBox.margin>
                <Insets top="40.0" />
             </VBox.margin>
             </Label>
 
-            <ScrollPane fitToHeight="true" fitToWidth="true" VBox.vgrow="ALWAYS">
+            <ScrollPane fitToHeight="true" fitToWidth="true" maxHeight="400.0" maxWidth="500.0" VBox.vgrow="ALWAYS">
             <VBox.margin>
                <Insets left="10.0" right="10.0" />
             </VBox.margin>
             <content>
-               <VBox fx:id="contenedorHistorial" prefHeight="200.0" prefWidth="100.0" styleClass="resultadosPanel" />
+               <VBox fx:id="contenedorHistorial" styleClass="resultadosPanel" />
             </content>
             </ScrollPane>
+         <Label styleClass="title" text="LÍMITES CREADOS">
+            <font>
+               <Font size="20.0" />
+            </font>
+         </Label>
+         <ScrollPane fitToHeight="true" fitToWidth="true" maxHeight="400.0" maxWidth="500.0" VBox.vgrow="ALWAYS">
+         	<VBox.margin>
+               <Insets left="10.0" right="10.0" />
+            </VBox.margin>
+            <content>
+               <VBox fx:id="contenedorLimitesCreados" minHeight="100.0" styleClass="resultadosPanel" />
+            </content>
+         </ScrollPane>
 
             <Separator />
             <Label styleClass="title" text="Configurar límite">
