@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.CuentaCompartida;
 import es.um.tds.onlyCash.modelo.Gasto;
+import es.um.tds.onlyCash.modelo.HistorialAlertas;
 import es.um.tds.onlyCash.modelo.Limite;
 import es.um.tds.onlyCash.modelo.RepositorioCategorias;
 import es.um.tds.onlyCash.modelo.RepositorioCuentasCompartidas;
@@ -208,48 +209,19 @@ public class ControladorDeModelo {
 		return superado;
 	}
 	
-	public List<Limite> limitesSuperadosPasado(){
-		List<Limite> superados = new LinkedList<>();
-		List<Limite> limites = RepositorioLimites.getLimites();
-		limites.stream().filter(l -> haSidoSuperado(l.getId())).forEach(l -> {
-			superados.add(l);
-			l.setSuperado(true);
-		});
-		return superados;
+	//Manejar historial de alertas
+	public List<Limite> getAlertas(){
+		HistorialAlertas historial = HistorialAlertas.getInstancia();
+		return historial.getAlertas();
 	}
 	
-	public boolean haSidoSuperado(int limiteId) {
-		boolean superado = false;
-		Limite limite = RepositorioLimites.buscarLimitePorId(limiteId);
-		switch(limite.getTipo()) {
-		case SEMANAL: {
-			if(RepositorioGastos.cantidadGastosSemana() > limite.getCantidad()) {
-				superado = true;
-			}
-		}
-		break;
-		case MENSUAL: {
-			if(RepositorioGastos.cantidadGastosMes() > limite.getCantidad()) {
-				superado = true;
-			}
-		}
-		break;
-		case SEMANAL_CATEGORIA: {
-			if(RepositorioGastos.cantidadGastosSemanaCategoria(limite.getCategoria()) > limite.getCantidad()) {
-				superado = true;
-			}
-		}
-		break;
-		case MENSUAL_CATEGORIA: {
-			if(RepositorioGastos.cantidadGastosMesCategoria(limite.getCategoria()) > limite.getCantidad()) {
-				superado = true;
-			}
-		}
-		break;
-		}
-		return superado;
+	//añadir una alerta al historial
+	public void addAlertaHistorial(Limite alerta) {
+		HistorialAlertas historial = HistorialAlertas.getInstancia();
+		historial.addAlerta(alerta);
 	}
 	
+
 	//Recuperar texto del límite
 	public String getTextoLimiteNotificación(Limite limite) {
 		return limite.getTextoNotificacion();
