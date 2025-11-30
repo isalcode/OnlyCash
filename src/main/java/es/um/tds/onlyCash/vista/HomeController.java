@@ -133,6 +133,7 @@ public class HomeController {
     	SetRoot.switchTo("cuentasComp");
     }
     
+    //inicialización
     
     @FXML
     public void initialize() {

@@ -8,9 +8,12 @@ public class Categoria {
 	//propiedades
 	private String tipo;
 	private List<Gasto> gastos;
+	private final int id;
+	private static int contador = 0;
 	
 	//constructor
 	public Categoria(String nombre) {
+		this.id = contador++;
 		tipo = nombre;
 		gastos = new LinkedList<>();
 	}
@@ -26,6 +29,14 @@ public class Categoria {
 	
 	public void setGastos(List<Gasto> gastos) {
 		this.gastos = gastos;
+	}
+	
+	public void addGasto(Gasto gasto) {
+		gastos.add(gasto);
+	}
+	
+	public void borrarGasto(Gasto gasto) {
+		gastos.remove(gasto);
 	}
 
 	@Override

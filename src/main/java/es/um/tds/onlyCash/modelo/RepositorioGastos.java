@@ -37,8 +37,8 @@ public class RepositorioGastos {
     }
     
     public static List<Gasto> filtrarGastosCategoria(List<Categoria> categorias){
-    	return gastos.stream()
-                .filter(g -> categorias.contains(g.getCategoria()))
+    	return categorias.stream()
+                .flatMap(c -> c.getGastos().stream())
                 .collect(Collectors.toList());
     }
     

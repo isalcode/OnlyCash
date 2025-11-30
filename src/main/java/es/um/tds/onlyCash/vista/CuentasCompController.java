@@ -51,6 +51,30 @@ public class CuentasCompController {
 	@FXML
 	private Button crearCuentaBtn;
 	
+	@FXML 
+	private VBox contenedorCuentas; // Donde van las tarjetas de cuentas
+
+    // --- FXML: CENTRO (Todo esto está oculto al principio) ---
+    @FXML 
+    private VBox panelCentral;      // El padre de todo el centro
+    
+    @FXML 
+    private VBox contenedorMiembros;// Donde van las filas de saldos
+    
+    @FXML 
+    private ChoiceBox<String> selectorPagador;
+    
+    @FXML 
+    private TextField inputImporte;
+    
+    @FXML 
+    private Button btnAnadirGasto;
+    
+    @FXML
+    private Label errorAddGasto;
+    
+    private CuentaCompartida cuentaActual = null;
+	
 	private Map<String, Double> participantesTemporales = new HashMap<>();
 	
 	public void initialize() {
@@ -172,26 +196,7 @@ public class CuentasCompController {
 	    
 	};
 	
-	@FXML 
-	private VBox contenedorCuentas; // Donde van las tarjetas de cuentas
-
-    // --- FXML: CENTRO (Todo esto está oculto al principio) ---
-    @FXML 
-    private VBox panelCentral;      // El padre de todo el centro
-    
-    @FXML 
-    private VBox contenedorMiembros;// Donde van las filas de saldos
-    
-    @FXML 
-    private ChoiceBox<String> selectorPagador;
-    
-    @FXML 
-    private TextField inputImporte;
-    
-    @FXML 
-    private Button btnAnadirGasto;
-    
-    private CuentaCompartida cuentaActual = null;
+	
 	
 	/**
      * Dibuja las cajas de cuentas en la izquierda
@@ -257,17 +262,22 @@ public class CuentasCompController {
     
     private void accionAnadirGasto() {
         if (cuentaActual == null) return;
+        errorAddGasto.setText("");
         
         String pagador = selectorPagador.getValue();
         String importeStr = inputImporte.getText();
 
         if (pagador == null || importeStr.isEmpty()) {
-            // Muestra error (puedes usar un Alert o un Label de error en el centro)
+        	errorAddGasto.setText("Campo vacío");
             return; 
         }
 
         try {
             double importe = Double.parseDouble(importeStr);
+            if(importe <= 0) {
+            	errorAddGasto.setText("Importe no válido");
+            	return;
+            }
             
             // 1. Llamar a tu modelo
             controlador.addGastoCuentaCompartida(cuentaActual.getId(), pagador, importe);
@@ -279,7 +289,7 @@ public class CuentasCompController {
             inputImporte.setText("");
             
         } catch (NumberFormatException e) {
-            System.out.println("Importe no válido");
+        	errorAddGasto.setText("Importe no válido");
         }
     }
 
