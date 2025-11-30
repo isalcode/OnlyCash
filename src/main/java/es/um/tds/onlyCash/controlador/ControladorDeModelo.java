@@ -43,18 +43,44 @@ public class ControladorDeModelo {
 		Categoria categoria = new Categoria(nombreCategoria);
 		Gasto gasto = new Gasto(descripcion, categoria, cantidad);
 		RepositorioGastos.guardarGasto(gasto);
-		
-		
+		//añadimos el gasto a su categoría correspondiente
+		List<Gasto> gastos = categoria.getGastos();
+		gastos.add(gasto);
+		categoria.setGastos(gastos);
 	}
 	
 	//Método para editar gasto
 	public void editarGasto(int id, String descripcion, String nombreCategoria, double cantidad) {
+		Categoria categoriaAnt = RepositorioGastos.buscarGastoPorId(id).getCategoria();
 		Categoria categoria = new Categoria(nombreCategoria);
-		RepositorioGastos.editarGasto(id, descripcion, categoria, cantidad);
+		
+		Gasto gastoAnt = RepositorioGastos.buscarGastoPorId(id);
+		if(categoriaAnt.equals(categoria)) {
+			RepositorioGastos.editarGasto(id, descripcion, categoria, cantidad);
+		} else {
+			//eliminamos de la lista anterior
+			List<Gasto> gastosAnt = categoriaAnt.getGastos();
+			gastosAnt.remove(gastoAnt);
+			categoria.setGastos(gastosAnt);
+			RepositorioGastos.editarGasto(id, descripcion, categoria, cantidad);
+			//añadimos a la nueva lista
+			Gasto gasto = RepositorioGastos.buscarGastoPorId(id);
+			List<Gasto> gastos = categoria.getGastos();
+			gastos.add(gasto);
+			categoria.setGastos(gastos);
+			
+		}
+		
+		
 	}
 	
 	//Método para borrar gasto
 	public void borrarGasto(int idGasto) {
+		Gasto gasto = RepositorioGastos.buscarGastoPorId(idGasto);
+		Categoria cat = gasto.getCategoria();
+		List<Gasto> gastos = cat.getGastos();
+		gastos.remove(gasto);
+		cat.setGastos(gastos);
 		RepositorioGastos.eliminarGasto(idGasto);
 	}
 	
