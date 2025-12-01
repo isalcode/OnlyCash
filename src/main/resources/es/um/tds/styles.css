@@ -77,7 +77,7 @@
 
 .choice-box > .label{
 	-fx-text-fill: #fee;
-	-fx-font-size: 14px;
+	-fx-font-size: 18px;
 }
 
 .choice-box .arrow-button {
@@ -91,11 +91,13 @@
 .text-area {
     -fx-control-inner-background: #fee;   
 	-fx-text-fill: #245;
+	-fx-border-color: transparent;
 }
 
 .date-picker .text-field {
     -fx-control-inner-background: #fee;  
-    -fx-text-fill: #245;                     
+    -fx-text-fill: #245;  
+	-fx-font-size: 18px;                   
 }
 
 .date-picker-popup {
@@ -202,7 +204,7 @@
 	-fx-background-color: #fee;
 	-fx-text-fill: #245;
 	-fx-font-size: 16px;
-	-fx-padding: 10px 0px 10px 10px;
+	-fx-padding: 10px 10px 10px 10px;
 	-fx-font-weight: bold;
 	-fx-border-color: #245;
 }
@@ -211,7 +213,7 @@
 	-fx-background-color: #fee;
 	-fx-text-fill: #245;
 	-fx-font-size: 16px;
-	-fx-padding: 10px 0px 10px 10px;
+	-fx-padding: 10px 10px 10px 10px;
 	-fx-font-weight: bold;
 	-fx-border-color: #245;
 }

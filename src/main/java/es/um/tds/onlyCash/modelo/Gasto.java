@@ -13,12 +13,12 @@ public class Gasto {
 	private Categoria categoria;
 	
 	//constructor
-	public Gasto(String descripcion, Categoria categoria, double cantidad) {
+	public Gasto(String descripcion, Categoria categoria, double cantidad, LocalDate fecha) {
 		this.id = contador++;
 		this.descripcion = descripcion;
 		this.categoria = categoria;
 		this.cantidad = cantidad;
-		this.fecha = LocalDate.now();
+		this.fecha = fecha;
 	}
 
 	//getters y setters

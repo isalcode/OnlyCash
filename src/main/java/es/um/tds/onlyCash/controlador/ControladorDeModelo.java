@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.CuentaCompartida;
 import es.um.tds.onlyCash.modelo.Gasto;
+import es.um.tds.onlyCash.modelo.HistorialAlertas;
 import es.um.tds.onlyCash.modelo.Limite;
 import es.um.tds.onlyCash.modelo.RepositorioCategorias;
 import es.um.tds.onlyCash.modelo.RepositorioCuentasCompartidas;
@@ -37,36 +38,70 @@ public class ControladorDeModelo {
 	//GASTOS
 	
 	//Método para añadir gasto
-	public void addGasto(String descripcion, String nombreCategoria, double cantidad) {
+	public void addGasto(String descripcion, String nombreCategoria, double cantidad, LocalDate fecha) {
+		List<String> cats = RepositorioCategorias.getCategorias().stream().map(c -> c.getTipo()).collect(Collectors.toList());
+		Categoria categoria = null;
+		if(cats.contains(nombreCategoria)) {
+			categoria = RepositorioCategorias.getCategoria(nombreCategoria);
+		} else {
+			categoria = new Categoria(nombreCategoria);
+		}
 		
-		Categoria categoria = new Categoria(nombreCategoria);
-		Gasto gasto = new Gasto(descripcion, categoria, cantidad);
+		Gasto gasto = new Gasto(descripcion, categoria, cantidad, fecha);
 		RepositorioGastos.guardarGasto(gasto);
-		
-		
+		//añadimos el gasto a su categoría correspondiente
+		categoria.addGasto(gasto);
+	
 	}
 	
 	//Método para editar gasto
-	public void editarGasto(int id, String descripcion, String nombreCategoria, double cantidad) {
-		Categoria categoria = new Categoria(nombreCategoria);
-		RepositorioGastos.editarGasto(id, descripcion, categoria, cantidad);
+	public void editarGasto(int id, String descripcion, String nombreCategoria, double cantidad, LocalDate fecha) {
+		Categoria categoriaAnt = RepositorioGastos.buscarGastoPorId(id).getCategoria();
+		List<String> cats = RepositorioCategorias.getCategorias().stream().map(c -> c.getTipo()).collect(Collectors.toList());
+		Categoria categoria = null;
+		if(cats.contains(nombreCategoria)) {
+			categoria = RepositorioCategorias.getCategoria(nombreCategoria);
+		} else {
+			categoria = new Categoria(nombreCategoria);
+		}
+		
+		Gasto gastoAnt = RepositorioGastos.buscarGastoPorId(id);
+		if(categoriaAnt.equals(categoria)) {
+			RepositorioGastos.editarGasto(id, descripcion, categoria, cantidad, fecha);
+		} else {
+			//eliminamos de la lista anterior
+			categoriaAnt.borrarGasto(gastoAnt);
+			RepositorioGastos.editarGasto(id, descripcion, categoria, cantidad, fecha);
+			//añadimos a la nueva lista
+			Gasto gasto = RepositorioGastos.buscarGastoPorId(id);
+			categoria.addGasto(gasto);
+			
+		}
+		
+		
 	}
 	
 	//Método para borrar gasto
 	public void borrarGasto(int idGasto) {
-		RepositorioGastos.eliminarGasto(idGasto);
+		Gasto gasto = RepositorioGastos.buscarGastoPorId(idGasto);
+		Categoria cat = gasto.getCategoria();
+		cat.borrarGasto(gasto);
 	}
 	
 	//Método para crear nuevas categorias
 	public void addNuevaCategoria(String nombreCategoria) {
-		Categoria categoria = new Categoria(nombreCategoria);
-		RepositorioCategorias.guardarCategoria(categoria);
+		List<String> cats = RepositorioCategorias.getCategorias().stream().map(c -> c.getTipo()).collect(Collectors.toList());
+		if(!cats.contains(nombreCategoria)) {
+			Categoria categoria = new Categoria(nombreCategoria);
+			RepositorioCategorias.guardarCategoria(categoria);
+		}
+		
 	}
 	
 	//Métodos de filtrado
 	public List<Gasto> filtrarGastos(List<String> listaCategorias, List<String> listaMeses) {
 		if(!listaCategorias.isEmpty()) {
-			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> new Categoria(nombre)).collect(Collectors.toList());
+			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> RepositorioCategorias.getCategoria(nombre)).collect(Collectors.toList());
 			if(listaMeses.isEmpty()) {
 				return RepositorioGastos.filtrarGastosCategoria(listaCat);
 			} else {
@@ -83,7 +118,7 @@ public class ControladorDeModelo {
 		if(listaCategorias.isEmpty()) {
 			return RepositorioGastos.filtrarGastosPorIntervalo(fecha1, fecha2);
 		} else {
-			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> new Categoria(nombre)).collect(Collectors.toList());
+			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> RepositorioCategorias.getCategoria(nombre)).collect(Collectors.toList());
 			return RepositorioGastos.filtrarGastosIntervaloCategorias(fecha1, fecha2, listaCat);
 		}
 	}
@@ -208,48 +243,19 @@ public class ControladorDeModelo {
 		return superado;
 	}
 	
-	public List<Limite> limitesSuperadosPasado(){
-		List<Limite> superados = new LinkedList<>();
-		List<Limite> limites = RepositorioLimites.getLimites();
-		limites.stream().filter(l -> haSidoSuperado(l.getId())).forEach(l -> {
-			superados.add(l);
-			l.setSuperado(true);
-		});
-		return superados;
+	//Manejar historial de alertas
+	public List<Limite> getAlertas(){
+		HistorialAlertas historial = HistorialAlertas.getInstancia();
+		return historial.getAlertas();
 	}
 	
-	public boolean haSidoSuperado(int limiteId) {
-		boolean superado = false;
-		Limite limite = RepositorioLimites.buscarLimitePorId(limiteId);
-		switch(limite.getTipo()) {
-		case SEMANAL: {
-			if(RepositorioGastos.cantidadGastosSemana() > limite.getCantidad()) {
-				superado = true;
-			}
-		}
-		break;
-		case MENSUAL: {
-			if(RepositorioGastos.cantidadGastosMes() > limite.getCantidad()) {
-				superado = true;
-			}
-		}
-		break;
-		case SEMANAL_CATEGORIA: {
-			if(RepositorioGastos.cantidadGastosSemanaCategoria(limite.getCategoria()) > limite.getCantidad()) {
-				superado = true;
-			}
-		}
-		break;
-		case MENSUAL_CATEGORIA: {
-			if(RepositorioGastos.cantidadGastosMesCategoria(limite.getCategoria()) > limite.getCantidad()) {
-				superado = true;
-			}
-		}
-		break;
-		}
-		return superado;
+	//añadir una alerta al historial
+	public void addAlertaHistorial(Limite alerta) {
+		HistorialAlertas historial = HistorialAlertas.getInstancia();
+		historial.addAlerta(alerta);
 	}
 	
+
 	//Recuperar texto del límite
 	public String getTextoLimiteNotificación(Limite limite) {
 		return limite.getTextoNotificacion();

@@ -51,7 +51,7 @@
                 <Insets bottom="15" left="15" right="15" top="15" />
             </padding>
 
-            <Label styleClass="title" text="HISTORIAL DE NOTIFICACIÓN">
+            <Label styleClass="title" text="HISTORIAL DE NOTIFICACIONES">
                 <font><Font size="20" /></font>
             <VBox.margin>
                <Insets top="40.0" />
@@ -171,38 +171,59 @@
                                  <Insets top="30.0" />
                               </VBox.margin></TextField>
                               </VBox>
-      
-                              <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
-                           <Label fx:id="errorNuevaCategoria" styleClass="errorTexto">
-                              <font>
-                                 <Font size="14.0" />
-                              </font>
-                           </Label>
-                                  <Label styleClass="subtitle" text="Categoría">
-                              <font>
-                                 <Font size="24" />
-                              </font>
-                           </Label>
-                           <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
-                              <children>
-                                 <ChoiceBox fx:id="cbCategoria1" prefWidth="150.0" styleClass="michoice" />
-                                 <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
-                                    <children>
-                                       <TextField fx:id="categoriaNuevaText" promptText="Crear nueva" styleClass="Input">
-                                          <font>
-                                             <Font size="18.0" />
-                                          </font>
-                                       </TextField>
-                                       <Button fx:id="categoriaNuevaBtn" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#crearNuevaCategoria" styleClass="CommonButton" text="+">
-                                          <font>
-                                             <Font size="18.0" />
-                                          </font>
-                                       </Button>
-                                    </children>
-                                 </HBox>
-                              </children>
-                           </HBox>
-                              </VBox>
+                        <VBox alignment="CENTER">
+                           <children>
+                              <Label styleClass="subtitle" text="Fecha">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                              </Label>
+                              <DatePicker fx:id="fechaAddGasto">
+                                 <VBox.margin>
+                                    <Insets top="30.0" />
+                                 </VBox.margin>
+                              </DatePicker>
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label fx:id="errorNuevaCategoria" styleClass="errorTexto">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                                     <Label styleClass="subtitle" text="Categoría">
+                                 <font>
+                                    <Font size="24" />
+                                 </font>
+                              </Label>
+                              <ChoiceBox fx:id="cbCategoria1" maxWidth="200.0" styleClass="michoice">
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </ChoiceBox>
+                              <HBox alignment="CENTER">
+                                 <children>
+                                    <TextField fx:id="categoriaNuevaText" maxWidth="200.0" promptText="Crear nueva" styleClass="Input">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets top="30.0" />
+                                       </HBox.margin>
+                                    </TextField>
+                                    <Button fx:id="categoriaNuevaBtn" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#crearNuevaCategoria" styleClass="CommonButton" text="+">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets top="30.0" />
+                                       </HBox.margin>
+                                    </Button>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
                           </HBox>
       
                           <VBox alignment="TOP_CENTER" VBox.vgrow="ALWAYS">

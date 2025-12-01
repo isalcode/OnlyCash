@@ -139,6 +139,7 @@
                               <Insets left="100.0" right="100.0" />
                            </VBox.margin>
                         </TextField>
+                        <Label fx:id="errorAddGasto" styleClass="errorTexto" />
                         <Button fx:id="btnAnadirGasto" mnemonicParsing="false" styleClass="CommonButton" text="Añadir">
                			   <font><Font size="24" /></font>
                			</Button>

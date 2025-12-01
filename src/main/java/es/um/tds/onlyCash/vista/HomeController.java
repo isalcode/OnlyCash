@@ -80,6 +80,9 @@ public class HomeController {
 
     @FXML
     private ChoiceBox<String> cbCategoria1;
+    
+    @FXML
+    private DatePicker fechaAddGasto;
 
     @FXML
     private Button anadirGastoBtn;
@@ -133,17 +136,22 @@ public class HomeController {
     	SetRoot.switchTo("cuentasComp");
     }
     
+
     @FXML
     private void switchToConsola() throws IOException {
     	SetRoot.switchTo("consola");
     }
     
+    //inicialización
+
     
     @FXML
     public void initialize() {
         inicializarChoiceBoxes();
         refrescarLimitesGuardados();
         refrescarHistorialNotifs();
+        //inicializamos a la fecha de hoy
+        fechaAddGasto.setValue(LocalDate.now());
     }
     
     //método de inicialización para las choice boxes
@@ -211,10 +219,19 @@ public class HomeController {
         }
         
         String categoria = cbCategoria1.getValue();
+        
+        LocalDate fecha = fechaAddGasto.getValue();
+
+        if (fecha == null) {
+            errorLabel.setText("El campo fecha no es válido");
+            return;
+        }
+        
+        
 
         // Si todo está bien añadir gasto y guardarlo
         //System.out.println("Gasto válido: " + cantidad + " | " + descripcionTexto + " | " + categoria);
-        controlador.addGasto(descripcionTexto, categoria, cantidad);
+        controlador.addGasto(descripcionTexto, categoria, cantidad, fecha);
         
         
         //Notificar que el gasto se ha añadido
@@ -228,6 +245,7 @@ public class HomeController {
         cantidadGasto.clear();
         descripcionGasto.clear();
         
+        //comprobamos si se ha superado algún límite
         List<Limite> limitesSuperados = controlador.LimitesSuperados();
         for(Limite limite : limitesSuperados) {
         	 Alert alertSuperado = new Alert(Alert.AlertType.INFORMATION);
@@ -236,13 +254,14 @@ public class HomeController {
              alertSuperado.setContentText(controlador.getTextoLimiteNotificación(limite));
              alertSuperado.show();
              addHistorial(limite.getTextoNotificacion());
+             controlador.addAlertaHistorial(limite);
         }
     }
     
     //método de inicialización del historial
     
     public void refrescarHistorialNotifs() {
-    	List<Limite> limitesSuperados = controlador.limitesSuperadosPasado();
+    	List<Limite> limitesSuperados = controlador.getAlertas();
         for(Limite limite : limitesSuperados) {
              addHistorial(limite.getTextoNotificacion());
         }
@@ -308,7 +327,7 @@ public class HomeController {
     	
     	borrarLimite.setOnAction(e -> {
     		controlador.borrarLimite(idLimite);
-    		contenedorLimitesCreados.getChildren().clear();
+    		contenedorLimitesCreados.getChildren().remove(fila);
     	});
     	
     	fila.getChildren().addAll(textoAlerta, crearSpacer(), borrarLimite);
@@ -341,7 +360,7 @@ public class HomeController {
         	
         	borrarLimite.setOnAction(e -> {
         		controlador.borrarLimite(limite.getId());
-        		contenedorLimitesCreados.getChildren().clear();
+        		contenedorLimitesCreados.getChildren().remove(fila);
         	});
         	
         	fila.getChildren().addAll(textoAlerta, crearSpacer(), borrarLimite);
@@ -365,7 +384,7 @@ public class HomeController {
             fila.setAlignment(Pos.CENTER_LEFT);
             fila.setSpacing(20);
             fila.getStyleClass().add("resultadoGasto");
-            fila.setPadding(new Insets(10, 0, 10, 0));
+            fila.setPadding(new Insets(10, 10, 10, 0));
 
             // --- GridPane con columnas ---
             GridPane grid = new GridPane();
@@ -531,7 +550,8 @@ public class HomeController {
     	        && estadoDatePicker(filtroFecha1).equals("vacio") 
     	        && estadoDatePicker(filtroFecha2).equals("vacio")) {
 
-    	    errorFiltrar.setText("No hay ningún filtro aplicado");
+    	    mostrarResultados(controlador.getGastos());
+    	    numResultados.setText(controlador.getGastos().size() + " resultados");
     	    return;
 
     	} else if(estadoDatePicker(filtroFecha1).equals("invalido") 
@@ -626,6 +646,8 @@ public class HomeController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        
+        filtrarGastos();
     }
     
     

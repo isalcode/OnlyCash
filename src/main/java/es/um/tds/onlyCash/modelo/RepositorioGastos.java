@@ -25,11 +25,12 @@ public class RepositorioGastos {
             .orElse(null);
     }
     
-    public static void editarGasto(int id, String descripcion, Categoria categoria, double cantidad) {
+    public static void editarGasto(int id, String descripcion, Categoria categoria, double cantidad, LocalDate fecha) {
 		Gasto gasto = buscarGastoPorId(id);
 		gasto.setDescripcion(descripcion);
 		gasto.setCategoria(categoria);
 		gasto.setCantidad(cantidad);
+		gasto.setFecha(fecha);
 	}
 
     public static void eliminarGasto(int id) {
@@ -37,8 +38,8 @@ public class RepositorioGastos {
     }
     
     public static List<Gasto> filtrarGastosCategoria(List<Categoria> categorias){
-    	return gastos.stream()
-                .filter(g -> categorias.contains(g.getCategoria()))
+    	return categorias.stream()
+                .flatMap(c -> c.getGastos().stream())
                 .collect(Collectors.toList());
     }
     
