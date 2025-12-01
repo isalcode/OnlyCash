@@ -25,6 +25,10 @@ public class ComandoAddGasto implements IComando {
             String categoria = args[2];
             String descripcion = args[3];
             
+            if(!controlador.getNombreCategorias().contains(categoria)) {
+            	return "La categoria "+ categoria + " no existe, usa el comando addcategoria para crear una nueva categoría";
+            }
+            
             LocalDate fecha;
             
             if (args.length == 5) {

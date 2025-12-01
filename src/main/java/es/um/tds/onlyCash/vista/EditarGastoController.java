@@ -5,6 +5,7 @@ import java.time.LocalDate;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Gasto;
+import es.um.tds.onlyCash.modelo.RepositorioCategorias;
 import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
@@ -38,7 +39,7 @@ public class EditarGastoController {
 	@FXML
     public void initialize() {
 		errorEditarGasto.setText("");
-		categoriaEdit.getItems().addAll("Transporte", "Alimentación", "Entretenimiento");
+		categoriaEdit.getItems().addAll(controlador.getNombreCategorias());
 		
 		
 		guardarBtn.setOnAction(e -> {
