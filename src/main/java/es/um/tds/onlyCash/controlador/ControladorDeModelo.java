@@ -38,7 +38,7 @@ public class ControladorDeModelo {
 	//GASTOS
 	
 	//Método para añadir gasto
-	public void addGasto(String descripcion, String nombreCategoria, double cantidad) {
+	public void addGasto(String descripcion, String nombreCategoria, double cantidad, LocalDate fecha) {
 		List<String> cats = RepositorioCategorias.getCategorias().stream().map(c -> c.getTipo()).collect(Collectors.toList());
 		Categoria categoria = null;
 		if(cats.contains(nombreCategoria)) {
@@ -47,7 +47,7 @@ public class ControladorDeModelo {
 			categoria = new Categoria(nombreCategoria);
 		}
 		
-		Gasto gasto = new Gasto(descripcion, categoria, cantidad);
+		Gasto gasto = new Gasto(descripcion, categoria, cantidad, fecha);
 		RepositorioGastos.guardarGasto(gasto);
 		//añadimos el gasto a su categoría correspondiente
 		categoria.addGasto(gasto);
@@ -55,7 +55,7 @@ public class ControladorDeModelo {
 	}
 	
 	//Método para editar gasto
-	public void editarGasto(int id, String descripcion, String nombreCategoria, double cantidad) {
+	public void editarGasto(int id, String descripcion, String nombreCategoria, double cantidad, LocalDate fecha) {
 		Categoria categoriaAnt = RepositorioGastos.buscarGastoPorId(id).getCategoria();
 		List<String> cats = RepositorioCategorias.getCategorias().stream().map(c -> c.getTipo()).collect(Collectors.toList());
 		Categoria categoria = null;
@@ -67,11 +67,11 @@ public class ControladorDeModelo {
 		
 		Gasto gastoAnt = RepositorioGastos.buscarGastoPorId(id);
 		if(categoriaAnt.equals(categoria)) {
-			RepositorioGastos.editarGasto(id, descripcion, categoria, cantidad);
+			RepositorioGastos.editarGasto(id, descripcion, categoria, cantidad, fecha);
 		} else {
 			//eliminamos de la lista anterior
 			categoriaAnt.borrarGasto(gastoAnt);
-			RepositorioGastos.editarGasto(id, descripcion, categoria, cantidad);
+			RepositorioGastos.editarGasto(id, descripcion, categoria, cantidad, fecha);
 			//añadimos a la nueva lista
 			Gasto gasto = RepositorioGastos.buscarGastoPorId(id);
 			categoria.addGasto(gasto);

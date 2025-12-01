@@ -80,6 +80,9 @@ public class HomeController {
 
     @FXML
     private ChoiceBox<String> cbCategoria1;
+    
+    @FXML
+    private DatePicker fechaAddGasto;
 
     @FXML
     private Button anadirGastoBtn;
@@ -140,6 +143,8 @@ public class HomeController {
         inicializarChoiceBoxes();
         refrescarLimitesGuardados();
         refrescarHistorialNotifs();
+        //inicializamos a la fecha de hoy
+        fechaAddGasto.setValue(LocalDate.now());
     }
     
     //método de inicialización para las choice boxes
@@ -207,10 +212,19 @@ public class HomeController {
         }
         
         String categoria = cbCategoria1.getValue();
+        
+        LocalDate fecha = fechaAddGasto.getValue();
+
+        if (fecha == null) {
+            errorLabel.setText("El campo fecha no es válido");
+            return;
+        }
+        
+        
 
         // Si todo está bien añadir gasto y guardarlo
         //System.out.println("Gasto válido: " + cantidad + " | " + descripcionTexto + " | " + categoria);
-        controlador.addGasto(descripcionTexto, categoria, cantidad);
+        controlador.addGasto(descripcionTexto, categoria, cantidad, fecha);
         
         
         //Notificar que el gasto se ha añadido

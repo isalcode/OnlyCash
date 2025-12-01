@@ -25,11 +25,12 @@ public class RepositorioGastos {
             .orElse(null);
     }
     
-    public static void editarGasto(int id, String descripcion, Categoria categoria, double cantidad) {
+    public static void editarGasto(int id, String descripcion, Categoria categoria, double cantidad, LocalDate fecha) {
 		Gasto gasto = buscarGastoPorId(id);
 		gasto.setDescripcion(descripcion);
 		gasto.setCategoria(categoria);
 		gasto.setCantidad(cantidad);
+		gasto.setFecha(fecha);
 	}
 
     public static void eliminarGasto(int id) {

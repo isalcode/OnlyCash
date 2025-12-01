@@ -1,6 +1,7 @@
 package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
+import java.time.LocalDate;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Gasto;
@@ -29,12 +30,15 @@ public class EditarGastoController {
 	private ChoiceBox<String> categoriaEdit;
 	
 	@FXML
+	private DatePicker fechaEditGasto;
+	
+	@FXML
 	private Button guardarBtn;
 	
 	@FXML
     public void initialize() {
 		errorEditarGasto.setText("");
-		categoriaEdit.getItems().addAll("Trasnporte", "Alimentación", "Entretenimiento");
+		categoriaEdit.getItems().addAll("Transporte", "Alimentación", "Entretenimiento");
 		
 		
 		guardarBtn.setOnAction(e -> {
@@ -61,8 +65,16 @@ public class EditarGastoController {
 	            errorEditarGasto.setText("La cantidad debe ser mayor que cero.");
 	            return;
 	        }
+	        
+	        LocalDate fecha = fechaEditGasto.getValue();
+
+	        if (fecha == null) {
+	            errorEditarGasto.setText("El campo fecha no es válido");
+	            return;
+	        }
+	        
 			
-			controlador.editarGasto(this.gasto.getId(), descripcion, categoriaEdit.getValue(), cantidadNum);
+			controlador.editarGasto(this.gasto.getId(), descripcion, categoriaEdit.getValue(), cantidadNum, fecha);
 			
 			Stage stage = (Stage) guardarBtn.getScene().getWindow();
 		    stage.close();
@@ -78,6 +90,7 @@ public class EditarGastoController {
 		cantidadEdit.setText(String.valueOf(this.gasto.getCantidad()));
 		descripcionEdit.setText(this.gasto.getDescripcion());
 		categoriaEdit.setValue(this.gasto.getCategoria().toString());
+		fechaEditGasto.setValue(this.gasto.getFecha());
 	}
 	
 	
