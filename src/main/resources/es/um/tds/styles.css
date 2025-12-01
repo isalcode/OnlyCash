@@ -54,6 +54,24 @@
 	-fx-font-size:24px;
 }
 
+
+.delButton{
+	-fx-background-color: #e58;
+	-fx-text-fill: #fee;
+	-fx-font-weight: bold;
+	-fx-font-size: 24px;
+}
+
+#categoriaNuevaBtn{
+	-fx-background-color: #85c;
+}
+
+.delButton:hover{
+	-fx-opacity: 0.7;
+	-fx-font-size:24px;
+}
+
+
 .abrirButton{
 	-fx-background-color: #245;
 	-fx-text-fill: #fee;
@@ -177,19 +195,19 @@
 }
 
 .editBtn{
-	-fx-background-color: #245;
+	-fx-background-color: #85c;
 	-fx-font-weight: bold;
 	-fx-text-fill: #fee;
 	-fx-font-size: 14px;
 }
 
-.borrBtn:hover{
+.borrarBtn:hover{
 	-fx-opacity: 0.7;
 	-fx-font-size: 14px;
 }
 
-.borrBtn{
-	-fx-background-color: #245;
+.borrarBtn{
+	-fx-background-color: #e58;
 	-fx-font-weight: bold;
 	-fx-text-fill: #fee;
 	-fx-font-size: 14px;

@@ -7,6 +7,7 @@ import java.util.List;
 
 import es.um.tds.App;
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
+import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.Gasto;
 import es.um.tds.onlyCash.modelo.Limite;
 import javafx.fxml.FXML;
@@ -121,8 +122,9 @@ public class HomeController {
     @FXML
     private TextField categoriaNuevaText;
     
+    //eliminación de categorías
     @FXML
-    private Label errorNuevaCategoria;
+    private Button borrarCatBtn;
     
     //métodos de cambio de ventana
 
@@ -197,7 +199,7 @@ public class HomeController {
         String descripcionTexto = descripcionGasto.getText().trim();
 
         //Comprobación campos vacíos
-        if (cantidadTexto.isEmpty() || descripcionTexto.isEmpty()) {
+        if (cantidadTexto.isEmpty() || descripcionTexto.isEmpty() || cbCategoria1.getValue() == null) {
             errorLabel.setText("Debes rellenar todos los campos.");
             return;
         }
@@ -323,7 +325,7 @@ public class HomeController {
     	
     	borrarLimite.setText("Borrar");
     	
-    	borrarLimite.getStyleClass().add("borrBtn");
+    	borrarLimite.getStyleClass().add("borrarBtn");
     	
     	borrarLimite.setOnAction(e -> {
     		controlador.borrarLimite(idLimite);
@@ -356,7 +358,7 @@ public class HomeController {
         	
         	borrarLimite.setText("Borrar");
         	
-        	borrarLimite.getStyleClass().add("borrBtn");
+        	borrarLimite.getStyleClass().add("borrarBtn");
         	
         	borrarLimite.setOnAction(e -> {
         		controlador.borrarLimite(limite.getId());
@@ -424,7 +426,7 @@ public class HomeController {
 
             Button borrarBtn = new Button("Borrar");
             borrarBtn.setFont(Font.font(14));
-            borrarBtn.getStyleClass().add("editBtn");
+            borrarBtn.getStyleClass().add("borrarBtn");
             borrarBtn.setMinWidth(Region.USE_PREF_SIZE); 
             
             borrarBtn.setOnAction(e -> {
@@ -593,14 +595,14 @@ public class HomeController {
     }
     
    
-    // método para crear nueva categoría
+    //Método para crear nueva categoría
     
     public void crearNuevaCategoria() {
-    	errorNuevaCategoria.setText("");
+    	errorLabel.setText("");
     	
     	String categoriaTexto = categoriaNuevaText.getText();
     	if(categoriaTexto.isEmpty()) {
-    		errorNuevaCategoria.setText("Rellena el campo nueva categoría");
+    		errorLabel.setText("Rellena el campo nueva categoría");
     		return;
     	}
     	
@@ -616,6 +618,29 @@ public class HomeController {
 
         categoriaNuevaText.clear();
     	
+    }
+    
+    //Método para eliminar una categoría
+    public void borrarCategoria() {
+    	errorLabel.setText("");
+    	
+    	String nombreCategoria = cbCategoria1.getValue();
+    	Categoria categoria = controlador.getCategoria(nombreCategoria);
+    	if(categoria != null) {
+    		if(!controlador.borrarCategoria(categoria)) {
+    			errorLabel.setText("La categoría tiene gastos asociados, no eliminable");
+    		} else {
+    			//eliminar categoría del filtro
+    			VBoxCategorias.getChildren().removeIf(node -> 
+    	        node instanceof CheckBox && ((CheckBox) node).getText().equals(nombreCategoria)
+    				);
+    			//eliminar categoría del choicebox
+    			cbCategoria1.setValue(null);
+    			cbCategoria1.getItems().remove(nombreCategoria);
+    			//eliminar categoría del choicebox de límites
+    			cbCategoria2.getItems().remove(nombreCategoria);
+    		}
+    	}
     }
     
     private Region crearSpacer() {
