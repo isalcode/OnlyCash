@@ -98,6 +98,16 @@ public class ControladorDeModelo {
 		
 	}
 	
+	//Método para borrar categorías
+	public boolean borrarCategoria(Categoria categoria) {
+		return RepositorioCategorias.borrarCategoria(categoria);
+	}
+	
+	//Método para obtener la categoría según el nombre
+	public Categoria getCategoria(String nombre) {
+		return RepositorioCategorias.getCategoria(nombre);
+	}
+	
 	//Métodos de filtrado
 	public List<Gasto> filtrarGastos(List<String> listaCategorias, List<String> listaMeses) {
 		if(!listaCategorias.isEmpty()) {
