@@ -162,10 +162,11 @@ public class HomeController {
 
         // ChoiceBox Categorías 
         //List<Categoria> categorias = RepositorioCategorias.getCategorias(); //cuando tengamos la persistencia
-    	cbCategoria1.getItems().addAll("Transporte", "Alimentación", "Entretenimiento");
+    	cbCategoria1.getItems().addAll(controlador.getNombreCategorias());
     	cbCategoria1.getSelectionModel().selectFirst(); // seleccionar la primera categoría
         //cbCategorias.getItems().addAll(categorias);
-    	cbCategoria2.getItems().addAll( "Sin categoría", "Transporte", "Alimentación", "Entretenimiento");
+    	cbCategoria2.getItems().addAll(controlador.getNombreCategorias());
+    	cbCategoria2.getItems().add("Sin categoría");
         cbCategoria2.getSelectionModel().selectFirst(); // seleccionar la primera categoría
 
         // Tipo de límite

@@ -2,6 +2,7 @@ package es.um.tds.onlyCash.modelo;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class RepositorioCategorias {
 	
@@ -28,6 +29,14 @@ public class RepositorioCategorias {
 		} else {
 			return false;
 		}
+	}
+	
+	
+	public static List<String> getNombreCategorias(){
+		return categorias.stream().
+		map(c -> c.getTipo()).
+		collect(Collectors.toList());
+		
 	}
 	
 	//obtener categoría según el nombre

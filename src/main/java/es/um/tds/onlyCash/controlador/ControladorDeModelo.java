@@ -98,6 +98,10 @@ public class ControladorDeModelo {
 		
 	}
 	
+	public List<String> getNombreCategorias(){
+		return RepositorioCategorias.getNombreCategorias();
+	}
+	
 	//Método para borrar categorías
 	public boolean borrarCategoria(Categoria categoria) {
 		return RepositorioCategorias.borrarCategoria(categoria);
