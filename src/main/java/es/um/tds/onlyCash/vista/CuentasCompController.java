@@ -78,7 +78,11 @@ public class CuentasCompController {
     @FXML
     private Label errorAddGasto;
     
+    @FXML 
+    private Label tituloAddGasto;
+    
     private CuentaCompartida cuentaActual = null;
+   
 	
 	private Map<String, Double> participantesTemporales = new HashMap<>();
 	
@@ -88,6 +92,120 @@ public class CuentasCompController {
 		panelCentral.setVisible(false);
 		refrescarListaLateral();
 	}
+	
+	// Método para tener un borrador en la creación de la cuenta compartida
+    public void actualizarVistaPreviaCreacion() {
+        panelCentral.setVisible(true);
+        //sólo necesitamos la parte de la lista
+        ocultarControlesGasto(true);
+
+        contenedorMiembros.getChildren().clear();
+
+        int totalPersonas = participantesTemporales.size();
+        int conPorcentaje = 0;
+        double sumaPorcentajes = 0;
+        boolean hayNulos = false;
+
+        for (Double p : participantesTemporales.values()) {
+            if (p != null) {
+                conPorcentaje++;
+                sumaPorcentajes += p;
+            } else {
+                hayNulos = true;
+            }
+        }
+
+        boolean esMixto = (conPorcentaje > 0 && hayNulos); 
+        boolean esEquitativo = (conPorcentaje == 0 && totalPersonas > 0);
+        
+        //Cabecera lista temporal
+        HBox header = new HBox();
+        header.getStyleClass().add("cabeceraPersonasCuenta");
+        header.setAlignment(Pos.CENTER_LEFT);
+        header.setPadding(new javafx.geometry.Insets(0, 0, 10, 0));
+        header.getChildren().addAll(new Label("Personas añadidas"), crearSpacer(), new Label("Cuota"));
+        contenedorMiembros.getChildren().add(header);
+
+        
+        //pintamos la lista de personas añadidas
+        for (Map.Entry<String, Double> entry : participantesTemporales.entrySet()) {
+            HBox fila = new HBox();
+            fila.setAlignment(Pos.CENTER_LEFT);
+            fila.setPadding(new javafx.geometry.Insets(5, 0, 5, 0));
+            fila.getStyleClass().add("personasCuenta");
+            
+            Label lblNombre = new Label( entry.getKey());
+            
+            // Valor del porcentaje
+            String textoPorcentaje;
+            if (entry.getValue() == null) {
+                textoPorcentaje = esEquitativo ? "Auto" : "Sin definir";
+            } else {
+                textoPorcentaje = entry.getValue() + "%";
+            }
+            
+            Label lblValor = new Label(textoPorcentaje);
+            lblValor.setPadding(new javafx.geometry.Insets(0, 5, 0, 0));
+            
+            //Botón para eliminar persona
+            Button btnEliminar = new Button("Borrar");
+            btnEliminar.getStyleClass().add("borrarBtn");
+            btnEliminar.setOnAction(e -> {
+                participantesTemporales.remove(entry.getKey());
+                actualizarVistaPreviaCreacion(); // Recursividad para refrescar al borrar
+            });
+
+            fila.getChildren().addAll(lblNombre, crearSpacer(), lblValor, btnEliminar);
+            contenedorMiembros.getChildren().add(fila);
+        }
+
+        //Resumen de porcentajes
+        if (totalPersonas > 0) {
+            HBox footer = new HBox();
+            footer.setPadding(new javafx.geometry.Insets(15, 0, 0, 0));
+            footer.setAlignment(Pos.CENTER_RIGHT);
+            Label lblResumen = new Label();
+            lblResumen.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
+
+            if (esMixto) {
+                lblResumen.setText("INVÁLIDO");
+                lblResumen.setStyle("-fx-text-fill: #a21; -fx-font-weight: bold;");
+            } else if (esEquitativo) {
+                lblResumen.setText("Reparto a partes iguales ( " + 100/totalPersonas + "% ) por persona");
+                lblResumen.setStyle("-fx-text-fill: #245;");
+            } else {
+                // Todos tienen porcentaje
+                double restante = 100.0 - sumaPorcentajes;
+                // Redondeamos para evitar el 0.0000001
+                restante = Math.round(restante * 100.0) / 100.0;
+                
+                String color = (restante == 0) ? "#27ae60" : "#245"; // Verde si ya suman 100
+                lblResumen.setText(String.format("Suma: %.2f%% | Restante: %.2f%%", sumaPorcentajes, restante));
+                lblResumen.setStyle("-fx-text-fill: " + color + "; -fx-font-weight: bold;");
+            }
+            
+            footer.getChildren().add(lblResumen);
+            contenedorMiembros.getChildren().add(footer);
+        }
+    }
+
+    // Método auxiliar para ocultar/mostrar lo de "Añadir Gasto"
+    private void ocultarControlesGasto(boolean ocultar) {
+        selectorPagador.setVisible(!ocultar);
+        selectorPagador.setManaged(!ocultar); // setManaged false hace que no ocupe espacio visual
+        
+        inputImporte.setVisible(!ocultar);
+        inputImporte.setManaged(!ocultar);
+        
+        btnAnadirGasto.setVisible(!ocultar);
+        btnAnadirGasto.setManaged(!ocultar);
+        
+        errorAddGasto.setVisible(!ocultar);
+        errorAddGasto.setManaged(!ocultar);
+        
+        tituloAddGasto.setVisible(!ocultar);
+        tituloAddGasto.setManaged(!ocultar);
+    }
 	
 	
 	public void addPersona() {
@@ -121,10 +239,18 @@ public class CuentasCompController {
 	        	return;
 	        }
 		}
+		
+		if (participantesTemporales.containsKey(persona)) {
+	            errorCrearCuenta.setText("Esa persona ya está en la lista.");
+	            return;
+	    }
 
 		participantesTemporales.put(personaCuenta.getText(), porcentajePer);
 		personaCuenta.setText("");
 	    porcentajePersona.setText("");
+	    
+       
+       actualizarVistaPreviaCreacion();
 		
 		
 	}
@@ -134,7 +260,7 @@ public class CuentasCompController {
 
 	    int totalPersonas = participantesTemporales.size();
 	    if (totalPersonas == 0) {
-	        errorCrearCuenta.setText("Error: Debes añadir al menos una persona.");
+	        errorCrearCuenta.setText("Debes añadir al menos una persona.");
 	        participantesTemporales.clear();
 	        return;
 	    }
@@ -142,8 +268,8 @@ public class CuentasCompController {
 	    int conPorcentaje = 0;
 	    double sumaPorcentajes = 0;
 	    
-	    System.out.println("Tamaño del mapa: " + participantesTemporales.size());
-	    System.out.println("Contenido del mapa: " + participantesTemporales);
+	    //System.out.println("Tamaño del mapa: " + participantesTemporales.size());
+	    //System.out.println("Contenido del mapa: " + participantesTemporales);
 
 	    // Contamos cuántos tienen porcentaje definido (no son null)
 	    for (Double p : participantesTemporales.values()) {
@@ -152,9 +278,8 @@ public class CuentasCompController {
 	            sumaPorcentajes += p;
 	        }
 	    }
-
-
-	    // --- LÓGICA DE VALIDACIÓN "TODOS O NINGUNO" ---
+	    
+	    //Validación de los porcentajes
 
 	    if (conPorcentaje == 0) {
 	        // CASO 1: NINGUNO tiene porcentaje definido. Reparto equitativo.
@@ -164,7 +289,7 @@ public class CuentasCompController {
 	        controlador.crearCuentaCompartida(listaNombres);
 
 	    } else if (conPorcentaje == totalPersonas) {
-	        // CASO 2: TODOS tienen porcentaje definido. Reparto personalizado.
+	        // CASO 2: todos tienen porcentaje definido.
 	        
 	        // Validación extra: ¿Suman 100? (Usamos un pequeño margen por errores de punto flotante)
 	        if (Math.abs(sumaPorcentajes - 100.0) > 0.001) {
@@ -177,8 +302,8 @@ public class CuentasCompController {
 	        controlador.crearCuentaCompartidaPorcentajes(participantesTemporales);
 
 	    } else {
-	        // CASO 3: MIXTO (Algunos sí, algunos no). ESTO ES UN ERROR.
-	        errorCrearCuenta.setText("Error inconsistente: O defines el porcentaje para TODOS, o para NINGUNO.");
+	        // CASO 3: algunos definen porcentaje pero otros no
+	        errorCrearCuenta.setText("O defines el porcentaje para TODOS, o para NINGUNO.");
 	        participantesTemporales.clear();
 	        return; // Salimos sin crear la cuenta
 	    }
@@ -199,13 +324,13 @@ public class CuentasCompController {
 	    personaCuenta.setText("");
 	    porcentajePersona.setText("");
 	    
+	    panelCentral.setVisible(false); 
+        contenedorMiembros.getChildren().clear();
+	    
 	};
 	
 	
 	
-	/**
-     * Dibuja las cajas de cuentas en la izquierda
-     */
     private void refrescarListaLateral() {
         contenedorCuentas.getChildren().clear();
         List<CuentaCompartida> listaDeCuentas = controlador.getCuentasCompartidas();
@@ -218,7 +343,7 @@ public class CuentasCompController {
             fila.setPadding(new javafx.geometry.Insets(5, 5, 5, 10));
 
             // Nombre de la cuenta
-            Label nombre = new Label("Cuenta " + c.getId());
+            Label nombre = new Label("Cuenta " + controlador.getIdCuenta(c));
             // Si quieres poner estilo al label
             // nombre.setStyle("-fx-font-weight: bold;");
 
@@ -226,12 +351,26 @@ public class CuentasCompController {
             Button btnAbrir = new Button("Abrir");
             btnAbrir.getStyleClass().add("abrirButton");
             
+            Button btnBorrar = new Button("Borrar");
+            btnBorrar.getStyleClass().add("borrarBtn");
             
-            // ACCIÓN: Al pulsar abrir, cargamos el centro
+            
+            
+            //Cargamos el centro
             btnAbrir.setOnAction(e -> cargarCuentaEnPanelCentral(c));
+            
+          //Borramos la cuenta
+            btnBorrar.setOnAction(e -> {
+            	controlador.borrarCuentaComp(controlador.getIdCuenta(c));
+            	refrescarListaLateral();
+            });
+            
 
             // Estructura: Label - Espacio - Botón
-            fila.getChildren().addAll(nombre, crearSpacer(), btnAbrir);
+            fila.getChildren().addAll(nombre, crearSpacer(), btnAbrir, btnBorrar);
+            
+            
+           
             
             contenedorCuentas.getChildren().add(fila);
         }
@@ -261,8 +400,10 @@ public class CuentasCompController {
         selectorPagador.getSelectionModel().selectFirst();
         btnAnadirGasto.setOnAction(e -> accionAnadirGasto());
         
-        // 4. Limpiamos el input de dinero anterior
         inputImporte.setText("");
+        
+        ocultarControlesGasto(false); 
+
     }
     
     private void accionAnadirGasto() {

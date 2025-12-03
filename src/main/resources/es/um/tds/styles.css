@@ -2,16 +2,38 @@
 	-fx-background-color: #245;
 }
 
+#consoleNavBar{
+	-fx-background-color: #fee;
+}
+
 .navButton{
 	-fx-background-color: #245;
 	-fx-text-fill: #fee;
 	-fx-border-color: #245;
 }
 
+.consoleNavButton{
+	-fx-background-color: #fee;
+	-fx-text-fill: #245;
+	-fx-border-color: #fee;
+}
+
 .navButton:hover{
 	-fx-border-color: #fee;
 	-fx-font-size: 18px;
 	-fx-opacity: 1;
+}
+
+.consoleNavButton:hover{
+	-fx-border-color: #245;
+	-fx-font-size: 18px;
+	-fx-opacity: 1;
+}
+
+#textoConsola{
+	-fx-background-color: #245;
+	-fx-text-fill: #fee;
+	
 }
 
 .leftPane, .centerPane, .rightPane{
@@ -76,12 +98,18 @@
 	-fx-background-color: #245;
 	-fx-text-fill: #fee;
 	-fx-font-weight: bold;
-	-fx-font-size: 16px;
+	-fx-font-size: 14px;
+	-fx-margin: 0 5px 10px 0;
 }
 
 .abrirButton:hover{
 	-fx-opacity: 0.7;
-	-fx-font-size:16px;
+	-fx-font-size:14px;
+	-fx-margin: 0 5px 10px 0;
+}
+
+#addPersonaBtn{
+	-fx-background-color: #85c;
 }
 
 .Input{
@@ -111,6 +139,13 @@
 	-fx-text-fill: #245;
 	-fx-border-color: transparent;
 }
+
+.text-area-inv {
+    -fx-control-inner-background: #245;   
+	-fx-text-fill: #fee;
+	-fx-border-color: transparent;
+}
+
 
 .date-picker .text-field {
     -fx-control-inner-background: #fee;  

@@ -316,6 +316,16 @@ public class ControladorDeModelo {
 		return RepositorioCuentasCompartidas.getCuentasCompartidas();
 	}
 	
+	//Borrar cuentas compartidas
+	public void borrarCuentaComp(int id) {
+		RepositorioCuentasCompartidas.borrarCuentaComp(id);
+	}
+	
+	//Recoger el id de una cuenta
+	public int getIdCuenta(CuentaCompartida cuenta) {
+		return RepositorioCuentasCompartidas.getIdCuenta(cuenta);
+	}
+	
 	//Importacion de gastos
 		//XML
 		//JSON

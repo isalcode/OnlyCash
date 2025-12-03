@@ -25,4 +25,13 @@ public class RepositorioCuentasCompartidas {
 		CuentaCompartida cuenta = buscarCuentaPorId(id);
 		cuenta.addGasto(pagador, cantidad);
 	}
+	
+	public static void borrarCuentaComp(int id) {
+		CuentaCompartida cuenta = buscarCuentaPorId(id);
+		cuentasCompartidas.remove(cuenta);
+	}
+	
+	public static int getIdCuenta(CuentaCompartida cuenta) {
+		return cuentasCompartidas.stream().filter(c -> c.equals(cuenta)).map(c -> c.getId()).findFirst().orElse(null);
+	}
 }

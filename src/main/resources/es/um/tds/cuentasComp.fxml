@@ -125,7 +125,7 @@
                   </VBox>
                   <VBox alignment="CENTER" spacing="20.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label styleClass="title" text="Añadir gasto">
+                        <Label fx:id="tituloAddGasto" styleClass="title" text="Añadir gasto">
                            <font>
                               <Font size="24.0" />
                            </font>

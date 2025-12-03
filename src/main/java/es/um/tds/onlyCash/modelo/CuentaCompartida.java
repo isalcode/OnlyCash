@@ -28,6 +28,7 @@ public class CuentaCompartida {
         personas.stream().forEach(p -> saldos.put(p, 0.0));
     }
     
+    //añadir gasto a la cuenta y actualizar los saldos
     public void addGasto(String pagador, double importe) {
         saldos.keySet().stream().forEach(persona -> {
             double cuota = importe * (porcentajes.get(persona) / 100.0);
@@ -46,7 +47,9 @@ public class CuentaCompartida {
         saldos.keySet().stream().forEach(p ->
         		System.out.printf("%s (Cuota %.0f%%): %.2f euros\n", p, porcentajes.get(p), saldos.get(p)));
     }
-
+    
+    //getters y setters
+    
 	public Map<String, Double> getSaldos() {
 		return Collections.unmodifiableMap(saldos);
 	}
