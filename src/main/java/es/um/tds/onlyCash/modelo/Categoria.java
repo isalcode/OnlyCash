@@ -1,7 +1,9 @@
 package es.um.tds.onlyCash.modelo;
 
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Categoria {
 	
@@ -24,7 +26,7 @@ public class Categoria {
 	}
 	
 	public List<Gasto> getGastos(){
-		return new LinkedList<>(gastos);
+		return Collections.unmodifiableList(gastos);
 	}
 	
 	public void setGastos(List<Gasto> gastos) {

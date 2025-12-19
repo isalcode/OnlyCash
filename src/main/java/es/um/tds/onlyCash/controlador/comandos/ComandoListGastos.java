@@ -1,17 +1,34 @@
 package es.um.tds.onlyCash.controlador.comandos;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Gasto;
 
 public class ComandoListGastos implements IComando {
+		
+	ControladorDeModelo controlador = ControladorDeModelo.getInstancia();
+	
 
     @Override
     public String ejecutar(String[] args) {
-        List<Gasto> lista = ControladorDeModelo.getInstancia().getGastos();
-
-        if (lista.isEmpty()) {
-            return "No hay gastos registrados.";
+        List<Gasto> listaGlobal= controlador.getGastos();
+        List<Gasto> listaMostrada;
+        String titulo;
+        
+        if(args.length==1) {
+        	listaMostrada = listaGlobal;
+        	titulo = "LISTADO DE TODOS LOS GASTOS";
+        }
+        
+        else if(args.length==2) {
+        	listaMostrada = listaGlobal.stream()
+        			.filter(g -> g.getCategoria().getTipo().equalsIgnoreCase(args[1]))
+        			.collect(Collectors.toList());
+        	titulo = "LISTADO DE LOS GASTOS DE LA CATEGORIA " + args[1].toUpperCase();
+        } else {
+        	return "USO: lsgastos [Categoria (Opcional)]"	;
         }
 
         StringBuilder sb = new StringBuilder();
@@ -21,7 +38,7 @@ public class ComandoListGastos implements IComando {
         sb.append(String.format("%-5s | %-12s | %-10s | %-15s | %s\n", "ID", "FECHA", "IMPORTE", "CATEGORÍA", "DESCRIPCIÓN"));
         sb.append("------+--------------+------------+-----------------+--------------------\n");
 
-        for (Gasto g : lista) {
+        for (Gasto g : listaMostrada) {
             
             String linea = String.format("%-5d | %-12s | %9.2f€ | %-15s | %s", 
                                          g.getId(),       // Usamos el ID real
@@ -33,7 +50,7 @@ public class ComandoListGastos implements IComando {
             sb.append(linea).append("\n");
         }
 
-        sb.append("\nTotal: " + lista.size() + " gastos.");
+        sb.append("\nTotal: " + listaGlobal.size() + " gastos.");
         return sb.toString();
     }
 }

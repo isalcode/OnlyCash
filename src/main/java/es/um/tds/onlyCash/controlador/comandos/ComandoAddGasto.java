@@ -24,8 +24,15 @@ public class ComandoAddGasto implements IComando {
             String categoria = args[2];
             String descripcion = args[3];
             
-            if(!controlador.getNombreCategorias().contains(categoria)) {
-            	return "La categoria "+ categoria + " no existe, usa el comando addcategoria para crear una nueva categoría";
+            String categoriaDef = null;
+            
+            for (String cat : controlador.getNombreCategorias()) {
+            	if(cat.equalsIgnoreCase(categoria));
+            	categoriaDef = cat;
+            	break;
+            }
+            if(categoriaDef==null) {
+            	return "La categoria " + categoria + " no existe";
             }
             
             LocalDate fecha;
@@ -38,12 +45,12 @@ public class ComandoAddGasto implements IComando {
                 fecha = LocalDate.now();
             }
 
-            controlador.addGasto(descripcion, categoria, cantidad, fecha);
+            controlador.addGasto(descripcion, categoriaDef, cantidad, fecha);
 
-            return "✔ Gasto añadido correctamente:\n" +
+            return " Gasto añadido correctamente:\n" +
                    "  - Importe: " + cantidad + "€\n" +
                    "  - Descripción: " + descripcion + "\n" +
-                   "  - Categoría: " + categoria + "\n" +
+                   "  - Categoría: " + categoriaDef + "\n" +
                    "  - Fecha: " + fecha.toString(); // Muestra YYYY-MM-DD por defecto
 
         } catch (NumberFormatException e) {
