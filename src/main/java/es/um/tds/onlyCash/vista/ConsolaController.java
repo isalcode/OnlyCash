@@ -13,7 +13,7 @@ import javafx.scene.input.KeyEvent;
 public class ConsolaController {
 	
 		
-		private final String prompt = "onlyCash@App:";
+		private final String prompt = "onlyCash@App: ";
 		
 		private int limiteEditable;
 	
@@ -73,13 +73,11 @@ public class ConsolaController {
 	            return;
 	        }
 
-	        // 2. Zona Crítica: ¿El usuario está intentando tocar el historial?
-	        // Verificamos si el cursor O el inicio de una selección están antes del límite
+	        
 	        boolean enZonaProhibida = textoConsola.getCaretPosition() < limiteEditable 
 	                               || textoConsola.getSelection().getStart() < limiteEditable;
 
 	        if (enZonaProhibida) {
-	            // Si intenta borrar (Backspace) y hay selección en zona prohibida -> BLOQUEAR
 	            if (event.getCode() == KeyCode.BACK_SPACE) {
 	                event.consume();
 	            }

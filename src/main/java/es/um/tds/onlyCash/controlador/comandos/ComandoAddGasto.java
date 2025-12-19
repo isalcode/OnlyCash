@@ -7,7 +7,6 @@ import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 
 public class ComandoAddGasto implements IComando {
     
-    // Instancia del modelo (Singleton)
     ControladorDeModelo controlador = ControladorDeModelo.getInstancia();
 
     @Override

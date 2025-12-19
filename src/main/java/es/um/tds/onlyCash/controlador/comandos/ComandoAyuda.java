@@ -5,7 +5,8 @@ public class ComandoAyuda implements IComando {
     public String ejecutar(String[] args) {
         return "Comandos disponibles:\n" +
                "  addgasto [Cant] [Cat] [Desc] [Fecha] -> Añadir gasto.\n" +
-               "  lsgastos -> Listar los gastos registrados" +
+               "  lsgastos -> Listar los gastos registrados. \n" +
+               "  addcategoria [Nombre] -> Cre ar una categoria \n" +
                "  clear -> Limpiar pantalla.";
     }
 }
