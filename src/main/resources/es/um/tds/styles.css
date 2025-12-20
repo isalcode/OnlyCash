@@ -186,6 +186,92 @@
     -fx-border-width: 1px;
 }
 
+/* --- ESTILO GENERAL DE LA TABLA --- */
+.table-view {
+    -fx-base: #ffeeee;                /* Fondo base (#fee) */
+    -fx-control-inner-background: #ffeeee;
+    -fx-background-color: #ffeeee;
+    -fx-table-cell-border-color: transparent; /* Quitamos bordes verticales feos */
+    -fx-table-header-border-color: transparent;
+    -fx-padding: 5;
+}
+
+/* --- ENCABEZADOS DE COLUMNA (HEADER) --- */
+.table-view .column-header-background {
+    -fx-background-color: #224455;    /* Fondo oscuro (#245) */
+    -fx-background-radius: 5px 5px 0 0; /* Bordes redondeados arriba */
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent; 
+    -fx-size: 45px;                   /* Altura del encabezado */
+    -fx-border-color: transparent transparent #ffeeee transparent; /* Pequeña línea divisoria abajo */
+    -fx-border-width: 2px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #ffeeee;           /* Texto claro (#fee) */
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER-LEFT;
+}
+
+/* --- FILAS Y CELDAS --- */
+.table-row-cell {
+    -fx-background-color: #ffeeee;    /* Fondo de fila normal (#fee) */
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.table-cell {
+    -fx-text-fill: #224455;           /* Texto oscuro (#245) */
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 0 0 10;            /* Margen izquierdo para que el texto no pegue al borde */
+    -fx-border-color: transparent transparent #ccddee transparent; /* Línea sutil separadora */
+}
+
+/* --- FILAS ALTERNAS (Efecto cebra) --- */
+/* Las filas impares tendrán el color intermedio (#cde) */
+.table-row-cell:odd {
+    -fx-background-color: #eef4f8;    /* Una mezcla muy suave entre #fee y #cde para no saturar */
+}
+
+/* --- FILA SELECCIONADA --- */
+.table-view:focused .table-row-cell:filled:focused, 
+.table-view .table-row-cell:filled:selected {
+    -fx-background-color: #ccddee;    /* Fondo de selección (#cde) */
+    -fx-table-cell-border-color: transparent;
+}
+
+/* Texto cuando está seleccionada (para asegurar contraste) */
+.table-view:focused .table-row-cell:filled:focused .table-cell, 
+.table-view .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #224455;           /* Mantenemos el texto oscuro */
+    -fx-font-weight: bold;
+}
+
+/* --- TEXTO "TABLA SIN CONTENIDO" (Placeholder) --- */
+.table-view .placeholder .label {
+    -fx-text-fill: #8899aa;           /* Un gris/azulado suave */
+    -fx-font-size: 16px;
+}
+
+/* --- SCROLLBAR (Opcional, para que combine) --- */
+.table-view .scroll-bar:vertical,
+.table-view .scroll-bar:vertical .track,
+.table-view .scroll-bar:vertical .track-background,
+.table-view .scroll-bar:horizontal,
+.table-view .scroll-bar:horizontal .track,
+.table-view .scroll-bar:horizontal .track-background {
+    -fx-background-color: transparent;
+}
+
+.table-view .scroll-bar .thumb {
+    -fx-background-color: #ccddee;
+    -fx-background-radius: 5em;
+}
+
 .scroll-pane .scroll-bar {
     -fx-background-color: transparent; 
     -fx-pref-width: 12px;             

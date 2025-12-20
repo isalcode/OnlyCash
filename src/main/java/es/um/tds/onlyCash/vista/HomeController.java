@@ -1,11 +1,10 @@
 package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
+
 import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.List;
-
-import es.um.tds.App;
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.Gasto;
@@ -149,16 +148,17 @@ public class HomeController {
     
     @FXML
     public void initialize() {
-        inicializarChoiceBoxes();
+        refrescarChoiceBoxes();
         refrescarLimitesGuardados();
         refrescarHistorialNotifs();
+        refrescarPanelCategorias();
         //inicializamos a la fecha de hoy
         fechaAddGasto.setValue(LocalDate.now());
     }
     
     //método de inicialización para las choice boxes
 
-    private void inicializarChoiceBoxes() {
+    private void refrescarChoiceBoxes() {
 
         // ChoiceBox Categorías 
         //List<Categoria> categorias = RepositorioCategorias.getCategorias(); //cuando tengamos la persistencia
@@ -342,6 +342,17 @@ public class HomeController {
         cantidadLimite.setText("");
     	
     	
+    }
+    
+    public void refrescarPanelCategorias() {
+        VBoxCategorias.getChildren().clear();
+        List<String> categoriasActuales = controlador.getNombreCategorias();
+
+        for (String nombre : categoriasActuales) {
+            CheckBox cb = new CheckBox(nombre);
+            cb.getStyleClass().add("checkbox");
+            VBoxCategorias.getChildren().add(cb);
+        }
     }
     
     public void refrescarLimitesGuardados() {
@@ -607,7 +618,11 @@ public class HomeController {
     		return;
     	}
     	
-    	controlador.addNuevaCategoria(categoriaTexto);
+    	//si la categoría no se ha podido añadir entonces no se añade el checkbox
+    	if(!controlador.addNuevaCategoria(categoriaTexto)) {
+    		categoriaNuevaText.clear();
+    		return;
+    	}
     	
     	cbCategoria1.getItems().add(categoriaTexto);
     	cbCategoria2.getItems().add(categoriaTexto);

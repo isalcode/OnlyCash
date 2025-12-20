@@ -13,7 +13,7 @@ import javafx.stage.Stage;
 public class EditarGastoController {
 	
 	
-	private ControladorDeModelo controlador;
+	private ControladorDeModelo controlador = ControladorDeModelo.getInstancia();
 	private Gasto gasto;
 	
 	

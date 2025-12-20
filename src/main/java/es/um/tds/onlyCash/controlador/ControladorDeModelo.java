@@ -90,13 +90,14 @@ public class ControladorDeModelo {
 	}
 	
 	//Método para crear nuevas categorias
-	public void addNuevaCategoria(String nombreCategoria) {
+	public boolean addNuevaCategoria(String nombreCategoria) {
 		List<String> cats = RepositorioCategorias.getCategorias().stream().map(c -> c.getTipo()).collect(Collectors.toList());
 		if(!cats.contains(nombreCategoria)) {
 			Categoria categoria = new Categoria(nombreCategoria);
 			RepositorioCategorias.guardarCategoria(categoria);
+			return true;
 		}
-		
+		return false;
 	}
 	
 	public List<String> getNombreCategorias(){
