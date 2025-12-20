@@ -27,9 +27,11 @@ public class ComandoAddGasto implements IComando {
             String categoriaDef = null;
             
             for (String cat : controlador.getNombreCategorias()) {
-            	if(cat.equalsIgnoreCase(categoria));
-            	categoriaDef = cat;
-            	break;
+            	if(cat.equalsIgnoreCase(categoria)) {
+            		categoriaDef = cat;
+            		break;
+            	}
+            	
             }
             if(categoriaDef==null) {
             	return "La categoria " + categoria + " no existe";

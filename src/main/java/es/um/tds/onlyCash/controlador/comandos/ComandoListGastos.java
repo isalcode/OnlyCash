@@ -50,7 +50,7 @@ public class ComandoListGastos implements IComando {
             sb.append(linea).append("\n");
         }
 
-        sb.append("\nTotal: " + listaGlobal.size() + " gastos.");
+        sb.append("\nTotal: " + listaMostrada.size() + " gastos.");
         return sb.toString();
     }
 }

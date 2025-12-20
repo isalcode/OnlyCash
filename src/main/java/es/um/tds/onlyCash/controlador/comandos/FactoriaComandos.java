@@ -12,6 +12,8 @@ public class FactoriaComandos {
         comandos.put("lsgastos", new ComandoListGastos());
         comandos.put("addcategoria", new ComandoAddCategoria());
         comandos.put("lscategorias", new ComandoListCategorias());
+        comandos.put("rmgasto", new ComandoRmGasto());
+        
     }
 
     public static IComando getComando(String nombre) {

@@ -86,6 +86,7 @@ public class ControladorDeModelo {
 		Gasto gasto = RepositorioGastos.buscarGastoPorId(idGasto);
 		Categoria cat = gasto.getCategoria();
 		cat.borrarGasto(gasto);
+		RepositorioGastos.eliminarGasto(gasto.getId());
 	}
 	
 	//Método para crear nuevas categorias
