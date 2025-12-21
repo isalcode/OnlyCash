@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
+import es.um.tds.onlyCash.modelo.Categoria;
 
 public class ComandoAddGasto implements IComando {
     
@@ -21,21 +22,15 @@ public class ComandoAddGasto implements IComando {
             String cantidadString = args[1].replace(',', '.');
             double cantidad = Double.parseDouble(cantidadString);
             
-            String categoria = args[2];
+            String cat = args[2];
             String descripcion = args[3];
             
-            String categoriaDef = null;
+
             
-            for (String cat : controlador.getNombreCategorias()) {
-            	if(cat.equalsIgnoreCase(categoria)) {
-            		categoriaDef = cat;
-            		break;
-            	}
-            	
+            if(controlador.getCategoria(cat)==null) {
+            	return "La categoria " + cat + " no existe";
             }
-            if(categoriaDef==null) {
-            	return "La categoria " + categoria + " no existe";
-            }
+            
             
             LocalDate fecha;
             
@@ -47,12 +42,12 @@ public class ComandoAddGasto implements IComando {
                 fecha = LocalDate.now();
             }
 
-            controlador.addGasto(descripcion, categoriaDef, cantidad, fecha);
+            controlador.addGasto(descripcion, cat, cantidad, fecha);
 
             return " Gasto añadido correctamente:\n" +
                    "  - Importe: " + cantidad + "€\n" +
                    "  - Descripción: " + descripcion + "\n" +
-                   "  - Categoría: " + categoriaDef + "\n" +
+                   "  - Categoría: " + controlador.getCategoria(cat) + "\n" +
                    "  - Fecha: " + fecha.toString(); // Muestra YYYY-MM-DD por defecto
 
         } catch (NumberFormatException e) {

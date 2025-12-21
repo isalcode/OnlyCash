@@ -13,15 +13,12 @@ public class ComandoAddCategoria implements IComando{
 		}
 		String categoria = args[1];
 		
-		if(controlador.getCategoria(categoria)!=null) {
-			return "La categoria " + categoria + " ya existe"; 
-		}
-		
-		controlador.addNuevaCategoria(categoria);
-		
+		if(controlador.addNuevaCategoria(categoria)) {
+			return "Categoria creada correctamente";
+			
+		}else return "La categoria " + categoria + " ya existe"; 
 		
 		
-		return "Categoria creada correctamente";
 	}
 
 }

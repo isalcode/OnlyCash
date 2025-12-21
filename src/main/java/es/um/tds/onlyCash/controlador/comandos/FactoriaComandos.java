@@ -13,6 +13,7 @@ public class FactoriaComandos {
         comandos.put("addcategoria", new ComandoAddCategoria());
         comandos.put("lscategorias", new ComandoListCategorias());
         comandos.put("rmgasto", new ComandoRmGasto());
+        comandos.put("rmcategoria", new ComandoRmCategoria());
         
     }
 

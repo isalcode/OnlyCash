@@ -42,7 +42,7 @@ public class RepositorioCategorias {
 	//obtener categoría según el nombre
 	public static Categoria getCategoria(String nombre) {
 		for(Categoria categoria : categorias) {
-			if(categoria.getTipo().equals(nombre)) {
+			if(categoria.getTipo().equalsIgnoreCase(nombre)) {
 				return categoria;
 			}
 		}

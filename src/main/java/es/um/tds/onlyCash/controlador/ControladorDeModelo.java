@@ -39,9 +39,9 @@ public class ControladorDeModelo {
 	
 	//Método para añadir gasto
 	public void addGasto(String descripcion, String nombreCategoria, double cantidad, LocalDate fecha) {
-		List<String> cats = RepositorioCategorias.getCategorias().stream().map(c -> c.getTipo()).collect(Collectors.toList());
 		Categoria categoria = null;
-		if(cats.contains(nombreCategoria)) {
+		if(RepositorioCategorias.getNombreCategorias().stream()
+				.anyMatch(c->c.equalsIgnoreCase(nombreCategoria))) {
 			categoria = RepositorioCategorias.getCategoria(nombreCategoria);
 		} else {
 			categoria = new Categoria(nombreCategoria);
@@ -57,7 +57,7 @@ public class ControladorDeModelo {
 	//Método para editar gasto
 	public void editarGasto(int id, String descripcion, String nombreCategoria, double cantidad, LocalDate fecha) {
 		Categoria categoriaAnt = RepositorioGastos.buscarGastoPorId(id).getCategoria();
-		List<String> cats = RepositorioCategorias.getCategorias().stream().map(c -> c.getTipo()).collect(Collectors.toList());
+		List<String> cats = RepositorioCategorias.getNombreCategorias();
 		Categoria categoria = null;
 		if(cats.contains(nombreCategoria)) {
 			categoria = RepositorioCategorias.getCategoria(nombreCategoria);
@@ -91,9 +91,14 @@ public class ControladorDeModelo {
 	
 	//Método para crear nuevas categorias
 	public boolean addNuevaCategoria(String nombreCategoria) {
-		List<String> cats = RepositorioCategorias.getCategorias().stream().map(c -> c.getTipo()).collect(Collectors.toList());
-		if(!cats.contains(nombreCategoria)) {
-			Categoria categoria = new Categoria(nombreCategoria);
+		String nombreLimpio = nombreCategoria.trim();
+		if(RepositorioCategorias.getNombreCategorias().stream()
+				.noneMatch(c->c.equalsIgnoreCase(nombreLimpio))) {
+			
+			String nombreBonito = nombreLimpio.substring(0, 1).toUpperCase() 
+                    + nombreLimpio.substring(1).toLowerCase();
+			
+			Categoria categoria = new Categoria(nombreBonito);
 			RepositorioCategorias.guardarCategoria(categoria);
 			return true;
 		}
