@@ -17,6 +17,7 @@ public class FactoriaComandos {
         comandos.put("addlimite", new ComandoAddLimite());
         comandos.put("lslimites", new ComandoListLimites());
         comandos.put("rmlimite", new ComandoRmLimite());
+        comandos.put("editgasto", new ComandoEditGasto());
         
     }
 

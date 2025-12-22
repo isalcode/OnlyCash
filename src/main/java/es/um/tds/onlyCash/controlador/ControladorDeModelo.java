@@ -59,7 +59,8 @@ public class ControladorDeModelo {
 		Categoria categoriaAnt = RepositorioGastos.buscarGastoPorId(id).getCategoria();
 		List<String> cats = RepositorioCategorias.getNombreCategorias();
 		Categoria categoria = null;
-		if(cats.contains(nombreCategoria)) {
+		if(cats.stream()
+				.anyMatch(c->c.equalsIgnoreCase(nombreCategoria))) {
 			categoria = RepositorioCategorias.getCategoria(nombreCategoria);
 		} else {
 			categoria = new Categoria(nombreCategoria);

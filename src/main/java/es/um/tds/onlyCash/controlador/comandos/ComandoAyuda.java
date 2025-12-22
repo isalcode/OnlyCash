@@ -11,6 +11,7 @@ public class ComandoAyuda implements IComando {
                "  lscategorias -> Listar las categorias existentes \n" +
                "  rmcategoria [Nombre] -> Eliminar la categoria \n" +
                "  addlimite [Cant] [Tipo] [Categoria] -> Añadir limite (Categoria opcional) \n" +
+               "  editgasto [ID] [Cantidad] [Categoria] [Categoria] [Fecha] -> Editar gasto (Fecha opcional) \n" +  
                "  clear -> Limpiar pantalla.";
     }
 }
