@@ -8,7 +8,7 @@ import java.util.List;
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.Gasto;
-import es.um.tds.onlyCash.modelo.limites.Limite;
+import es.um.tds.onlyCash.modelo.limites.ILimite;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -249,8 +249,8 @@ public class HomeController {
         descripcionGasto.clear();
         
         //comprobamos si se ha superado algún límite
-        List<Limite> limitesSuperados = controlador.LimitesSuperados();
-        for(Limite limite : limitesSuperados) {
+        List<ILimite> limitesSuperados = controlador.LimitesSuperados();
+        for(ILimite limite : limitesSuperados) {
         	 Alert alertSuperado = new Alert(Alert.AlertType.INFORMATION);
              alertSuperado.setTitle("Límite superado");
              alertSuperado.setHeaderText(null);
@@ -264,8 +264,8 @@ public class HomeController {
     //método de inicialización del historial
     
     public void refrescarHistorialNotifs() {
-    	List<Limite> limitesSuperados = controlador.getAlertas();
-        for(Limite limite : limitesSuperados) {
+    	List<ILimite> limitesSuperados = controlador.getAlertas();
+        for(ILimite limite : limitesSuperados) {
              addHistorial(limite.getTextoNotificacion());
         }
     }
@@ -356,8 +356,8 @@ public class HomeController {
     }
     
     public void refrescarLimitesGuardados() {
-    	List<Limite> limites = controlador.getLimites();
-    	for(Limite limite : limites) {
+    	List<ILimite> limites = controlador.getLimites();
+    	for(ILimite limite : limites) {
     		HBox fila = new HBox();
         	fila.getStyleClass().add("limite");
         	

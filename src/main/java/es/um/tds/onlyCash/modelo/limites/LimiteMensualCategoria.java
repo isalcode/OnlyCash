@@ -15,23 +15,30 @@ public class LimiteMensualCategoria implements ILimite{
 	@Override
 	public boolean calcular() {
 		
-		boolean superadoYNoNotificado = false;
-		
-		if(RepositorioGastos.cantidadGastosMesCategoria(this.categoria) > this.cantidad) {
-				superadoYNoNotificado = true;
-				this.setFechaSuperacion(LocalDate.now());
-			} else {
-				this.setSuperado(false);//se vuelve a poner como no superado
-			}
-		
-		
-		if(this.superado && this.fechaSuperacion.getMonth().equals(LocalDate.now().getMonth())) {
-			superadoYNoNotificado = false;//ya se ha superado esta misma semana
-		} else {
-			this.setFechaSuperacion(LocalDate.now());
-		}
-			
-		return superadoYNoNotificado;
+		double gastoActual = RepositorioGastos.cantidadGastosMesCategoria(this.categoria);
+        
+
+        if (gastoActual <= this.cantidad) {
+            this.superado = false; 
+            return false; 
+        }
+        
+        
+        LocalDate hoy = LocalDate.now();
+        
+        boolean yaNotificadoEsteMes = this.superado 
+                                      && this.fechaSuperacion != null 
+                                      && this.fechaSuperacion.getMonth().equals(hoy.getMonth())
+                                      && this.fechaSuperacion.getYear() == hoy.getYear();
+
+        if (yaNotificadoEsteMes) {
+            return false; 
+        }
+
+        this.superado = true; 
+        this.fechaSuperacion = hoy;  
+        
+        return true;
 	}
 	
 	public void setSuperado(boolean b) {
@@ -54,6 +61,18 @@ public class LimiteMensualCategoria implements ILimite{
 	}
 	public void setCantidad(double cantidad) {
 		this.cantidad=cantidad;
+	}
+	public double getCantidad() {
+		return this.cantidad;
+	}
+	public Categoria getCategoria() {
+		return this.categoria;		
+	}
+	public String getTextoNotificacion() {
+		return "Se ha superado el límite mensual de " + this.cantidad + " € || " + this.categoria;
+	}
+	public String getTextoGuardado() {
+		return "Límite mensual de " + this.cantidad + " € || " + this.categoria;
 	}
 	
 

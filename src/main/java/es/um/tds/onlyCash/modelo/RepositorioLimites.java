@@ -4,7 +4,6 @@ import java.util.LinkedList;
 import es.um.tds.onlyCash.modelo.limites.*;
 import java.util.List;
 
-import es.um.tds.onlyCash.modelo.limites.Limite;
 
 public class RepositorioLimites {
 	

@@ -16,22 +16,30 @@ public class LimiteSemanal implements ILimite{
 	@Override
 	public boolean calcular() {
 		
-		boolean superadoYNoNotificado = false;
-		
-		
-		if(RepositorioGastos.cantidadGastosSemana() > this.cantidad) {
-			superadoYNoNotificado = true;
-			this.setFechaSuperacion(LocalDate.now());
-		} else {
-			this.setSuperado(false);//se vuelve a poner como no superado
-		}
-			if(this.superado && isSameWeek(this.fechaSuperacion, LocalDate.now(), Locale.UK)) {
-				superadoYNoNotificado = false;//ya se ha superado esta misma semana
-			} else {
-				this.setFechaSuperacion(LocalDate.now());
-			}
-		
-		return superadoYNoNotificado;
+		double gastoActual = RepositorioGastos.cantidadGastosSemana();
+        
+
+        if (gastoActual <= this.cantidad) {
+            this.superado = false; 
+            return false; 
+        }
+        
+        
+        LocalDate hoy = LocalDate.now();
+        
+        boolean yaNotificadoEsteMes = this.superado 
+                                      && this.fechaSuperacion != null 
+                                      && isSameWeek(this.fechaSuperacion, hoy, Locale.UK)
+                                      && this.fechaSuperacion.getYear() == hoy.getYear();
+
+        if (yaNotificadoEsteMes) {
+            return false; 
+        }
+
+        this.superado = true; 
+        this.fechaSuperacion = hoy;  
+        
+        return true;
 	}
 
 	public void setSuperado(boolean b) {
@@ -53,6 +61,19 @@ public class LimiteSemanal implements ILimite{
 	public void setCantidad(double cantidad) {
 		this.cantidad=cantidad;
 	}
+	public double getCantidad() {
+		return this.cantidad;
+	}
+	public Categoria getCategoria() {
+		return this.getCategoria();		
+	}
+	public String getTextoNotificacion() {
+		return "Se ha superado el límite semanal de " + this.cantidad + " €";
+	}
+	public String getTextoGuardado() {
+		return "Límite semanal de " + this.cantidad + " €";
+	}
+
 	
 	public  boolean isSameWeek(LocalDate d1, LocalDate d2, Locale locale) {
 	    WeekFields wf = WeekFields.of(locale);

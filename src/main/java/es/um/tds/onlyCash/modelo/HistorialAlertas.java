@@ -1,15 +1,16 @@
 package es.um.tds.onlyCash.modelo;
 
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
-import es.um.tds.onlyCash.modelo.limites.Limite;
+import es.um.tds.onlyCash.modelo.limites.ILimite;
 
 public class HistorialAlertas {
 	
 	private static HistorialAlertas instancia;
-	private List<Limite> alertas;
+	private List<ILimite> alertas;
 	
 	private HistorialAlertas() {
 		alertas = new LinkedList<>();
@@ -25,11 +26,11 @@ public class HistorialAlertas {
 	  		return instancia;
 	  	}
 	
-	public List<Limite> getAlertas(){
-		return new LinkedList<Limite>(alertas);
+	public List<ILimite> getAlertas(){
+		return Collections.unmodifiableList(alertas);
 	}
 	
-	public void addAlerta(Limite alerta) {
+	public void addAlerta(ILimite alerta) {
 		alertas.add(alerta);
 	}
 	

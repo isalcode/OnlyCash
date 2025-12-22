@@ -3,7 +3,7 @@ package es.um.tds.onlyCash.controlador.comandos;
 import java.util.List;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
-import es.um.tds.onlyCash.modelo.limites.Limite;
+import es.um.tds.onlyCash.modelo.limites.ILimite;
 
 public class ComandoRmLimite implements IComando{
 	
@@ -18,7 +18,7 @@ public class ComandoRmLimite implements IComando{
 		
 		
 		int id = Integer.parseInt(args[1]);
-		List<Limite> limites = controlador.getLimites();
+		List<ILimite> limites = controlador.getLimites();
 		if(limites.stream()
 				.anyMatch(l->l.getId()==id)) {
 			controlador.borrarLimite(id);

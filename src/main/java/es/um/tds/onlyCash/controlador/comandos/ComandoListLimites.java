@@ -3,8 +3,7 @@ package es.um.tds.onlyCash.controlador.comandos;
 import java.util.List;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
-import es.um.tds.onlyCash.modelo.limites.ILimite;
-import es.um.tds.onlyCash.modelo.limites.Limite;
+import es.um.tds.onlyCash.modelo.limites.*;
 
 public class ComandoListLimites implements IComando{
 	
@@ -26,23 +25,29 @@ public class ComandoListLimites implements IComando{
         for (ILimite l : limites) {
             
 
-            String tipoStr = l.getTipo().toString();
-            String periodo = tipoStr.contains("MENSUAL") ? "Mensual" : "Semanal";
+        	String periodo = null;
+            String alcance = null;
+           
             
-            String alcance;
-            if (l.getCategoria() != null) {
-                alcance = l.getCategoria().getTipo();
-            } else {
+            if (l instanceof LimiteMensual) {
+                periodo = "Mensual";
                 alcance = "General (Todo)";
+            } 
+            else if (l instanceof LimiteMensualCategoria) {
+                periodo = "Mensual";
+                alcance = ((LimiteMensualCategoria) l).getCategoria().getTipo();
+            } 
+            else if (l instanceof LimiteSemanal) {
+                periodo = "Semanal";
+                alcance = "General (Todo)";
+            } 
+            else if (l instanceof LimiteSemanalCategoria) {
+                periodo = "Semanal";
+                alcance = ((LimiteSemanalCategoria) l).getCategoria().getTipo();
             }
             
 
-            String estado;
-            if (l.getSuperado()) {
-                estado = "SUPERADO";
-            } else {
-                estado = "OK";
-            }
+            String estado = l.getSuperado() ? "SUPERADO" : "OK";
             
             sb.append(String.format("%-4d | %-11.2f€ | %-10s | %-20s | %s\n", 
                     l.getId(), 

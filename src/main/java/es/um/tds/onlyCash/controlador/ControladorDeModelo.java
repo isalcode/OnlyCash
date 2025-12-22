@@ -20,7 +20,6 @@ import es.um.tds.onlyCash.modelo.RepositorioLimites;
 import es.um.tds.onlyCash.modelo.TipoLimite;
 import es.um.tds.onlyCash.modelo.limites.FactoriaLimites;
 import es.um.tds.onlyCash.modelo.limites.ILimite;
-import es.um.tds.onlyCash.modelo.limites.Limite;
 
 public class ControladorDeModelo {
 	
@@ -169,55 +168,40 @@ public class ControladorDeModelo {
 		return limite.getId();
 	}
 	
-	//Auxiliar para los limites
-	public static boolean isSameWeek(LocalDate d1, LocalDate d2, Locale locale) {
-	    WeekFields wf = WeekFields.of(locale);
-	    //Truncamos ambas fechas al primer día de su semana respectiva
-	    LocalDate start1 = d1.with(wf.dayOfWeek(), 1);
-	    LocalDate start2 = d2.with(wf.dayOfWeek(), 1);
-
-	    return start1.equals(start2);
-	}
 	
 	//Recorrer limites y recopilar los que han sido superados
 	public List<ILimite> LimitesSuperados() {
-		List<ILimite> superados = new LinkedList<>();
-		List<ILimite> limites = RepositorioLimites.getLimites();
-		limites.stream().filter(l -> isLimiteSuperado(l.getId()) && !l.getSuperado()).forEach(l -> {
-			superados.add(l);
-			l.setSuperado(true);
-		});
-		return superados;
+		return RepositorioLimites.getLimites().stream()
+				.filter(l -> l.calcular())
+				.collect(Collectors.toList());
 	}
 	
 	//Calcular si se ha superado un limite
 	public boolean isLimiteSuperado(int limiteId) {
 		ILimite limite = RepositorioLimites.buscarLimitePorId(limiteId);
-		
-		
 		return limite.calcular();
 	}
 	
 	//Manejar historial de alertas
-	public List<Limite> getAlertas(){
+	public List<ILimite> getAlertas(){
 		HistorialAlertas historial = HistorialAlertas.getInstancia();
 		return historial.getAlertas();
 	}
 	
 	//añadir una alerta al historial
-	public void addAlertaHistorial(Limite alerta) {
+	public void addAlertaHistorial(ILimite alerta) {
 		HistorialAlertas historial = HistorialAlertas.getInstancia();
 		historial.addAlerta(alerta);
 	}
 	
 
 	//Recuperar texto del límite
-	public String getTextoLimiteNotificación(Limite limite) {
+	public String getTextoLimiteNotificación(ILimite limite) {
 		return limite.getTextoNotificacion();
 	}
 	
 	//Recuperar texto del límite guardado
-	public String getTextoLimiteGuardado(Limite limite) {
+	public String getTextoLimiteGuardado(ILimite limite) {
 		return limite.getTextoGuardado();
 	}
 	
