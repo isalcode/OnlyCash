@@ -40,7 +40,7 @@ public class ComandoListGastos implements IComando {
 
         for (Gasto g : listaMostrada) {
             
-            String linea = String.format("%-5d | %-12s | %9.2f€ | %-15s | %s", 
+            String linea = String.format("%-5d | %-12s | %-10.2f€ | %-15s | %s", 
                                          g.getId(),       // Usamos el ID real
                                          g.getFecha().toString(),
                                          g.getCantidad(), 

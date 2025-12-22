@@ -10,6 +10,7 @@ public class ComandoAyuda implements IComando {
                "  addcategoria [Nombre] -> Crear una categoria \n" +
                "  lscategorias -> Listar las categorias existentes \n" +
                "  rmcategoria [Nombre] -> Eliminar la categoria \n" +
+               "  addlimite [Cant] [Tipo] [Categoria] -> Añadir limite (Categoria opcional) \n" +
                "  clear -> Limpiar pantalla.";
     }
 }
