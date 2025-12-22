@@ -4,6 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
+import es.um.tds.onlyCash.modelo.limites.Limite;
 
 public class HistorialAlertas {
 	

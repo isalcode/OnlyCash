@@ -3,7 +3,8 @@ package es.um.tds.onlyCash.controlador.comandos;
 import java.util.List;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
-import es.um.tds.onlyCash.modelo.Limite;
+import es.um.tds.onlyCash.modelo.limites.ILimite;
+import es.um.tds.onlyCash.modelo.limites.Limite;
 
 public class ComandoListLimites implements IComando{
 	
@@ -11,7 +12,7 @@ public class ComandoListLimites implements IComando{
 
 	@Override
 	public String ejecutar(String[] args) {
-		List<Limite> limites = controlador.getLimites();
+		List<ILimite> limites = controlador.getLimites();
 		
 		
 		if(limites.isEmpty()) return "No hay ningún límite condfigurado aún";
@@ -22,7 +23,7 @@ public class ComandoListLimites implements IComando{
         sb.append(String.format("%-4s | %-10s | %-10s | %s\n", "ID", "CANTIDAD", "PERIODO", "ALCANCE"));
         sb.append("--------------------------------------------------\n");
         
-        for (Limite l : limites) {
+        for (ILimite l : limites) {
             
 
             String tipoStr = l.getTipo().toString();

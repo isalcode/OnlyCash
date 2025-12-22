@@ -20,14 +20,15 @@ public class ComandoAddLimite implements IComando{
 			String tipoNormalizado;
 			
 			if(tipo.equals("m")) {
-				tipoNormalizado = "Mensual";
+				tipoNormalizado = "mensual";
 			} else if (tipo.equals("s")){
-				tipoNormalizado = "Semanal";
+				tipoNormalizado = "semanal";
 			} else return "El tipo debe ser semanal(s) o mensual(m)";
 			
 			String nombreCategoria = null;
 			
 			if(args.length==4) {
+				tipoNormalizado = tipoNormalizado+"categoria";
 				String categoriaIn = args[3];
 				nombreCategoria = controlador.getNombreCategorias().stream()
 						.filter(c->c.equalsIgnoreCase(categoriaIn))

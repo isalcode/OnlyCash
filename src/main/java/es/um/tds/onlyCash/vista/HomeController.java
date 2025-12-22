@@ -8,7 +8,7 @@ import java.util.List;
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.Gasto;
-import es.um.tds.onlyCash.modelo.Limite;
+import es.um.tds.onlyCash.modelo.limites.Limite;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;

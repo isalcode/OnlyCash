@@ -1,6 +1,9 @@
-package es.um.tds.onlyCash.modelo;
+package es.um.tds.onlyCash.modelo.limites;
 
 import java.time.LocalDate;
+
+import es.um.tds.onlyCash.modelo.Categoria;
+import es.um.tds.onlyCash.modelo.TipoLimite;
 
 public class Limite {
 

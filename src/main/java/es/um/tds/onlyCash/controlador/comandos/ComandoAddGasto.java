@@ -7,7 +7,8 @@ import java.util.List;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Categoria;
-import es.um.tds.onlyCash.modelo.Limite;
+import es.um.tds.onlyCash.modelo.limites.ILimite;
+import es.um.tds.onlyCash.modelo.limites.Limite;
 import javafx.scene.control.Alert;
 
 public class ComandoAddGasto implements IComando {
@@ -48,8 +49,8 @@ public class ComandoAddGasto implements IComando {
 
             controlador.addGasto(descripcion, cat, cantidad, fecha);
             
-            List<Limite> limitesSuperados = controlador.LimitesSuperados();
-            for(Limite limite : limitesSuperados) {
+            List<ILimite> limitesSuperados = controlador.LimitesSuperados();
+            for(ILimite limite : limitesSuperados) {
             	 Alert alertSuperado = new Alert(Alert.AlertType.INFORMATION);
                  alertSuperado.setTitle("Límite superado");
                  alertSuperado.setHeaderText(null);

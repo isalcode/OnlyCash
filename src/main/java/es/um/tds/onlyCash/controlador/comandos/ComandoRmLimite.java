@@ -3,7 +3,7 @@ package es.um.tds.onlyCash.controlador.comandos;
 import java.util.List;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
-import es.um.tds.onlyCash.modelo.Limite;
+import es.um.tds.onlyCash.modelo.limites.Limite;
 
 public class ComandoRmLimite implements IComando{
 	
