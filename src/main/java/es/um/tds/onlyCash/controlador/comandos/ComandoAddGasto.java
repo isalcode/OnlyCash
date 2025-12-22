@@ -3,8 +3,12 @@ package es.um.tds.onlyCash.controlador.comandos;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.List;
+
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Categoria;
+import es.um.tds.onlyCash.modelo.Limite;
+import javafx.scene.control.Alert;
 
 public class ComandoAddGasto implements IComando {
     
@@ -43,6 +47,17 @@ public class ComandoAddGasto implements IComando {
             }
 
             controlador.addGasto(descripcion, cat, cantidad, fecha);
+            
+            List<Limite> limitesSuperados = controlador.LimitesSuperados();
+            for(Limite limite : limitesSuperados) {
+            	 Alert alertSuperado = new Alert(Alert.AlertType.INFORMATION);
+                 alertSuperado.setTitle("Límite superado");
+                 alertSuperado.setHeaderText(null);
+                 alertSuperado.setContentText(controlador.getTextoLimiteNotificación(limite));
+                 alertSuperado.show();
+                 controlador.addAlertaHistorial(limite);
+            }
+            
 
             return " Gasto añadido correctamente:\n" +
                    "  - Importe: " + cantidad + "€\n" +
