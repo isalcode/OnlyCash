@@ -12,10 +12,12 @@ public class LimiteMensualCategoria implements ILimite{
 	private Categoria categoria;
 	private LocalDate fechaSuperacion;
 	
+	RepositorioGastos repositorio = RepositorioGastos.getInstancia();
+	
 	@Override
 	public boolean calcular() {
 		
-		double gastoActual = RepositorioGastos.cantidadGastosMesCategoria(this.categoria);
+		double gastoActual = repositorio.cantidadGastosMesCategoria(this.categoria);
         
 
         if (gastoActual <= this.cantidad) {

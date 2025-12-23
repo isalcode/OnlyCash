@@ -13,11 +13,13 @@ public class LimiteSemanalCategoria implements ILimite{
 	private Categoria categoria;
 	private boolean superado;
 	private LocalDate fechaSuperacion;
+	
+	RepositorioGastos repositorio = RepositorioGastos.getInstancia();
 
 	@Override
 	public boolean calcular() {
 		
-		double gastoActual = RepositorioGastos.cantidadGastosSemanaCategoria(this.categoria);
+		double gastoActual = repositorio.cantidadGastosSemanaCategoria(this.categoria);
         
 
         if (gastoActual <= this.cantidad) {

@@ -11,6 +11,7 @@ import es.um.tds.onlyCash.modelo.RepositorioGastos;
 public class ComandoEditGasto implements IComando{
 
 	ControladorDeModelo controlador = ControladorDeModelo.getInstancia();
+	RepositorioGastos repositorio = RepositorioGastos.getInstancia();
 	
 	@Override
 	public String ejecutar(String[] args) {
@@ -31,7 +32,7 @@ public class ComandoEditGasto implements IComando{
 			String cat = args[3];
 			String desc = args[4];
 			
-			if(RepositorioGastos.buscarGastoPorId(id)==null) {
+			if(repositorio.buscarGastoPorId(id)==null) {
 				return "No existe ningún gasto con id " + id;
 			}
 			
@@ -41,7 +42,7 @@ public class ComandoEditGasto implements IComando{
 	            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 	            fecha = LocalDate.parse(fechaString, formatter);
 			} else {
-				fecha = RepositorioGastos.buscarGastoPorId(id).getFecha();
+				fecha = repositorio.buscarGastoPorId(id).getFecha();
 			}
 			
 			controlador.editarGasto(id, desc, cat, cantidad, fecha);
