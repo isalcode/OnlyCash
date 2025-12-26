@@ -1,0 +1,25 @@
+[ {
+  "id" : 0,
+  "descripcion" : "concert",
+  "cantidad" : 120.0,
+  "fecha" : [ 2025, 12, 26 ],
+  "categoria" : {
+    "tipo" : "Entretenimiento"
+  }
+}, {
+  "id" : 1,
+  "descripcion" : "tren",
+  "cantidad" : 150.0,
+  "fecha" : [ 2025, 12, 26 ],
+  "categoria" : {
+    "tipo" : "Transporte"
+  }
+}, {
+  "id" : 2,
+  "descripcion" : "compra septiembre",
+  "cantidad" : 210.0,
+  "fecha" : [ 2025, 9, 8 ],
+  "categoria" : {
+    "tipo" : "Alimentación"
+  }
+} ]

@@ -5,26 +5,32 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 public class Categoria {
 	
 	//propiedades
 	private String tipo;
 	private List<Gasto> gastos;
-	private final int id;
-	private static int contador = 0;
+
 	
 	//constructor
 	public Categoria(String nombre) {
-		this.id = contador++;
 		tipo = nombre;
 		gastos = new LinkedList<>();
 	}
+	
+	//constuctor vacio para json
+	public Categoria() {
+        this.gastos = new LinkedList<>();
+    }
 
 	//getters y setters
 	public String getTipo() {
 		return tipo;
 	}
 	
+	@JsonIgnore
 	public List<Gasto> getGastos(){
 		return Collections.unmodifiableList(gastos);
 	}

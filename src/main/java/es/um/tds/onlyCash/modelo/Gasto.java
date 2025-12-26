@@ -5,12 +5,17 @@ import java.time.LocalDate;
 public class Gasto {
 	
 	//propiedades
-	private final int id;
+	private  int id;
 	private static int contador = 0;
 	private String descripcion;
 	private double cantidad;
 	private LocalDate fecha;
 	private Categoria categoria;
+	
+	//consttuctor vacio para json
+	public Gasto() {
+		// Jackson necesita esto para instanciar el objeto antes de rellenarlo
+	}
 	
 	//constructor
 	public Gasto(String descripcion, Categoria categoria, double cantidad, LocalDate fecha) {
@@ -26,6 +31,11 @@ public class Gasto {
 		return descripcion;
 	}
 
+	//metodo par cargar el contador
+	public static void establecerContador(int ultimoId) {
+		contador = ultimoId + 1;
+	}
+	
 	public void setDescripcion(String descripcion) {
 		this.descripcion = descripcion;
 	}

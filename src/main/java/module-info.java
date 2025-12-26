@@ -3,7 +3,19 @@ module es.um.tds.cuentaConmigo {
     requires javafx.fxml;
 	requires javafx.graphics;
 	requires javafx.base;
-
+	
+	
+	//Cosas de Jackson
+	requires com.fasterxml.jackson.databind;
+    requires com.fasterxml.jackson.core;
+    requires com.fasterxml.jackson.annotation;
+    requires com.fasterxml.jackson.datatype.jsr310;
+    
+    opens es.um.tds.onlyCash.modelo to com.fasterxml.jackson.databind;
+    exports es.um.tds.onlyCash.persistencia;
+    
+    
+    
     opens es.um.tds to javafx.fxml;
     opens es.um.tds.onlyCash.vista;
     exports es.um.tds;
