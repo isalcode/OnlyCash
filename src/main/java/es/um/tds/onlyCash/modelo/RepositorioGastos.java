@@ -125,4 +125,11 @@ public class RepositorioGastos {
 				.mapToDouble(Gasto::getCantidad)
 				.sum();
 	}  
+	
+	
+	public boolean esCategoriaEnUso(Categoria categoria) {
+	    // Recorremos todos los gastos y miramos si alguno tiene esta categoría
+	    return repositorio.getAll().stream()
+	            .anyMatch(g -> g.getCategoria().getTipo().equals(categoria.getTipo()));
+	}
 }

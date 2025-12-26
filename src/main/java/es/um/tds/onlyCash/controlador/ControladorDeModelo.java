@@ -24,7 +24,8 @@ import es.um.tds.onlyCash.modelo.limites.ILimite;
 public class ControladorDeModelo {
 	
 	private static ControladorDeModelo instancia;
-	RepositorioGastos repositorio = RepositorioGastos.getInstancia();
+	RepositorioGastos repositorioGastos = RepositorioGastos.getInstancia();
+	RepositorioCategorias repositorioCategorias = RepositorioCategorias.getInstancia();
 	
 	private ControladorDeModelo() {}
 	
@@ -42,15 +43,15 @@ public class ControladorDeModelo {
 	//Método para añadir gasto
 	public void addGasto(String descripcion, String nombreCategoria, double cantidad, LocalDate fecha) {
 		Categoria categoria = null;
-		if(RepositorioCategorias.getNombreCategorias().stream()
+		if(repositorioCategorias.getNombreCategorias().stream()
 				.anyMatch(c->c.equalsIgnoreCase(nombreCategoria))) {
-			categoria = RepositorioCategorias.getCategoria(nombreCategoria);
+			categoria = repositorioCategorias.getCategoria(nombreCategoria);
 		} else {
 			categoria = new Categoria(nombreCategoria);
 		}
 		
 		Gasto gasto = new Gasto(descripcion, categoria, cantidad, fecha);
-		repositorio.registrarGasto(gasto);
+		repositorioGastos.registrarGasto(gasto);
 		//añadimos el gasto a su categoría correspondiente
 		categoria.addGasto(gasto);
 	
@@ -58,25 +59,25 @@ public class ControladorDeModelo {
 	
 	//Método para editar gasto
 	public void editarGasto(int id, String descripcion, String nombreCategoria, double cantidad, LocalDate fecha) {
-		Categoria categoriaAnt = repositorio.buscarGastoPorId(id).getCategoria();
-		List<String> cats = RepositorioCategorias.getNombreCategorias();
+		Categoria categoriaAnt = repositorioGastos.buscarGastoPorId(id).getCategoria();
+		List<String> cats = repositorioCategorias.getNombreCategorias();
 		Categoria categoria = null;
 		if(cats.stream()
 				.anyMatch(c->c.equalsIgnoreCase(nombreCategoria))) {
-			categoria = RepositorioCategorias.getCategoria(nombreCategoria);
+			categoria = repositorioCategorias.getCategoria(nombreCategoria);
 		} else {
 			categoria = new Categoria(nombreCategoria);
 		}
 		
-		Gasto gastoAnt = repositorio.buscarGastoPorId(id);
+		Gasto gastoAnt = repositorioGastos.buscarGastoPorId(id);
 		if(categoriaAnt.equals(categoria)) {
-			repositorio.editarGasto(id, descripcion, categoria, cantidad, fecha);
+			repositorioGastos.editarGasto(id, descripcion, categoria, cantidad, fecha);
 		} else {
 			//eliminamos de la lista anterior
 			categoriaAnt.borrarGasto(gastoAnt);
-			repositorio.editarGasto(id, descripcion, categoria, cantidad, fecha);
+			repositorioGastos.editarGasto(id, descripcion, categoria, cantidad, fecha);
 			//añadimos a la nueva lista
-			Gasto gasto = repositorio.buscarGastoPorId(id);
+			Gasto gasto = repositorioGastos.buscarGastoPorId(id);
 			categoria.addGasto(gasto);
 			
 		}
@@ -86,53 +87,53 @@ public class ControladorDeModelo {
 	
 	//Método para borrar gasto
 	public void borrarGasto(int idGasto) {
-		Gasto gasto = repositorio.buscarGastoPorId(idGasto);
+		Gasto gasto = repositorioGastos.buscarGastoPorId(idGasto);
 		Categoria cat = gasto.getCategoria();
 		cat.borrarGasto(gasto);
-		repositorio.eliminarGasto(gasto.getId());
+		repositorioGastos.eliminarGasto(gasto.getId());
 	}
 	
 	//Método para crear nuevas categorias
 	public boolean addNuevaCategoria(String nombreCategoria) {
 		String nombreLimpio = nombreCategoria.trim();
-		if(RepositorioCategorias.getNombreCategorias().stream()
+		if(repositorioCategorias.getNombreCategorias().stream()
 				.noneMatch(c->c.equalsIgnoreCase(nombreLimpio))) {
 			
 			String nombreBonito = nombreLimpio.substring(0, 1).toUpperCase() 
                     + nombreLimpio.substring(1).toLowerCase();
 			
 			Categoria categoria = new Categoria(nombreBonito);
-			RepositorioCategorias.guardarCategoria(categoria);
+			repositorioCategorias.guardarCategoria(categoria);
 			return true;
 		}
 		return false;
 	}
 	
 	public List<String> getNombreCategorias(){
-		return RepositorioCategorias.getNombreCategorias();
+		return repositorioCategorias.getNombreCategorias();
 	}
 	
 	//Método para borrar categorías
 	public boolean borrarCategoria(Categoria categoria) {
-		return RepositorioCategorias.borrarCategoria(categoria);
+		return repositorioCategorias.borrarCategoria(categoria);
 	}
 	
 	//Método para obtener la categoría según el nombre
 	public Categoria getCategoria(String nombre) {
-		return RepositorioCategorias.getCategoria(nombre);
+		return repositorioCategorias.getCategoria(nombre);
 	}
 	
 	//Métodos de filtrado
 	public List<Gasto> filtrarGastos(List<String> listaCategorias, List<String> listaMeses) {
 		if(!listaCategorias.isEmpty()) {
-			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> RepositorioCategorias.getCategoria(nombre)).collect(Collectors.toList());
+			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> repositorioCategorias.getCategoria(nombre)).collect(Collectors.toList());
 			if(listaMeses.isEmpty()) {
-				return repositorio.filtrarGastosCategoria(listaCat);
+				return repositorioGastos.filtrarGastosCategoria(listaCat);
 			} else {
-				return repositorio.filtrarGastosMesesCategorias(listaMeses, listaCat);
+				return repositorioGastos.filtrarGastosMesesCategorias(listaMeses, listaCat);
 			}
 		} else {
-			return repositorio.filtrarGastosMeses(listaMeses);
+			return repositorioGastos.filtrarGastosMeses(listaMeses);
 		}
 		
 		
@@ -140,10 +141,10 @@ public class ControladorDeModelo {
 	
 	public List<Gasto> filtrarGastosIntervalo(List<String> listaCategorias, LocalDate fecha1, LocalDate fecha2){
 		if(listaCategorias.isEmpty()) {
-			return repositorio.filtrarGastosPorIntervalo(fecha1, fecha2);
+			return repositorioGastos.filtrarGastosPorIntervalo(fecha1, fecha2);
 		} else {
-			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> RepositorioCategorias.getCategoria(nombre)).collect(Collectors.toList());
-			return repositorio.filtrarGastosIntervaloCategorias(fecha1, fecha2, listaCat);
+			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> repositorioCategorias.getCategoria(nombre)).collect(Collectors.toList());
+			return repositorioGastos.filtrarGastosIntervaloCategorias(fecha1, fecha2, listaCat);
 		}
 	}
 	
@@ -219,7 +220,7 @@ public class ControladorDeModelo {
 
 	//Conseguir todos los gastos
 	public List<Gasto> getGastos(){
-		return repositorio.getGastos();
+		return repositorioGastos.getGastos();
 	}
 	
 	//	CUENTAS COMPARTIDAS

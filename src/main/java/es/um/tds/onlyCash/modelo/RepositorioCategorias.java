@@ -4,49 +4,59 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import es.um.tds.onlyCash.persistencia.AdaptadorCategoriasJSON;
+import es.um.tds.onlyCash.persistencia.ICategoriasRepositorio;
+
 public class RepositorioCategorias {
 	
-	private static List<Categoria> categorias = new LinkedList<>(List.of(
-		    new Categoria("Transporte"),
-		    new Categoria("Alimentación"),
-		    new Categoria("Entretenimiento")
-		));
+	private static RepositorioCategorias instancia;
+	private ICategoriasRepositorio repositorio;
 	
-	//guardar en la lista de categorías
-	public static void guardarCategoria(Categoria categoria) {
-        categorias.add(categoria);
-    }
 	
-	//getter
-	public static List<Categoria> getCategorias() {
-        return new LinkedList<>(categorias);
-    }
-	
-	//borrar categoría sólo si no tiene gastos
-	public static boolean borrarCategoria (Categoria categoria) {
-		if(categoria.getGastos().size() == 0) {
-			return categorias.remove(categoria);
-		} else {
-			return false;
-		}
+	public static RepositorioCategorias getInstancia() {
+		if(instancia==null) {
+			instancia = new RepositorioCategorias();
+		} return instancia;
 	}
 	
 	
-	public static List<String> getNombreCategorias(){
-		return categorias.stream().
-		map(c -> c.getTipo()).
+	private RepositorioCategorias() {
+        this.repositorio= AdaptadorCategoriasJSON.getInstance();
+    }
+	
+	//guardar en la lista de categorías
+	public void guardarCategoria(Categoria categoria) {
+        repositorio.add(categoria);
+    }
+	
+	//getter
+	public  List<Categoria> getCategorias() {
+        return repositorio.getAll();
+    }
+	
+	//borrar categoría sólo si no tiene gastos
+	public boolean borrarCategoria(Categoria categoria) {
+	    boolean estaEnUso = RepositorioGastos.getInstancia().esCategoriaEnUso(categoria);
+
+	    if (!estaEnUso) {
+	        repositorio.remove(categoria);
+	        return true;
+	    } else {
+	        return false;
+	    }
+	}
+	
+	
+	public List<String> getNombreCategorias(){
+		return repositorio.getAll().stream().
+		map(Categoria::getTipo).
 		collect(Collectors.toList());
 		
 	}
 	
 	//obtener categoría según el nombre
-	public static Categoria getCategoria(String nombre) {
-		for(Categoria categoria : categorias) {
-			if(categoria.getTipo().equalsIgnoreCase(nombre)) {
-				return categoria;
-			}
-		}
-		return null;
+	public Categoria getCategoria(String nombre) {
+		return repositorio.getCategoria(nombre);
 	}
 
 }

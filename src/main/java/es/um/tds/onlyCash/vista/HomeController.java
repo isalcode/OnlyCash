@@ -444,9 +444,9 @@ public class HomeController {
             borrarBtn.setOnAction(e -> {
                 // Eliminar el gasto de la lista original
                 controlador.borrarGasto(g.getId());
-                gastosFiltrados.remove(g);
-                numResultados.setText(gastosFiltrados.size() + " resultados");
-                mostrarResultados(gastosFiltrados);
+                VBoxResultados.getChildren().remove(fila);
+                int totalRestantes = VBoxResultados.getChildren().size();
+                numResultados.setText(totalRestantes + " resultados");
             });
             
             editarBtn.setOnAction(e -> {
