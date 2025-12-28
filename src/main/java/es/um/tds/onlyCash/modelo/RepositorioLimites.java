@@ -2,31 +2,56 @@ package es.um.tds.onlyCash.modelo;
 
 import java.util.LinkedList;
 import es.um.tds.onlyCash.modelo.limites.*;
+import es.um.tds.onlyCash.persistencia.AdaptadorLimitesJSON;
+
 import java.util.List;
 
 
 public class RepositorioLimites {
 	
-private static List<ILimite> limites = new LinkedList<>();
+	private static RepositorioLimites instancia;
 	
-	public static void guardarLimite(ILimite limite) {
-        limites.add(limite);
+	private AdaptadorLimitesJSON repositorio;
+	
+	public static RepositorioLimites getInstancia() {
+		if(instancia == null) {
+			instancia = new RepositorioLimites();
+		} return instancia;
+	}
+	
+	private RepositorioLimites() {
+		this.repositorio = AdaptadorLimitesJSON.getInstancia();
+	}
+	
+	public void guardarLimite(ILimite limite) {
+        repositorio.add(limite);
     }
 	
-	public static List<ILimite> getLimites() {
-        return new LinkedList<>(limites);
+	public List<ILimite> getLimites() {
+        return repositorio.getAll();
     }
 	
-	public static ILimite buscarLimitePorId(int id) {
-		return limites.stream()
+	public ILimite buscarLimitePorId(int id) {
+		return repositorio.getAll().stream()
 				.filter(l -> l.getId() == id)
 	            .findFirst()
 	            .orElse(null);
 	}
 	
-	public static void borrarLimite(int id) {
-		limites.removeIf(l -> l.getId() == id);
+	public void borrarLimite(int id) {
+		ILimite limite = buscarLimitePorId(id);
+		if(limite!=null) {
+			repositorio.remove(limite);
+		}
+	}
+	
+	public void guardarDatos() {
+		
 	}
 
+	
+	public void cargarDatos() {
+		
+	}
 
 }
