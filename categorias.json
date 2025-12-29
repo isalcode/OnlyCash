@@ -1,4 +1,6 @@
 [ {
+  "tipo" : "Transporte"
+}, {
   "tipo" : "Alimentación"
 }, {
   "tipo" : "Entretenimiento"

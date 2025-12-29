@@ -15,6 +15,8 @@ public class LimiteSemanal implements ILimite{
 
 	RepositorioGastos repositorio = RepositorioGastos.getInstancia();
 	
+	public LimiteSemanal() {}
+	
 	@Override
 	public boolean calcular() {
 		

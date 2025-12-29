@@ -26,6 +26,8 @@ public class ControladorDeModelo {
 	private static ControladorDeModelo instancia;
 	RepositorioGastos repositorioGastos = RepositorioGastos.getInstancia();
 	RepositorioCategorias repositorioCategorias = RepositorioCategorias.getInstancia();
+	RepositorioLimites repositorioLimites = RepositorioLimites.getInstancia();
+
 	
 	private ControladorDeModelo() {}
 	
@@ -164,7 +166,7 @@ public class ControladorDeModelo {
 			limite.setCantidad(cantidad);
 		}
 		
-		RepositorioLimites.guardarLimite(limite);
+		repositorioLimites.guardarLimite(limite);
 		//System.out.println("Limite nuevo: " + cantidad + " | " + tipoLim + " | " + categoria);
 		
 		return limite.getId();
@@ -173,14 +175,14 @@ public class ControladorDeModelo {
 	
 	//Recorrer limites y recopilar los que han sido superados
 	public List<ILimite> LimitesSuperados() {
-		return RepositorioLimites.getLimites().stream()
+		return repositorioLimites.getLimites().stream()
 				.filter(l -> l.calcular())
 				.collect(Collectors.toList());
 	}
 	
 	//Calcular si se ha superado un limite
 	public boolean isLimiteSuperado(int limiteId) {
-		ILimite limite = RepositorioLimites.buscarLimitePorId(limiteId);
+		ILimite limite = repositorioLimites.buscarLimitePorId(limiteId);
 		return limite.calcular();
 	}
 	
@@ -209,12 +211,12 @@ public class ControladorDeModelo {
 	
 	//Conseguir todos los límites
 	public List<ILimite> getLimites(){
-		return RepositorioLimites.getLimites();
+		return repositorioLimites.getLimites();
 	}
 	
 	//Borrar un limite
 	public void borrarLimite(int limiteId) {
-		RepositorioLimites.borrarLimite(limiteId);
+		repositorioLimites.borrarLimite(limiteId);
 	}
 	
 

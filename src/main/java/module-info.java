@@ -10,6 +10,11 @@ module es.um.tds.cuentaConmigo {
     requires com.fasterxml.jackson.core;
     requires com.fasterxml.jackson.annotation;
     requires com.fasterxml.jackson.datatype.jsr310;
+    //jackson limites
+    opens es.um.tds.onlyCash.modelo.limites to com.fasterxml.jackson.databind;
+    exports es.um.tds.onlyCash.modelo.limites;
+    
+    
     
     opens es.um.tds.onlyCash.modelo to com.fasterxml.jackson.databind;
     exports es.um.tds.onlyCash.persistencia;

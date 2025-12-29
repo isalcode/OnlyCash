@@ -51,7 +51,7 @@ public class AdaptadorCategoriasJSON implements ICategoriasRepositorio{
 
 	@Override
 	public void update(Categoria entidad) {
-		// TODO Auto-generated method stub
+		guardarDatos();
 		
 	}
 

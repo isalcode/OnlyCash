@@ -32,10 +32,7 @@ public class RepositorioLimites {
     }
 	
 	public ILimite buscarLimitePorId(int id) {
-		return repositorio.getAll().stream()
-				.filter(l -> l.getId() == id)
-	            .findFirst()
-	            .orElse(null);
+		return repositorio.buscarPorId(id);
 	}
 	
 	public void borrarLimite(int id) {
