@@ -1,16 +1,8 @@
 [ {
   "id" : 0,
-  "descripcion" : "avion",
-  "cantidad" : 300.0,
-  "fecha" : [ 2025, 12, 29 ],
-  "categoria" : {
-    "tipo" : "Transporte"
-  }
-}, {
-  "id" : 1,
-  "descripcion" : "avion",
-  "cantidad" : 300.0,
-  "fecha" : [ 2025, 12, 29 ],
+  "descripcion" : "cochje",
+  "cantidad" : 250.0,
+  "fecha" : [ 2025, 12, 30 ],
   "categoria" : {
     "tipo" : "Transporte"
   }

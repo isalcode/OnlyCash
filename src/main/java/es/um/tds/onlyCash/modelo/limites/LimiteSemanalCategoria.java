@@ -76,6 +76,9 @@ public class LimiteSemanalCategoria implements ILimite{
 	public String getTextoNotificacion() {
 		return "Se ha superado el límite semanal de " + this.cantidad + " € || " + this.categoria;
 	}
+	public LocalDate getFechaSuperacion() {
+		return fechaSuperacion;
+	}
 	public String getTextoGuardado() {
 		return "Límite semanal de " + this.cantidad + " € || " + this.categoria;
 	}

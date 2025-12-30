@@ -9,6 +9,7 @@ import java.util.List;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import es.um.tds.onlyCash.modelo.limites.ILimite;
 
@@ -33,6 +34,7 @@ public class AdaptadorLimitesJSON implements ILimitesRepositorio{
 		limites = new LinkedList<ILimite>();
 		mapper = new ObjectMapper();
 		mapper.enable(SerializationFeature.INDENT_OUTPUT);
+		mapper.registerModule(new JavaTimeModule());
 		
 		cargarDatos();
 	}

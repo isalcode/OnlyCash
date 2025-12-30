@@ -66,6 +66,9 @@ public class LimiteMensualCategoria implements ILimite{
 	public void setCantidad(double cantidad) {
 		this.cantidad=cantidad;
 	}
+	public LocalDate getFechaSuperacion() {
+		return fechaSuperacion;
+	}
 	public double getCantidad() {
 		return this.cantidad;
 	}

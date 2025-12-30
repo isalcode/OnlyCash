@@ -251,13 +251,13 @@ public class HomeController {
         //comprobamos si se ha superado algún límite
         List<ILimite> limitesSuperados = controlador.LimitesSuperados();
         for(ILimite limite : limitesSuperados) {
-        	 Alert alertSuperado = new Alert(Alert.AlertType.INFORMATION);
-             alertSuperado.setTitle("Límite superado");
-             alertSuperado.setHeaderText(null);
-             alertSuperado.setContentText(controlador.getTextoLimiteNotificación(limite));
-             alertSuperado.show();
-             addHistorial(limite.getTextoNotificacion());
-             controlador.addAlertaHistorial(limite);
+        	controlador.actualizarLimite(limite);
+	        	 Alert alertSuperado = new Alert(Alert.AlertType.INFORMATION);
+	             alertSuperado.setTitle("Límite superado");
+	             alertSuperado.setHeaderText(null);
+	             alertSuperado.setContentText(controlador.getTextoLimiteNotificación(limite));
+	             alertSuperado.show();
+	             addHistorial(limite.getTextoNotificacion());
         }
     }
     

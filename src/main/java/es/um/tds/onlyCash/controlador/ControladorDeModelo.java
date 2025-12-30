@@ -2,10 +2,8 @@ package es.um.tds.onlyCash.controlador;
 
 
 import java.time.LocalDate;
-import java.time.temporal.WeekFields;
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -17,9 +15,9 @@ import es.um.tds.onlyCash.modelo.RepositorioCategorias;
 import es.um.tds.onlyCash.modelo.RepositorioCuentasCompartidas;
 import es.um.tds.onlyCash.modelo.RepositorioGastos;
 import es.um.tds.onlyCash.modelo.RepositorioLimites;
-import es.um.tds.onlyCash.modelo.TipoLimite;
 import es.um.tds.onlyCash.modelo.limites.FactoriaLimites;
 import es.um.tds.onlyCash.modelo.limites.ILimite;
+import es.um.tds.onlyCash.modelo.limites.LimiteMensual;
 
 public class ControladorDeModelo {
 	
@@ -27,6 +25,7 @@ public class ControladorDeModelo {
 	RepositorioGastos repositorioGastos = RepositorioGastos.getInstancia();
 	RepositorioCategorias repositorioCategorias = RepositorioCategorias.getInstancia();
 	RepositorioLimites repositorioLimites = RepositorioLimites.getInstancia();
+	HistorialAlertas historialAlertas = HistorialAlertas.getInstancia();
 
 	
 	private ControladorDeModelo() {}
@@ -173,29 +172,34 @@ public class ControladorDeModelo {
 	}
 	
 	
-	//Recorrer limites y recopilar los que han sido superados
-	public List<ILimite> LimitesSuperados() {
-		return repositorioLimites.getLimites().stream()
-				.filter(l -> l.calcular())
-				.collect(Collectors.toList());
+	public void actualizarLimite(ILimite limite) {
+	    repositorioLimites.actualizarLimite(limite);
 	}
 	
-	//Calcular si se ha superado un limite
-	public boolean isLimiteSuperado(int limiteId) {
-		ILimite limite = repositorioLimites.buscarLimitePorId(limiteId);
-		return limite.calcular();
+	
+	//Recorrer limites y recopilar los que han sido superados
+	public List<ILimite> LimitesSuperados() {
+		List<ILimite> nuevosSuperados = new ArrayList<>();
+		
+		for(ILimite limite : repositorioLimites.getLimites()) {
+			if(limite.calcular()) {
+				repositorioLimites.actualizarLimite(limite);
+				historialAlertas.addAlerta(limite);
+				nuevosSuperados.add(limite);
+			}
+		}
+		return nuevosSuperados;
 	}
+	
 	
 	//Manejar historial de alertas
 	public List<ILimite> getAlertas(){
-		HistorialAlertas historial = HistorialAlertas.getInstancia();
-		return historial.getAlertas();
+		return historialAlertas.getAlertas();
 	}
 	
 	//añadir una alerta al historial
 	public void addAlertaHistorial(ILimite alerta) {
-		HistorialAlertas historial = HistorialAlertas.getInstancia();
-		historial.addAlerta(alerta);
+		historialAlertas.addAlerta(alerta);
 	}
 	
 

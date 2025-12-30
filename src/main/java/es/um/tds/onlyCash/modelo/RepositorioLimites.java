@@ -42,13 +42,8 @@ public class RepositorioLimites {
 		}
 	}
 	
-	public void guardarDatos() {
-		
-	}
-
-	
-	public void cargarDatos() {
-		
+	public void actualizarLimite(ILimite limite) {
+	    repositorio.update(limite);
 	}
 
 }

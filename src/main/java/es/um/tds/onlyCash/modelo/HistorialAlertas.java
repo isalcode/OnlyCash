@@ -6,14 +6,16 @@ import java.util.List;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.limites.ILimite;
+import es.um.tds.onlyCash.persistencia.AdaptadorAlertasJSON;
+import es.um.tds.onlyCash.persistencia.IAlertasRepositorio;
 
 public class HistorialAlertas {
 	
 	private static HistorialAlertas instancia;
-	private List<ILimite> alertas;
+	private AdaptadorAlertasJSON repositorio;
 	
 	private HistorialAlertas() {
-		alertas = new LinkedList<>();
+		repositorio = AdaptadorAlertasJSON.getInstancia();
 	}
 	
 	//patrón Singleton
@@ -27,11 +29,11 @@ public class HistorialAlertas {
 	  	}
 	
 	public List<ILimite> getAlertas(){
-		return Collections.unmodifiableList(alertas);
+		return repositorio.getAll();
 	}
 	
 	public void addAlerta(ILimite alerta) {
-		alertas.add(alerta);
+		repositorio.add(alerta);
 	}
 	
 	
