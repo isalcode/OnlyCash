@@ -18,6 +18,7 @@ import es.um.tds.onlyCash.modelo.RepositorioLimites;
 import es.um.tds.onlyCash.modelo.limites.FactoriaLimites;
 import es.um.tds.onlyCash.modelo.limites.ILimite;
 import es.um.tds.onlyCash.modelo.limites.LimiteMensual;
+import es.um.tds.onlyCash.persistencia.AdaptadorCuentasJSON;
 
 public class ControladorDeModelo {
 	
@@ -26,6 +27,7 @@ public class ControladorDeModelo {
 	RepositorioCategorias repositorioCategorias = RepositorioCategorias.getInstancia();
 	RepositorioLimites repositorioLimites = RepositorioLimites.getInstancia();
 	HistorialAlertas historialAlertas = HistorialAlertas.getInstancia();
+	RepositorioCuentasCompartidas repositorioCuentas = RepositorioCuentasCompartidas.getInstancia();
 
 	
 	private ControladorDeModelo() {}
@@ -234,33 +236,33 @@ public class ControladorDeModelo {
 	//Creacion de cuenta compartida
 	public void crearCuentaCompartida(List<String> personas) {
 		CuentaCompartida cuenta = new CuentaCompartida(personas);
-		RepositorioCuentasCompartidas.guardarCuenta(cuenta);
+		repositorioCuentas.guardarCuenta(cuenta);
 	}
 	
 	//Creación de cuenta compartida con definición de porcentajes
 	public void crearCuentaCompartidaPorcentajes(Map<String, Double> personasXporcentajes) {
 		CuentaCompartida cuenta = new CuentaCompartida(personasXporcentajes);
-		RepositorioCuentasCompartidas.guardarCuenta(cuenta);
+		repositorioCuentas.guardarCuenta(cuenta);
 	}
 	
 	//Repartir los gastos
 	public void addGastoCuentaCompartida(int id, String pagador, double cantidad) {
-		RepositorioCuentasCompartidas.addGastoCuentaComp(id, pagador, cantidad);
+		repositorioCuentas.addGastoCuentaComp(id, pagador, cantidad);
 	}
 	
 	//Devolver lista de cuentas compartidas
 	public List<CuentaCompartida> getCuentasCompartidas(){
-		return RepositorioCuentasCompartidas.getCuentasCompartidas();
+		return repositorioCuentas.getCuentasCompartidas();
 	}
 	
 	//Borrar cuentas compartidas
 	public void borrarCuentaComp(int id) {
-		RepositorioCuentasCompartidas.borrarCuentaComp(id);
+		repositorioCuentas.borrarCuentaComp(id);
 	}
 	
 	//Recoger el id de una cuenta
 	public int getIdCuenta(CuentaCompartida cuenta) {
-		return RepositorioCuentasCompartidas.getIdCuenta(cuenta);
+		return repositorioCuentas.getIdCuenta(cuenta);
 	}
 	
 	//Importacion de gastos

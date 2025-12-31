@@ -3,6 +3,7 @@ package es.um.tds.onlyCash.modelo;
 import java.util.LinkedList;
 import es.um.tds.onlyCash.modelo.limites.*;
 import es.um.tds.onlyCash.persistencia.AdaptadorLimitesJSON;
+import es.um.tds.onlyCash.persistencia.ILimitesRepositorio;
 
 import java.util.List;
 
@@ -11,7 +12,7 @@ public class RepositorioLimites {
 	
 	private static RepositorioLimites instancia;
 	
-	private AdaptadorLimitesJSON repositorio;
+	private ILimitesRepositorio repositorio;
 	
 	public static RepositorioLimites getInstancia() {
 		if(instancia == null) {

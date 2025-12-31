@@ -4,7 +4,7 @@ import java.util.*;
 
 public class CuentaCompartida {
 	
-	private final int id;
+	private int id;
 	private static int contador = 0;
 	private Map<String, Double> saldos;
     private Map<String, Double> porcentajes;
@@ -26,6 +26,12 @@ public class CuentaCompartida {
     	this.saldos = new HashMap<>();
     	personas.stream().forEach( p -> porcentajes.put(p, (double)100.0/personas.size()));
         personas.stream().forEach(p -> saldos.put(p, 0.0));
+    }
+    
+    //Constructor vacio para jackson
+    public CuentaCompartida() {
+        this.saldos = new HashMap<>();
+        this.porcentajes = new HashMap<>();
     }
     
     //añadir gasto a la cuenta y actualizar los saldos
@@ -69,7 +75,9 @@ public class CuentaCompartida {
 	public int getId() {
 		return id;
 	}
-    
-    
 	
+	public static void establecerContador(int ultimoId) {
+		contador = ultimoId + 1;
+	}
+
 }

@@ -12,7 +12,7 @@ import es.um.tds.onlyCash.persistencia.IAlertasRepositorio;
 public class HistorialAlertas {
 	
 	private static HistorialAlertas instancia;
-	private AdaptadorAlertasJSON repositorio;
+	private IAlertasRepositorio repositorio;
 	
 	private HistorialAlertas() {
 		repositorio = AdaptadorAlertasJSON.getInstancia();
