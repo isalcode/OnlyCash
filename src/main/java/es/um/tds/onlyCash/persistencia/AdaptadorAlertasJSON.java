@@ -74,4 +74,17 @@ public class AdaptadorAlertasJSON implements IAlertasRepositorio{
         }
     }
 
+
+	@Override
+	public void remove(ILimite alerta) {
+		alertas.removeIf(a -> a.getId() == alerta.getId());
+        guardarDatos();
+	}
+
+
+	@Override
+	public void update(ILimite entidad) {
+		guardarDatos();
+	}
+
 }
