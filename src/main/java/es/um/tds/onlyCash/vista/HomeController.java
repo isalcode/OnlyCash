@@ -1,5 +1,6 @@
 package es.um.tds.onlyCash.vista;
 
+import javafx.event.ActionEvent;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
@@ -32,6 +33,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
@@ -87,6 +89,9 @@ public class HomeController {
 
     @FXML
     private Button anadirGastoBtn;
+    
+    @FXML
+    private Button btnImportar;
     
     //campos para el filtrado
     
@@ -260,20 +265,37 @@ public class HomeController {
         }
     }
     
-    
-    public void manejadorImportarGastos(File fichero) {
-    	List<ILimite> nuevasAlertas = controlador.importarGastos(fichero);
+    @FXML
+    public void manejadorImportarGastos(ActionEvent event) {
     	
-    	if(!nuevasAlertas.isEmpty()) {
-    		for(ILimite alerta : nuevasAlertas) {
-    			Alert alertSuperado = new Alert(Alert.AlertType.WARNING);
-	             alertSuperado.setTitle("Límite superado");
-	             alertSuperado.setHeaderText(null);
-	             alertSuperado.setContentText(controlador.getTextoLimiteNotificación(alerta));
-	             alertSuperado.show();
-	             addHistorial(alerta.getTextoNotificacion());
-    		}
+    	FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Seleccionar fichero de gastos");
+        
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Archivos soportados", "*.csv"),
+                new FileChooser.ExtensionFilter("Todos los archivos", "*.*")
+            );
+    	
+        javafx.scene.Node source = (javafx.scene.Node) event.getSource();
+        File fichero = fileChooser.showOpenDialog(source.getScene().getWindow());
+        
+    	if(fichero != null) {
+    		
+    		List<ILimite> nuevasAlertas = controlador.importarGastos(fichero);
+        	
+        	if(!nuevasAlertas.isEmpty()) {
+        		for(ILimite alerta : nuevasAlertas) {
+        			Alert alertSuperado = new Alert(Alert.AlertType.WARNING);
+    	             alertSuperado.setTitle("Límite superado");
+    	             alertSuperado.setHeaderText(null);
+    	             alertSuperado.setContentText(controlador.getTextoLimiteNotificación(alerta));
+    	             alertSuperado.show();
+    	             addHistorial(alerta.getTextoNotificacion());
+        		}
+        	}
+    		
     	}
+    	
     }
     
     //método de inicialización del historial

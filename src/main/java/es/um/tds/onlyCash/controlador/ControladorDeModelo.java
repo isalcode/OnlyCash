@@ -165,13 +165,15 @@ public class ControladorDeModelo {
 	    
 	    List<Gasto> nuevosGastos = importador.importarGastos(fichero);
 	    
-	    for(Gasto g : nuevosGastos) {
-	        repositorioGastos.registrarGasto(g);
-	        if (g.getCategoria() != null) {
-	            g.getCategoria().addGasto(g);
-	        }
+	    if(nuevosGastos!=null && !nuevosGastos.isEmpty()) {
+		    for(Gasto g : nuevosGastos) {
+		        repositorioGastos.registrarGasto(g);
+		        if (g.getCategoria() != null) {
+		            g.getCategoria().addGasto(g);
+		        }
+		    }
 	    }
-	    
+		    
 	    return LimitesSuperados();
 	}
 	

@@ -264,7 +264,7 @@
                               <VBox>
                                   <Button fx:id="anadirGastoBtn" onAction="#manejadorAnadirGasto" style="-fx-font-size: 24;" styleClass="CommonButton" text="Añadir" />
                               </VBox>
-                        <Button mnemonicParsing="false" styleClass="CommonButton" text="Importar">
+                        <Button fx:id="btnImportar" onAction="#manejadorImportarGastos" mnemonicParsing="false" styleClass="CommonButton" text="Importar">
                            <font>
                               <Font size="24.0" />
                            </font>
