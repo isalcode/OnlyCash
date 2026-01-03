@@ -167,10 +167,19 @@ public class ControladorDeModelo {
 	    
 	    if(nuevosGastos!=null && !nuevosGastos.isEmpty()) {
 		    for(Gasto g : nuevosGastos) {
-		        repositorioGastos.registrarGasto(g);
-		        if (g.getCategoria() != null) {
-		            g.getCategoria().addGasto(g);
+		    	if (g.getCategoria() != null) {
+		            String nombreCat = g.getCategoria().getTipo();
+		            Categoria categoriaReal = this.getCategoria(nombreCat);
+		            
+		            if (categoriaReal != null) {
+	                    g.setCategoria(categoriaReal);
+	                    categoriaReal.addGasto(g);
+	                }
 		        }
+		    	
+		    	
+		        repositorioGastos.registrarGasto(g);
+		        
 		    }
 	    }
 		    

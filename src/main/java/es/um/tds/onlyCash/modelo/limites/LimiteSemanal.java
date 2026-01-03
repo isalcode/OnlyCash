@@ -69,7 +69,7 @@ public class LimiteSemanal implements ILimite{
 		return this.cantidad;
 	}
 	public Categoria getCategoria() {
-		return this.getCategoria();		
+		return null;		
 	}
 	public String getTextoNotificacion() {
 		return "Se ha superado el límite semanal de " + this.cantidad + " €";
@@ -82,6 +82,10 @@ public class LimiteSemanal implements ILimite{
 
 	public String getTextoGuardado() {
 		return "Límite semanal de " + this.cantidad + " €";
+	}
+	@Override
+	public void setId(int id) {
+		this.id=id;
 	}
 
 	

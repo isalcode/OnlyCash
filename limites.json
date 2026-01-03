@@ -1,19 +1,17 @@
 [ {
   "tipo" : "MENSUALCATEGORIA",
-  "cantidad" : 300.0,
+  "cantidad" : 150.0,
   "id" : 0,
-  "superado" : true,
+  "superado" : false,
   "categoria" : {
     "tipo" : "Transporte"
   },
-  "fechaSuperacion" : [ 2026, 1, 3 ]
+  "fechaSuperacion" : null
 }, {
-  "tipo" : "SEMANALCATEGORIA",
-  "cantidad" : 100.0,
-  "id" : 0,
-  "categoria" : {
-    "tipo" : "Entretenimiento"
-  },
-  "superado" : true,
-  "fechaSuperacion" : [ 2026, 1, 3 ]
+  "tipo" : "MENSUAL",
+  "cantidad" : 150.0,
+  "id" : 2,
+  "superado" : false,
+  "fechaSuperacion" : null,
+  "categoria" : null
 } ]

@@ -11,13 +11,14 @@ public class FactoriaComandos {
         comandos.put("addgasto", new ComandoAddGasto());
         comandos.put("lsgastos", new ComandoListGastos());
         comandos.put("rmgasto", new ComandoRmGasto());
+        comandos.put("editgasto", new ComandoEditGasto());
         comandos.put("addcategoria", new ComandoAddCategoria());
         comandos.put("lscategorias", new ComandoListCategorias());
         comandos.put("rmcategoria", new ComandoRmCategoria());
         comandos.put("addlimite", new ComandoAddLimite());
         comandos.put("lslimites", new ComandoListLimites());
         comandos.put("rmlimite", new ComandoRmLimite());
-        comandos.put("editgasto", new ComandoEditGasto());
+        comandos.put("import", new ComandoImportar());
         
     }
 

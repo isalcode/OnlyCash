@@ -13,7 +13,8 @@ public class ComandoAyuda implements IComando {
                "  addlimite [Cant] [Tipo] [Categoria] -> Añadir limite (Categoria opcional) \n" +
                "  lslimite -> Listar limites \n" +
                "  rmlimite [ID] -> Eliminar limite \n" +
-               "  editgasto [ID] [Cantidad] [Categoria] [Categoria] [Fecha] -> Editar gasto (Fecha opcional) \n" +  
+               "  editgasto [ID] [Cantidad] [Categoria] [Categoria] [Fecha] -> Editar gasto (Fecha opcional) \n" + 
+               "  import [Ruta]-> Importar datos de gastos\n" + 
                "  clear -> Limpiar pantalla.";
     }
 }

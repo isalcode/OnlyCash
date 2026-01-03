@@ -28,7 +28,6 @@ public class ComandoAddLimite implements IComando{
 			String nombreCategoria = null;
 			
 			if(args.length==4) {
-				tipoNormalizado = tipoNormalizado+"categoria";
 				String categoriaIn = args[3];
 				nombreCategoria = controlador.getNombreCategorias().stream()
 						.filter(c->c.equalsIgnoreCase(categoriaIn))
@@ -39,7 +38,7 @@ public class ComandoAddLimite implements IComando{
 				}
 			}
 			
-			int idLimite = controlador.addLimite(cantidad, tipo, nombreCategoria);
+			int idLimite = controlador.addLimite(cantidad, tipoNormalizado, nombreCategoria);
 			
 			String infoCat = (nombreCategoria == null) ? "General" : nombreCategoria;
             return "Límite añadido (ID: " + idLimite + "): " + tipoNormalizado + " de " + cantidad + "€ [" + infoCat + "]";

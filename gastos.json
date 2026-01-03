@@ -1,1 +1,9 @@
-[ ]
+[ {
+  "id" : 0,
+  "descripcion" : "tren",
+  "cantidad" : 15.0,
+  "fecha" : [ 2026, 1, 3 ],
+  "categoria" : {
+    "tipo" : "Transporte"
+  }
+} ]

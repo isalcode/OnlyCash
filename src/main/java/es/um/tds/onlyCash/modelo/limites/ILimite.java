@@ -25,6 +25,7 @@ public interface ILimite {
 
 	public boolean calcular();
 	public int getId();
+	public void setId(int id);
 	public void setSuperado(boolean b);
 	public void setCategoria(Categoria c);
 	public Categoria getCategoria();

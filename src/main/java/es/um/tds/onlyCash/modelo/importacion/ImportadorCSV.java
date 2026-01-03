@@ -36,7 +36,7 @@ public class ImportadorCSV implements IImportador {
 				String fechaStr = campos[0].trim();
                 String account = campos[1].trim();
                 String metodoPago = campos[2].trim();
-                String nombreCategoria = campos[3].trim(); // Esta es la importante
+                String nombreCategoria = campos[3].trim(); 
                 String nota = campos[4].trim();
                 String payer = campos[5].trim();
                 String cantidadStr = campos[6].trim();

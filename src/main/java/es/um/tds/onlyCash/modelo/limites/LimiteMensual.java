@@ -71,13 +71,18 @@ public class LimiteMensual implements ILimite{
 		return fechaSuperacion;
 	}
 	public Categoria getCategoria() {
-		return this.getCategoria();		
+		return null;		
 	}
 	public String getTextoNotificacion() {
 		return "Se ha superado el límite mensual de " + this.cantidad + " €";
 	}
 	public String getTextoGuardado() {
 		return "Límite mensual de " + this.cantidad + " €";
+	}
+
+	@Override
+	public void setId(int id) {
+		this.id=id;
 	}
 
 }

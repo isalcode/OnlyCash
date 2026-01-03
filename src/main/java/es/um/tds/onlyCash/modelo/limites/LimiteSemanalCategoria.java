@@ -82,6 +82,10 @@ public class LimiteSemanalCategoria implements ILimite{
 	public String getTextoGuardado() {
 		return "Límite semanal de " + this.cantidad + " € || " + this.categoria;
 	}
+	@Override
+	public void setId(int id) {
+		this.id=id;
+	}
 	
 	public  boolean isSameWeek(LocalDate d1, LocalDate d2, Locale locale) {
 	    WeekFields wf = WeekFields.of(locale);

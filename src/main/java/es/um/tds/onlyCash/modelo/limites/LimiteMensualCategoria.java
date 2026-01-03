@@ -81,6 +81,10 @@ public class LimiteMensualCategoria implements ILimite{
 	public String getTextoGuardado() {
 		return "Límite mensual de " + this.cantidad + " € || " + this.categoria;
 	}
+	@Override
+	public void setId(int id) {
+		this.id=id;
+	}
 	
 
 }

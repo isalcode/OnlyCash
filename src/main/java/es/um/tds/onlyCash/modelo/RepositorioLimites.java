@@ -11,7 +11,7 @@ import java.util.List;
 public class RepositorioLimites {
 	
 	private static RepositorioLimites instancia;
-	
+	private int nextId = 0;
 	private ILimitesRepositorio repositorio;
 	
 	public static RepositorioLimites getInstancia() {
@@ -25,6 +25,8 @@ public class RepositorioLimites {
 	}
 	
 	public void guardarLimite(ILimite limite) {
+		limite.setId(nextId);
+        nextId++;
         repositorio.add(limite);
     }
 	

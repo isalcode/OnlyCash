@@ -1,15 +1,6 @@
 [ {
   "tipo" : "MENSUALCATEGORIA",
-  "cantidad" : 200.0,
-  "id" : 0,
-  "superado" : true,
-  "categoria" : {
-    "tipo" : "Transporte"
-  },
-  "fechaSuperacion" : [ 2025, 12, 30 ]
-}, {
-  "tipo" : "MENSUALCATEGORIA",
-  "cantidad" : 300.0,
+  "cantidad" : 12.0,
   "id" : 0,
   "superado" : true,
   "categoria" : {
@@ -18,11 +9,25 @@
   "fechaSuperacion" : [ 2026, 1, 3 ]
 }, {
   "tipo" : "SEMANALCATEGORIA",
-  "cantidad" : 100.0,
+  "cantidad" : 12.0,
   "id" : 0,
   "categoria" : {
-    "tipo" : "Entretenimiento"
+    "tipo" : "Transporte"
   },
   "superado" : true,
   "fechaSuperacion" : [ 2026, 1, 3 ]
+}, {
+  "tipo" : "SEMANAL",
+  "cantidad" : 12.0,
+  "id" : 0,
+  "superado" : true,
+  "fechaSuperacion" : [ 2026, 1, 3 ],
+  "categoria" : null
+}, {
+  "tipo" : "MENSUAL",
+  "cantidad" : 12.0,
+  "id" : 0,
+  "superado" : true,
+  "fechaSuperacion" : [ 2026, 1, 3 ],
+  "categoria" : null
 } ]

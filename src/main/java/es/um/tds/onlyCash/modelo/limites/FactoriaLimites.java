@@ -17,8 +17,13 @@ public class FactoriaLimites {
     }
 	
 	public static ILimite getLimite(String nombre) {
-        return limites.get(nombre.toLowerCase());
-    }
-
+		switch (nombre.toLowerCase()) {
+        case "mensual": return new LimiteMensual();
+        case "semanal": return new LimiteSemanal();
+        case "mensualcategoria": return new LimiteMensualCategoria();
+        case "semanalcategoria": return new LimiteSemanalCategoria();
+        default: return null;
+		}
+	}
 
 }
