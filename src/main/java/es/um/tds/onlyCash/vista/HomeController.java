@@ -1,10 +1,12 @@
 package es.um.tds.onlyCash.vista;
 
+import javafx.event.ActionEvent;
+import java.io.File;
 import java.io.IOException;
-
 import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.List;
+
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.Gasto;
@@ -31,6 +33,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
@@ -86,6 +89,9 @@ public class HomeController {
 
     @FXML
     private Button anadirGastoBtn;
+    
+    @FXML
+    private Button btnImportar;
     
     //campos para el filtrado
     
@@ -234,7 +240,7 @@ public class HomeController {
 
         // Si todo está bien añadir gasto y guardarlo
         //System.out.println("Gasto válido: " + cantidad + " | " + descripcionTexto + " | " + categoria);
-        controlador.addGasto(descripcionTexto, categoria, cantidad, fecha);
+        List<ILimite> limitesSuperados = controlador.addGasto(descripcionTexto, categoria, cantidad, fecha);
         
         
         //Notificar que el gasto se ha añadido
@@ -249,16 +255,47 @@ public class HomeController {
         descripcionGasto.clear();
         
         //comprobamos si se ha superado algún límite
-        List<ILimite> limitesSuperados = controlador.LimitesSuperados();
         for(ILimite limite : limitesSuperados) {
-        	controlador.actualizarLimite(limite);
-	        	 Alert alertSuperado = new Alert(Alert.AlertType.INFORMATION);
+	        	 Alert alertSuperado = new Alert(Alert.AlertType.WARNING);
 	             alertSuperado.setTitle("Límite superado");
 	             alertSuperado.setHeaderText(null);
 	             alertSuperado.setContentText(controlador.getTextoLimiteNotificación(limite));
 	             alertSuperado.show();
 	             addHistorial(limite.getTextoNotificacion());
         }
+    }
+    
+    @FXML
+    public void manejadorImportarGastos(ActionEvent event) {
+    	
+    	FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Seleccionar fichero de gastos");
+        
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Archivos soportados", "*.csv"),
+                new FileChooser.ExtensionFilter("Todos los archivos", "*.*")
+            );
+    	
+        javafx.scene.Node source = (javafx.scene.Node) event.getSource();
+        File fichero = fileChooser.showOpenDialog(source.getScene().getWindow());
+        
+    	if(fichero != null) {
+    		
+    		List<ILimite> nuevasAlertas = controlador.importarGastos(fichero);
+        	
+        	if(!nuevasAlertas.isEmpty()) {
+        		for(ILimite alerta : nuevasAlertas) {
+        			Alert alertSuperado = new Alert(Alert.AlertType.WARNING);
+    	             alertSuperado.setTitle("Límite superado");
+    	             alertSuperado.setHeaderText(null);
+    	             alertSuperado.setContentText(controlador.getTextoLimiteNotificación(alerta));
+    	             alertSuperado.show();
+    	             addHistorial(alerta.getTextoNotificacion());
+        		}
+        	}
+    		
+    	}
+    	
     }
     
     //método de inicialización del historial

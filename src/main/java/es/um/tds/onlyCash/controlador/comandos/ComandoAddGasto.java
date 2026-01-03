@@ -46,24 +46,24 @@ public class ComandoAddGasto implements IComando {
                 fecha = LocalDate.now();
             }
 
-            controlador.addGasto(descripcion, cat, cantidad, fecha);
+            List<ILimite> limitesSuperados = controlador.addGasto(descripcion, cat, cantidad, fecha);
             
-            List<ILimite> limitesSuperados = controlador.LimitesSuperados();
-            for(ILimite limite : limitesSuperados) {
-            	 Alert alertSuperado = new Alert(Alert.AlertType.INFORMATION);
-                 alertSuperado.setTitle("Límite superado");
-                 alertSuperado.setHeaderText(null);
-                 alertSuperado.setContentText(controlador.getTextoLimiteNotificación(limite));
-                 alertSuperado.show();
-                 controlador.addAlertaHistorial(limite);
+            StringBuilder respuesta = new StringBuilder();
+            
+            respuesta.append("Gasto añadido correctamente:\n")
+                     .append(" - Importe: ").append(cantidad).append("€\n")
+                     .append(" - Descripción: ").append(descripcion).append("\n")
+                     .append(" - Categoría: ").append(cat).append("\n")
+                     .append(" - Fecha: ").append(fecha.toString()).append("\n");
+            
+            if(!limitesSuperados.isEmpty()) {
+            	respuesta.append("\n LÍMITES SUPERADOS \n");
+                for(ILimite limite : limitesSuperados) {
+                    respuesta.append(" -> ").append(limite.getTextoNotificacion()).append("\n");
+                }
             }
-            
 
-            return " Gasto añadido correctamente:\n" +
-                   "  - Importe: " + cantidad + "€\n" +
-                   "  - Descripción: " + descripcion + "\n" +
-                   "  - Categoría: " + controlador.getCategoria(cat) + "\n" +
-                   "  - Fecha: " + fecha.toString(); // Muestra YYYY-MM-DD por defecto
+            return respuesta.toString();
 
         } catch (NumberFormatException e) {
             return "Error: La cantidad '" + args[1] + "' no es válida.";

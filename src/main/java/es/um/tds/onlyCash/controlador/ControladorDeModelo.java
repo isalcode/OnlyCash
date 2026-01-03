@@ -1,6 +1,7 @@
 package es.um.tds.onlyCash.controlador;
 
 
+import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,10 +16,10 @@ import es.um.tds.onlyCash.modelo.RepositorioCategorias;
 import es.um.tds.onlyCash.modelo.RepositorioCuentasCompartidas;
 import es.um.tds.onlyCash.modelo.RepositorioGastos;
 import es.um.tds.onlyCash.modelo.RepositorioLimites;
+import es.um.tds.onlyCash.modelo.importacion.FactoriaImportadores;
+import es.um.tds.onlyCash.modelo.importacion.IImportador;
 import es.um.tds.onlyCash.modelo.limites.FactoriaLimites;
 import es.um.tds.onlyCash.modelo.limites.ILimite;
-import es.um.tds.onlyCash.modelo.limites.LimiteMensual;
-import es.um.tds.onlyCash.persistencia.AdaptadorCuentasJSON;
 
 public class ControladorDeModelo {
 	
@@ -28,6 +29,7 @@ public class ControladorDeModelo {
 	RepositorioLimites repositorioLimites = RepositorioLimites.getInstancia();
 	HistorialAlertas historialAlertas = HistorialAlertas.getInstancia();
 	RepositorioCuentasCompartidas repositorioCuentas = RepositorioCuentasCompartidas.getInstancia();
+	FactoriaImportadores factoriaImportadores = FactoriaImportadores.getInstancia();
 
 	
 	private ControladorDeModelo() {}
@@ -44,7 +46,7 @@ public class ControladorDeModelo {
 	//GASTOS
 	
 	//Método para añadir gasto
-	public void addGasto(String descripcion, String nombreCategoria, double cantidad, LocalDate fecha) {
+	public List<ILimite> addGasto(String descripcion, String nombreCategoria, double cantidad, LocalDate fecha) {
 		Categoria categoria = null;
 		if(repositorioCategorias.getNombreCategorias().stream()
 				.anyMatch(c->c.equalsIgnoreCase(nombreCategoria))) {
@@ -57,6 +59,8 @@ public class ControladorDeModelo {
 		repositorioGastos.registrarGasto(gasto);
 		//añadimos el gasto a su categoría correspondiente
 		categoria.addGasto(gasto);
+		
+		return LimitesSuperados();
 	
 	}
 	
@@ -149,6 +153,28 @@ public class ControladorDeModelo {
 			List<Categoria> listaCat = listaCategorias.stream().map(nombre -> repositorioCategorias.getCategoria(nombre)).collect(Collectors.toList());
 			return repositorioGastos.filtrarGastosIntervaloCategorias(fecha1, fecha2, listaCat);
 		}
+	}
+	
+	public List<ILimite> importarGastos(File fichero) {
+	    IImportador importador = FactoriaImportadores.crearImportador(fichero);
+	    
+	    // Si no hay importador, devolvemos una lista vacía para no romper nada
+	    if(importador == null) {
+	        return new ArrayList<>(); 
+	    }
+	    
+	    List<Gasto> nuevosGastos = importador.importarGastos(fichero);
+	    
+	    if(nuevosGastos!=null && !nuevosGastos.isEmpty()) {
+		    for(Gasto g : nuevosGastos) {
+		        repositorioGastos.registrarGasto(g);
+		        if (g.getCategoria() != null) {
+		            g.getCategoria().addGasto(g);
+		        }
+		    }
+	    }
+		    
+	    return LimitesSuperados();
 	}
 	
 	// LIMITES
