@@ -1,10 +1,11 @@
 package es.um.tds.onlyCash.vista;
 
+import java.io.File;
 import java.io.IOException;
-
 import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.List;
+
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.Gasto;
@@ -234,7 +235,7 @@ public class HomeController {
 
         // Si todo está bien añadir gasto y guardarlo
         //System.out.println("Gasto válido: " + cantidad + " | " + descripcionTexto + " | " + categoria);
-        controlador.addGasto(descripcionTexto, categoria, cantidad, fecha);
+        List<ILimite> limitesSuperados = controlador.addGasto(descripcionTexto, categoria, cantidad, fecha);
         
         
         //Notificar que el gasto se ha añadido
@@ -249,16 +250,30 @@ public class HomeController {
         descripcionGasto.clear();
         
         //comprobamos si se ha superado algún límite
-        List<ILimite> limitesSuperados = controlador.LimitesSuperados();
         for(ILimite limite : limitesSuperados) {
-        	controlador.actualizarLimite(limite);
-	        	 Alert alertSuperado = new Alert(Alert.AlertType.INFORMATION);
+	        	 Alert alertSuperado = new Alert(Alert.AlertType.WARNING);
 	             alertSuperado.setTitle("Límite superado");
 	             alertSuperado.setHeaderText(null);
 	             alertSuperado.setContentText(controlador.getTextoLimiteNotificación(limite));
 	             alertSuperado.show();
 	             addHistorial(limite.getTextoNotificacion());
         }
+    }
+    
+    
+    public void manejadorImportarGastos(File fichero) {
+    	List<ILimite> nuevasAlertas = controlador.importarGastos(fichero);
+    	
+    	if(!nuevasAlertas.isEmpty()) {
+    		for(ILimite alerta : nuevasAlertas) {
+    			Alert alertSuperado = new Alert(Alert.AlertType.WARNING);
+	             alertSuperado.setTitle("Límite superado");
+	             alertSuperado.setHeaderText(null);
+	             alertSuperado.setContentText(controlador.getTextoLimiteNotificación(alerta));
+	             alertSuperado.show();
+	             addHistorial(alerta.getTextoNotificacion());
+    		}
+    	}
     }
     
     //método de inicialización del historial

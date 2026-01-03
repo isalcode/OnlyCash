@@ -1,1 +1,19 @@
-[ ]
+[ {
+  "tipo" : "MENSUALCATEGORIA",
+  "cantidad" : 300.0,
+  "id" : 0,
+  "superado" : true,
+  "categoria" : {
+    "tipo" : "Transporte"
+  },
+  "fechaSuperacion" : [ 2026, 1, 3 ]
+}, {
+  "tipo" : "SEMANALCATEGORIA",
+  "cantidad" : 100.0,
+  "id" : 0,
+  "categoria" : {
+    "tipo" : "Entretenimiento"
+  },
+  "superado" : true,
+  "fechaSuperacion" : [ 2026, 1, 3 ]
+} ]

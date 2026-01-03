@@ -19,7 +19,7 @@ module es.um.tds.cuentaConmigo {
     opens es.um.tds.onlyCash.modelo to com.fasterxml.jackson.databind;
     exports es.um.tds.onlyCash.persistencia;
     
-    
+    exports es.um.tds.onlyCash.modelo.importacion;
     
     opens es.um.tds to javafx.fxml;
     opens es.um.tds.onlyCash.vista;
