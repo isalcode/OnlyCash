@@ -2,9 +2,15 @@ package es.um.tds.onlyCash.modelo.limites;
 
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.JsonTypeName;
+
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.RepositorioGastos;
 
+
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "tipo")
+@JsonTypeName("MENSUALCATEGORIA")
 public class LimiteMensualCategoria implements ILimite{
 	private double cantidad;
 	private int id;
@@ -85,6 +91,9 @@ public class LimiteMensualCategoria implements ILimite{
 	public void setId(int id) {
 		this.id=id;
 	}
+	public String getTipo() {
+        return "MENSUALCATEGORIA";
+    }
 	
 
 }

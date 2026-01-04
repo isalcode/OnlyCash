@@ -1,21 +1,24 @@
 package es.um.tds.onlyCash.modelo;
 
 import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
+import com.fasterxml.jackson.core.type.TypeReference;
 
-import es.um.tds.onlyCash.controlador.ControladorDeModelo;
+
 import es.um.tds.onlyCash.modelo.limites.ILimite;
-import es.um.tds.onlyCash.persistencia.AdaptadorAlertasJSON;
 import es.um.tds.onlyCash.persistencia.IAlertasRepositorio;
+import es.um.tds.onlyCash.persistencia.ManejadorFicherosJSON;
 
-public class HistorialAlertas {
+public class HistorialAlertas implements IAlertasRepositorio{
 	
 	private static HistorialAlertas instancia;
-	private IAlertasRepositorio repositorio;
+	private List<ILimite> alertas;
+    private static final String RUTA_FICHERO = "alertas.json";
+    private ManejadorFicherosJSON manejador = ManejadorFicherosJSON.getInstancia();
 	
 	private HistorialAlertas() {
-		repositorio = AdaptadorAlertasJSON.getInstancia();
+		this.alertas = manejador.cargar(RUTA_FICHERO, new TypeReference<List<ILimite>>() {});
+		
 	}
 	
 	//patrón Singleton
@@ -28,13 +31,29 @@ public class HistorialAlertas {
 	  		return instancia;
 	  	}
 	
-	public List<ILimite> getAlertas(){
-		return repositorio.getAll();
+	
+	@Override
+	public List<ILimite> getAll(){
+		return Collections.unmodifiableList(alertas);
 	}
 	
-	public void addAlerta(ILimite alerta) {
-		repositorio.add(alerta);
+	@Override
+	public void add(ILimite alerta) {
+		alertas.add(alerta);
+		guardarCambios();
 	}
+	
+
+
+	@Override
+	public void remove(ILimite alerta) {
+		alertas.removeIf(a -> a.getId() == alerta.getId());
+        guardarCambios();
+	}
+	
+	private void guardarCambios() {
+        manejador.guardar(RUTA_FICHERO, alertas);
+    }
 	
 	
 }

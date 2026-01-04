@@ -14,7 +14,7 @@ public class ComandoListLimites implements IComando{
 		List<ILimite> limites = controlador.getLimites();
 		
 		
-		if(limites.isEmpty()) return "No hay ningún límite condfigurado aún";
+		if(limites.isEmpty()) return "No hay ningún límite configurado aún";
 		
 		StringBuilder sb = new StringBuilder();
         sb.append("LÍMITES CONFIGURADOS:\n");

@@ -3,7 +3,7 @@ package es.um.tds.onlyCash.modelo;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.stream.Collectors;
+
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 

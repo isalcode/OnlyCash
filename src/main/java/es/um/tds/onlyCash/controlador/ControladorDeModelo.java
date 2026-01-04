@@ -57,7 +57,7 @@ public class ControladorDeModelo {
 		}
 		
 		Gasto gasto = new Gasto(descripcion, categoria, cantidad, fecha);
-		repositorioGastos.registrarGasto(gasto);
+		repositorioGastos.add(gasto);
 		//añadimos el gasto a su categoría correspondiente
 		categoria.addGasto(gasto);
 		
@@ -98,7 +98,7 @@ public class ControladorDeModelo {
 		Gasto gasto = repositorioGastos.buscarGastoPorId(idGasto);
 		Categoria cat = gasto.getCategoria();
 		cat.borrarGasto(gasto);
-		repositorioGastos.eliminarGasto(gasto.getId());
+		repositorioGastos.remove(gasto);
 	}
 	
 	//Método para crear nuevas categorias
@@ -111,7 +111,7 @@ public class ControladorDeModelo {
                     + nombreLimpio.substring(1).toLowerCase();
 			
 			Categoria categoria = new Categoria(nombreBonito);
-			repositorioCategorias.guardarCategoria(categoria);
+			repositorioCategorias.add(categoria);
 			return true;
 		}
 		return false;
@@ -179,7 +179,7 @@ public class ControladorDeModelo {
 		        }
 		    	
 		    	
-		        repositorioGastos.registrarGasto(g);
+		        repositorioGastos.add(g);
 		        
 		    }
 	    }
@@ -203,7 +203,7 @@ public class ControladorDeModelo {
 			limite.setCantidad(cantidad);
 		}
 		
-		repositorioLimites.guardarLimite(limite);
+		repositorioLimites.add(limite);
 		//System.out.println("Limite nuevo: " + cantidad + " | " + tipoLim + " | " + categoria);
 		
 		return limite.getId();
@@ -219,10 +219,10 @@ public class ControladorDeModelo {
 	public List<ILimite> LimitesSuperados() {
 		List<ILimite> nuevosSuperados = new ArrayList<>();
 		
-		for(ILimite limite : repositorioLimites.getLimites()) {
+		for(ILimite limite : repositorioLimites.getAll()) {
 			if(limite.calcular()) {
 				repositorioLimites.actualizarLimite(limite);
-				historialAlertas.addAlerta(limite);
+				historialAlertas.add(limite);
 				nuevosSuperados.add(limite);
 			}
 		}
@@ -232,12 +232,12 @@ public class ControladorDeModelo {
 	
 	//Manejar historial de alertas
 	public List<ILimite> getAlertas(){
-		return historialAlertas.getAlertas();
+		return historialAlertas.getAll();
 	}
 	
 	//añadir una alerta al historial
 	public void addAlertaHistorial(ILimite alerta) {
-		historialAlertas.addAlerta(alerta);
+		historialAlertas.add(alerta);
 	}
 	
 
@@ -253,18 +253,18 @@ public class ControladorDeModelo {
 	
 	//Conseguir todos los límites
 	public List<ILimite> getLimites(){
-		return repositorioLimites.getLimites();
+		return repositorioLimites.getAll();
 	}
 	
 	//Borrar un limite
 	public void borrarLimite(int limiteId) {
-		repositorioLimites.borrarLimite(limiteId);
+		repositorioLimites.borrarLimitePorId(limiteId);
 	}
 	
 
 	//Conseguir todos los gastos
 	public List<Gasto> getGastos(){
-		return repositorioGastos.getGastos();
+		return repositorioGastos.getAll();
 	}
 	
 	//	CUENTAS COMPARTIDAS
@@ -272,13 +272,13 @@ public class ControladorDeModelo {
 	//Creacion de cuenta compartida
 	public void crearCuentaCompartida(List<String> personas) {
 		CuentaCompartida cuenta = new CuentaCompartida(personas);
-		repositorioCuentas.guardarCuenta(cuenta);
+		repositorioCuentas.add(cuenta);
 	}
 	
 	//Creación de cuenta compartida con definición de porcentajes
 	public void crearCuentaCompartidaPorcentajes(Map<String, Double> personasXporcentajes) {
 		CuentaCompartida cuenta = new CuentaCompartida(personasXporcentajes);
-		repositorioCuentas.guardarCuenta(cuenta);
+		repositorioCuentas.add(cuenta);
 	}
 	
 	//Repartir los gastos
@@ -288,7 +288,7 @@ public class ControladorDeModelo {
 	
 	//Devolver lista de cuentas compartidas
 	public List<CuentaCompartida> getCuentasCompartidas(){
-		return repositorioCuentas.getCuentasCompartidas();
+		return repositorioCuentas.getAll();
 	}
 	
 	//Borrar cuentas compartidas

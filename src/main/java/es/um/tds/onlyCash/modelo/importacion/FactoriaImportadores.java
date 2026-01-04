@@ -2,8 +2,6 @@ package es.um.tds.onlyCash.modelo.importacion;
 
 import java.io.File;
 
-import es.um.tds.onlyCash.modelo.RepositorioGastos;
-
 public class FactoriaImportadores {
 	
 	private static FactoriaImportadores instancia;
