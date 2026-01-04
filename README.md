@@ -2,12 +2,19 @@
 
 Isabel María Salcedo de Vicente || email: imaria.salcedo@um.es
 
-Pablo Martínez Rodríguez || email: pablomartinezrodriguez1@um.es
+Pablo Martínez Rodríguez || email: p.martinezrodriguez1@um.es
 
 ## Introducción
 
+En este documento presentamos la documentación para el proyecto de la asignatura Tecnologías de Desarrollo Software, en la que hemos desarrollado de principio a fin una aplicación de escritorio programada en Java y JavaFx para gestionar gastos, visualizarlos, filtrarlos, editarlos, etc. Además, da soporte a la importación de gastos con posibilidad de ampliar a futuro a varios formatos; y maneja también la creación de cuentas compartidas para ayudar al usuario a repartir gastos de manera muy sencilla.
+
+A continuación, repasaremos algunos aspectos del proyecto fundamentales para su diseño y estructura, así como una explicación de las decisiones más importantes tomadas durante la realización, y terminaremos con un manual de usuario donde especificaremos el uso de la aplicación para que resulte sencillo e intuitivo.
 
 ## Diagrama UML
+
+Diagramas de clases UML sencillo incluyendo clases del modelo y repositorios.
+
+<img src="imagenes/UML.png">
 
 ## Historias de usuario
 
@@ -92,5 +99,12 @@ Criterios de Aceptación: debe permitir distintos formatos y ser robusta y toler
 La aplicación debe permitir importar datos de gasto en formato XML. Es decir, dado un fichero (de texto plano) con datos de gasto, la aplicación puede leerlo para incorporar los datos de los gastos en la aplicación.
 Criterios de Aceptación: debe permitir distintos formatos y ser robusta y tolerante a fallos.
 
+- Historia 6.3: Importación en formato CSV
+La aplicación debe permitir importar datos de gasto en formato CSV. Es decir, dado un fichero (de texto plano) con datos de gasto, la aplicación puede leerlo para incorporar los datos de los gastos en la aplicación.
+Criterios de Aceptación: debe permitir distintos formatos y ser robusta y tolerante a fallos.
+
 ## Diagrama de interacción
 
+Este diagrama de interacción representa la historia de usuario sobre la creación de límites, que es iniciada en la ventana Home dándole al botón, cuyo evento al hacer click es la función "manejadorAddLimite". Esta función recoge los valores de algunos campos, fundamentales para especificar como va a ser el límite creado. Se llama entonces al controlador del modelo, que primero crea el límite llamando a la factoría de límites y luego lo guarda en el repositorio.
+
+<img src="imagenes/diagramaInteraccion.png">

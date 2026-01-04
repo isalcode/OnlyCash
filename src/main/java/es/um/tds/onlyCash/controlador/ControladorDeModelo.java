@@ -30,6 +30,7 @@ public class ControladorDeModelo {
 	HistorialAlertas historialAlertas = HistorialAlertas.getInstancia();
 	RepositorioCuentasCompartidas repositorioCuentas = RepositorioCuentasCompartidas.getInstancia();
 	FactoriaImportadores factoriaImportadores = FactoriaImportadores.getInstancia();
+	FactoriaLimites factoriaLimites = FactoriaLimites.getInstancia();
 
 	
 	private ControladorDeModelo() {}
@@ -156,7 +157,7 @@ public class ControladorDeModelo {
 	}
 	
 	public List<ILimite> importarGastos(File fichero) {
-	    IImportador importador = FactoriaImportadores.crearImportador(fichero);
+	    IImportador importador = factoriaImportadores.crearImportador(fichero);
 	    
 	    // Si no hay importador, devolvemos una lista vacía para no romper nada
 	    if(importador == null) {
@@ -193,11 +194,11 @@ public class ControladorDeModelo {
 		ILimite limite = null;
 		
 		if(nombreCategoria == null) {
-			limite = FactoriaLimites.getLimite(tipo.toLowerCase());
+			limite = factoriaLimites.getLimite(tipo.toLowerCase());
 			limite.setCantidad(cantidad);
 		} else {
 			Categoria categoria = new Categoria(nombreCategoria);
-			limite = FactoriaLimites.getLimite(tipo.toLowerCase()+"categoria");
+			limite = factoriaLimites.getLimite(tipo.toLowerCase()+"categoria");
 			limite.setCategoria(categoria);
 			limite.setCantidad(cantidad);
 		}

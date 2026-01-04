@@ -14,7 +14,9 @@ public class FactoriaImportadores {
 		} return instancia;
 	}
 	
-	public static IImportador crearImportador(File fichero) {
+	private FactoriaImportadores(){}
+	
+	public IImportador crearImportador(File fichero) {
 		String nombre = fichero.getName().toLowerCase();
 		
 		if(nombre.endsWith(".csv")) {
