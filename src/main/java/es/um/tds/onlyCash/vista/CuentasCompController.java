@@ -7,7 +7,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-import es.um.tds.App;
+
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 import es.um.tds.onlyCash.modelo.CuentaCompartida;
 import javafx.fxml.FXML;

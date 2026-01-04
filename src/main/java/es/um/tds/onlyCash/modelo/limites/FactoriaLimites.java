@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 
-import es.um.tds.onlyCash.controlador.comandos.IComando;
 
 public class FactoriaLimites {
 	private static final Map<String, ILimite> limites = new HashMap<>();

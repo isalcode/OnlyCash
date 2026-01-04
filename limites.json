@@ -1,17 +1,10 @@
 [ {
-  "tipo" : "MENSUALCATEGORIA",
-  "cantidad" : 150.0,
+  "cantidad" : 60.0,
   "id" : 0,
-  "superado" : false,
+  "superado" : true,
   "categoria" : {
     "tipo" : "Transporte"
   },
-  "fechaSuperacion" : null
-}, {
-  "tipo" : "MENSUAL",
-  "cantidad" : 150.0,
-  "id" : 2,
-  "superado" : false,
-  "fechaSuperacion" : null,
-  "categoria" : null
+  "fechaSuperacion" : "2026-01-04",
+  "tipo" : "MENSUALCATEGORIA"
 } ]

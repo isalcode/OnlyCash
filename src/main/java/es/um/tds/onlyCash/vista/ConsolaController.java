@@ -2,7 +2,7 @@ package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
 
-import es.um.tds.onlyCash.controlador.ControladorDeModelo;
+
 import es.um.tds.onlyCash.controlador.comandos.FactoriaComandos;
 import es.um.tds.onlyCash.controlador.comandos.IComando;
 import javafx.fxml.FXML;

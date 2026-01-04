@@ -4,9 +4,15 @@ import java.time.LocalDate;
 import java.time.temporal.WeekFields;
 import java.util.Locale;
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.JsonTypeName;
+
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.RepositorioGastos;
 
+
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "tipo")
+@JsonTypeName("SEMANAL")
 public class LimiteSemanal implements ILimite{
 	private double cantidad;
 	private int id;
@@ -87,6 +93,10 @@ public class LimiteSemanal implements ILimite{
 	public void setId(int id) {
 		this.id=id;
 	}
+	
+	public String getTipo() {
+        return "SEMANAL";
+    }
 
 	
 	public  boolean isSameWeek(LocalDate d1, LocalDate d2, Locale locale) {

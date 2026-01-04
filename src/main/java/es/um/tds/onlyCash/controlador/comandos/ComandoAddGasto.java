@@ -6,9 +6,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
-import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.limites.ILimite;
-import javafx.scene.control.Alert;
 
 public class ComandoAddGasto implements IComando {
     

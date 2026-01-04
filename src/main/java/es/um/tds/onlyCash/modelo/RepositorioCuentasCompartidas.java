@@ -2,17 +2,21 @@ package es.um.tds.onlyCash.modelo;
 
 import java.util.*;
 
-import es.um.tds.onlyCash.persistencia.AdaptadorCuentasJSON;
-import es.um.tds.onlyCash.persistencia.AdaptadorGastosJSON;
-import es.um.tds.onlyCash.persistencia.ICuentasRepositorio;
 
-public class RepositorioCuentasCompartidas {
+import com.fasterxml.jackson.core.type.TypeReference;
+
+import es.um.tds.onlyCash.persistencia.ICuentasRepositorio;
+import es.um.tds.onlyCash.persistencia.ManejadorFicherosJSON;
+
+public class RepositorioCuentasCompartidas implements ICuentasRepositorio{
 	
 	private static RepositorioCuentasCompartidas instancia;
-	private ICuentasRepositorio repositorio;
+	private List<CuentaCompartida> cuentas;
+    private static final String RUTA_FICHERO = "cuentas.json";
+    private ManejadorFicherosJSON manejador = ManejadorFicherosJSON.getInstancia();
 	
 	private RepositorioCuentasCompartidas() {
-		repositorio = AdaptadorCuentasJSON.getInstancia();
+		this.cuentas = manejador.cargar(RUTA_FICHERO, new TypeReference<List<CuentaCompartida>>() {});
 	}
 	
 	public static RepositorioCuentasCompartidas getInstancia() {
@@ -22,17 +26,23 @@ public class RepositorioCuentasCompartidas {
         return instancia;
     }
 	
-	
-	public void guardarCuenta(CuentaCompartida cuenta) {
-        repositorio.add(cuenta);
+	@Override
+	public void add(CuentaCompartida cuenta) {
+        cuentas.add(cuenta);
+        guardarCambios();
     }
 	
-	public List<CuentaCompartida> getCuentasCompartidas() {
-       return repositorio.getAll();
+	@Override
+	public List<CuentaCompartida> getAll() {
+       return Collections.unmodifiableList(cuentas);
     }
 	
+	@Override
 	public CuentaCompartida buscarCuentaPorId(int id) {
-        return repositorio.bucarPorId(id);
+        return cuentas.stream()
+        		.filter(c -> c.getId() == id)
+        		.findFirst()
+                .orElse(null);
     }
 	
 	public void addGastoCuentaComp(int id, String pagador, double cantidad) {
@@ -40,18 +50,35 @@ public class RepositorioCuentasCompartidas {
         if (cuenta != null) {
             cuenta.addGasto(pagador, cantidad);
             
-            repositorio.update(cuenta);
+            guardarCambios();
         }
 	}
 	
 	public void borrarCuentaComp(int id) {
 		CuentaCompartida cuenta = buscarCuentaPorId(id);
         if(cuenta != null) {
-            repositorio.remove(cuenta);
+            this.remove(cuenta);
+            guardarCambios();
         }
 	}
 	
 	public int getIdCuenta(CuentaCompartida cuenta) {
-		return repositorio.getAll().stream().filter(c -> c.equals(cuenta)).map(c -> c.getId()).findFirst().orElse(null);
+		return cuentas.stream().filter(c -> c.equals(cuenta)).map(c -> c.getId()).findFirst().orElse(null);
 	}
+	
+	
+	private void guardarCambios() {
+        manejador.guardar(RUTA_FICHERO, cuentas);
+    }
+
+	@Override
+	public void remove(CuentaCompartida cuenta) {
+		cuentas.remove(cuenta);
+		guardarCambios();
+		
+	}
+
+	
+
+	
 }
