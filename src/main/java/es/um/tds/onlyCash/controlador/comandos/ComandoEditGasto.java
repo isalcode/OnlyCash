@@ -5,8 +5,8 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
-import es.um.tds.onlyCash.modelo.RepositorioCategorias;
-import es.um.tds.onlyCash.modelo.RepositorioGastos;
+import es.um.tds.onlyCash.repositorios.RepositorioCategorias;
+import es.um.tds.onlyCash.repositorios.RepositorioGastos;
 
 public class ComandoEditGasto implements IComando{
 

@@ -1,4 +1,4 @@
-package es.um.tds.onlyCash.modelo;
+package es.um.tds.onlyCash.repositorios;
 
 import java.util.Collections;
 import java.util.List;
@@ -6,8 +6,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 
 
 import es.um.tds.onlyCash.modelo.limites.ILimite;
-import es.um.tds.onlyCash.persistencia.IAlertasRepositorio;
-import es.um.tds.onlyCash.persistencia.ManejadorFicherosJSON;
 
 public class HistorialAlertas implements IAlertasRepositorio{
 	

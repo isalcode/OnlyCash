@@ -1,12 +1,12 @@
-package es.um.tds.onlyCash.modelo;
+package es.um.tds.onlyCash.repositorios;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import es.um.tds.onlyCash.persistencia.ICategoriasRepositorio;
-import es.um.tds.onlyCash.persistencia.ManejadorFicherosJSON;
+
+import es.um.tds.onlyCash.modelo.Categoria;
 
 public class RepositorioCategorias implements ICategoriasRepositorio{
 	

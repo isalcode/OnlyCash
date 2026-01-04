@@ -1,4 +1,4 @@
-package es.um.tds.onlyCash.persistencia;
+package es.um.tds.onlyCash.repositorios;
 
 import java.io.File;
 import java.io.IOException;

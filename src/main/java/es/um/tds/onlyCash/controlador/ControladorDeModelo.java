@@ -11,15 +11,15 @@ import java.util.stream.Collectors;
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.CuentaCompartida;
 import es.um.tds.onlyCash.modelo.Gasto;
-import es.um.tds.onlyCash.modelo.HistorialAlertas;
-import es.um.tds.onlyCash.modelo.RepositorioCategorias;
-import es.um.tds.onlyCash.modelo.RepositorioCuentasCompartidas;
-import es.um.tds.onlyCash.modelo.RepositorioGastos;
-import es.um.tds.onlyCash.modelo.RepositorioLimites;
 import es.um.tds.onlyCash.modelo.importacion.FactoriaImportadores;
 import es.um.tds.onlyCash.modelo.importacion.IImportador;
 import es.um.tds.onlyCash.modelo.limites.FactoriaLimites;
 import es.um.tds.onlyCash.modelo.limites.ILimite;
+import es.um.tds.onlyCash.repositorios.HistorialAlertas;
+import es.um.tds.onlyCash.repositorios.RepositorioCategorias;
+import es.um.tds.onlyCash.repositorios.RepositorioCuentasCompartidas;
+import es.um.tds.onlyCash.repositorios.RepositorioGastos;
+import es.um.tds.onlyCash.repositorios.RepositorioLimites;
 
 public class ControladorDeModelo {
 	

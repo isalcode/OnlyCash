@@ -8,7 +8,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 
 import es.um.tds.onlyCash.modelo.Categoria;
-import es.um.tds.onlyCash.modelo.RepositorioGastos;
+import es.um.tds.onlyCash.repositorios.RepositorioGastos;
 
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "tipo")
