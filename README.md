@@ -91,15 +91,7 @@ Criterios de Aceptación: debe de aparecer el dinero que se debe (con un - delan
 
 Meta: Poder traer datos de una fuente bancaria para registrar los gastos en la app.
 Historias de usuario: 
-- Historia 6.1: Importación en formato JSON
-La aplicación debe permitir importar datos de gasto en formato json. Es decir, dado un fichero (de texto plano) con datos de gasto, la aplicación puede leerlo para incorporar los datos de los gastos en la aplicación.
-Criterios de Aceptación: debe permitir distintos formatos y ser robusta y tolerante a fallos.
-
-- Historia 6.2: Importación en formato XML
-La aplicación debe permitir importar datos de gasto en formato XML. Es decir, dado un fichero (de texto plano) con datos de gasto, la aplicación puede leerlo para incorporar los datos de los gastos en la aplicación.
-Criterios de Aceptación: debe permitir distintos formatos y ser robusta y tolerante a fallos.
-
-- Historia 6.3: Importación en formato CSV
+- Historia 6.1: Importación en formato CSV
 La aplicación debe permitir importar datos de gasto en formato CSV. Es decir, dado un fichero (de texto plano) con datos de gasto, la aplicación puede leerlo para incorporar los datos de los gastos en la aplicación.
 Criterios de Aceptación: debe permitir distintos formatos y ser robusta y tolerante a fallos.
 
@@ -123,7 +115,7 @@ Se encarga de mostrar los datos al usuario y de capturar las acciones de este pa
 
 ### Controlador
 
-Actúa como intermediario entre el modelo y la vista. La clase ControladordeModelo se asegura de realizar todas las acciones que solicita la vista, no permitiendo que esta manipule los datos directamente.
+Actúa como intermediario entre el modelo y la vista. La clase ControladorDeModelo se asegura de realizar todas las acciones que solicita la vista, no permitiendo que esta manipule los datos directamente, cumpliéndose así el Patrón Experto.
 
 ## Patrones de diseño usados
 
@@ -143,13 +135,13 @@ Para desacoplar la lógica de negocio de la persistencia de datos. Se utiliza un
 
 Utilizado en la importación de datos, permitiendonos importar gastos desde ficheros de distintos formatos y también habilitando la extensión a nuevos formatos en el futuro. La clase LectorCSV se encarga de leer los datos del fichero y pasarselos al adaptador que es el que convierte estos en objetos Gasto que son los que maneja nuestro sistema.
 
-### Factoria
+### Factoría
 
 Utilizado para los comando, limites y adaptadores de importación. El trabajo de estas es devolver un objeto de la clase adecuada segun lo que se le pida, por ejemplo según el comando que introduce el usuario en la consola.
 
 ### Estrategia
 
-Utilizado en la gestión de los limites de gastos. El sistema trata a todos los limites de la misma forma por la interfaz ILimite, pero cada tipo de limite tiene un algoritmo disinto para calcular si ha sido superado. Esto nos permite tambien añadir limites de otro tipo en el futuro.
+Utilizado en la gestión de los limites de gastos. El sistema trata a todos los limites de la misma forma por la interfaz ILimite, pero cada tipo de limite tiene un algoritmo disinto para calcular si ha sido superado. Esto nos permite tambien añadir limites de otro tipo en el futuro haciendo que estos implementen la interfaz ILimite.
 
 ### Command
 
@@ -236,3 +228,13 @@ Para tener una visión general de la funcionalidad que ofrece la consola debe es
 <img src="imagenes/Consola.png">
 
 Aquí muestro un ejemplo de uso de algunos comandos:
+
+<img src="imagenes/consola2.png">
+
+## Conclusiones
+
+Hemos aprendido mucho durante la realización de este proyecto y ambos estamos muy contentos con nuestro trabajo ya que hemos tenido que afrontar varias situaciones complicadas en las diferentes etapas del desarrollo, así como momentos de desacuerdo, confusión sobre cuál era la mejor manera de implementar una funcionalidad, etc. Además, no sólo ha sido un proyecto de mayor tamaño que los anteriores realizados, si no que adicionalmente hemos tenido que aprender a trabajar con herramientas como Scene Builder, JavaFX y sobre todo GitHub, que también nos ha supuesto un reto porque la habíamos usado muy poco antes.
+
+Ha sido muy interesante haber tenido que desarrollar una aplicación tomando decisiones sobre el diseño, implementación, estructura, etc, todo ello partiendo desde un enunciado y dando pie a mucha creatividad y libertad. Por ello, no solo hemos ganado conocimiento sobre los patrones de diseño, programación orientada a objetos y cuestiones técnicas, si no que también hemos ganado en comunicación, capacidad de resolución de problemas e incluso la habilidad de crear una interfaz sencilla, intuitiva y estética de la que estamos muy orgullosos.
+
+Por último, decir que también hemos sido capaces de llevar una buena organización a pesar de haber pasado de ser 3 a 2 miembros, lo que nos ha dado la capacidad de actuar ante un cambio y adaptarnos a él para que el resultado siga siendo de calidad y bien trabajado. Al final este proyecto nos ha llevado unas 30 horas a cada uno y hemos aprovechado cada una de ellas para pulir el producto final y quede conforme al esfuerzo que le hemos dedicado.
