@@ -1,4 +1,4 @@
-package es.um.tds.onlyCash.modelo;
+package es.um.tds.onlyCash.repositorios;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -9,8 +9,8 @@ import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
-import es.um.tds.onlyCash.persistencia.IGastosRepositorio;
-import es.um.tds.onlyCash.persistencia.ManejadorFicherosJSON;
+import es.um.tds.onlyCash.modelo.Categoria;
+import es.um.tds.onlyCash.modelo.Gasto;
 
 public class RepositorioGastos implements IGastosRepositorio{
 
@@ -145,6 +145,8 @@ public class RepositorioGastos implements IGastosRepositorio{
 	    return gastos.stream()
 	            .anyMatch(g -> g.getCategoria().getTipo().equals(categoria.getTipo()));
 	}
+
+
 
 
 

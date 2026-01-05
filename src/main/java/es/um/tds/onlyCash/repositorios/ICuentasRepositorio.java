@@ -1,4 +1,4 @@
-	package es.um.tds.onlyCash.persistencia;
+	package es.um.tds.onlyCash.repositorios;
 	
 	import es.um.tds.onlyCash.modelo.CuentaCompartida;
 	import es.um.tds.onlyCash.modelo.limites.ILimite;

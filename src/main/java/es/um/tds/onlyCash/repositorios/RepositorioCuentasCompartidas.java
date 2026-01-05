@@ -1,12 +1,11 @@
-package es.um.tds.onlyCash.modelo;
+package es.um.tds.onlyCash.repositorios;
 
 import java.util.*;
 
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
-import es.um.tds.onlyCash.persistencia.ICuentasRepositorio;
-import es.um.tds.onlyCash.persistencia.ManejadorFicherosJSON;
+import es.um.tds.onlyCash.modelo.CuentaCompartida;
 
 public class RepositorioCuentasCompartidas implements ICuentasRepositorio{
 	

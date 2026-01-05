@@ -6,8 +6,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 
 
 import es.um.tds.onlyCash.modelo.limites.ILimite;
-import es.um.tds.onlyCash.persistencia.IAlertasRepositorio;
-import es.um.tds.onlyCash.persistencia.ManejadorFicherosJSON;
+import es.um.tds.onlyCash.repositorios.IAlertasRepositorio;
+import es.um.tds.onlyCash.repositorios.ManejadorFicherosJSON;
 
 public class HistorialAlertas implements IAlertasRepositorio{
 	
