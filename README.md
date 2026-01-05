@@ -159,6 +159,8 @@ Todas las clases comando implementan la interfaz IComando e implementan el méto
 
 ## Manual de usuario
 
+### Ventana Home
+
 Al abrir la aplicación lo primero que veremos será la ventana Home, en esta ventana veremos 4 secciones. La primera, en la parte superior, es común es a todas las ventanas de la aplicación y aqui encontramos los 4 botones para navegar entre cada ventana. A continuación en la parte central tenemos la sección principal, aquí encontramos lo necesario para añadir un gasto Indicando la cantidad, fecha, categoría y descripción de este, rellenando los campos pertinentes y pulsando el botón "Añadir" para confirmar. Además junto al botón de añadir se encuentra el botón "Importar", que nos permitirá elegir un fichero del que importar gastos. Adicionalmente, junto al selector de categoría, tenemos la opción de crear una nueva categoría, escribiendo el nombre de esta y presionando el botón "+".
 
 
@@ -196,3 +198,15 @@ Si superamos la cantidad estipulada por alguno de los límites, bajo las condici
 <img src="imagenes/lim3.png">
 
 
+### Ventana Estadisticas
+
+La ventana Estadisticas muestra un resumen de los gastos registrados en el sitema en diferentes formatos. A la izquierda encontramos un tabla con todos los gastos y en ella podemos ver todos los campos de cada uno de ellos. En la parte derecha superior se encuentra un gráfico de barras por catergoría. Debajo del gráfico de barras tenemos dos representaciones más, un diagrama circular, que también agrupa la cantidad de los gastos por categoría y un calendario del mes actual, que nos muestra la cantidad de gastos por día con un mapa de calor.
+
+<img src="imagenes/Est3.png">
+
+
+### Ventana Cuentas Compartidas
+
+En la ventana de cuentas compartidas, en la parte inferior izquierda encontramos la lista de las cuentas compartidas creadas y junto a cada una de ellas dos botones "Borrar" que eliminará la cuenta correspondiente y"Abrir", que nos permitirá visualizar en la parte derecha de la ventana el saldo de todos los integrantes de esta así como añadir un gasto seleccionando una cantidad y 
+
+<img src="imagenes/CC.png">
