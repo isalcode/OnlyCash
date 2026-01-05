@@ -29,6 +29,15 @@ public class RepositorioGastos implements IGastosRepositorio{
 	
 	private RepositorioGastos() {
         this.gastos = manejador.cargar(RUTA_FICHERO, new TypeReference<List<Gasto>>() {});
+        
+        if (!gastos.isEmpty()) {
+            int maxId = gastos.stream()
+                              .mapToInt(Gasto::getId)
+                              .max()
+                              .orElse(0);
+            
+            Gasto.establecerContador(maxId);
+        }
     }
 	
 	@Override
@@ -147,12 +156,4 @@ public class RepositorioGastos implements IGastosRepositorio{
 	            .anyMatch(g -> g.getCategoria().getTipo().equals(categoria.getTipo()));
 	}
 
-
-
-
-
-
-
-
-	
 }
