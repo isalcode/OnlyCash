@@ -108,3 +108,49 @@ Criterios de Aceptación: debe permitir distintos formatos y ser robusta y toler
 Este diagrama de interacción representa la historia de usuario sobre la creación de límites, que es iniciada en la ventana Home dándole al botón, cuyo evento al hacer click es la función "manejadorAddLimite". Esta función recoge los valores de algunos campos, fundamentales para especificar como va a ser el límite creado. Se llama entonces al controlador del modelo, que primero crea el límite llamando a la factoría de límites y luego lo guarda en el repositorio.
 
 <img src="imagenes/diagramaInteraccion.png">
+
+## Arquitectura de la aplicación
+
+La aplicación ha sido diseñada siguiendo el patrón arquitectónico de Modelo-Vista-Controlador. Este nos permite una clara separación de responsabilidades, lo que facilita el mantenimiento y la posible expansión de las utilidades de la aplicación en un futuro.
+
+### Modelo
+
+Esta parte encapsula la lógica de y las reglas, así como la gestión de datos. Este es completamente independiente a la interfaz de usuario.
+
+### Vista
+
+Se encarga de mostrar los datos al usuario y de capturar las acciones de este para tratar los datos de la manera correspondiente.
+
+### Controlador
+
+Actúa como intermediario entre el modelo y la vista. La clase ControladordeModelo se asegura de realizar todas las acciones que solicita la vista, no permitiendo que esta manipule los datos directamente.
+
+## Patrones de diseño usados
+
+A lo largo del desarrollo de la aplicación han surgido varios problemas que hemos solucionado utilizando los siguientes patrones de diseño.
+
+# Singleton
+
+Utilizado para asegurarnos de existe una única instancia de los componentes centrales, proporcionando un punto de acceso global a ellos.
+Usado en: Controlador, Repositorios y Factorias.
+Este patrón nos asegura la consistencia de datos en toda la aplicación.
+
+# Repositorio
+
+Para desacoplar la lógica de negocio de la persistencia de datos. Se utiliza una interfaz repositorio padre y una interfaz hija para cada tipo de repositorio. Nos permite cambiar el método de persitencia de JSOn a cualquier otro fácilmente.
+
+# Adaptador
+
+Utilizado en la importación de datos, permitiendonos importar gastos desde ficheros de distintos formatos y también habilitando la extensión a nuevos formatos en el futuro. La clase LectorCSV se encarga de leer los datos del fichero y pasarselos al adaptador que es el que convierte estos en objetos Gasto que son los que maneja nuestro sistema.
+
+# Factoria
+
+Utilizado para los comando, limites y adaptadores de importación. El trabajo de estas es devolver un objeto de la clase adecuada segun lo que se le pida, por ejemplo según el comando que introduce el usuario en la consola.
+
+# Estrategia
+
+Utilizado en la gestión de los limites de gastos. El sistema trata a todos los limites de la misma forma por la interfaz ILimite, pero cada tipo de limite tiene un algoritmo disinto para calcular si ha sido superado. Esto nos permite tambien añadir limites de otro tipo en el futuro.
+
+# Command
+
+Todas las clases comando implementan la interfaz IComando e implementan el método ejecutar de manera independiente. Esto nos evita tener un switch enorme para cada posible comando del sistema y además, si en el futuro queremos añadir nuevos comandos solo tendríamos que crear la clase correspondiente e implementar el método ejecutar, sin tener que cambiar nada del código ya existente. 

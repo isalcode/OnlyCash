@@ -9,7 +9,7 @@ import java.util.List;
 
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.Gasto;
-import es.um.tds.onlyCash.repositorios.RepositorioCategorias;
+import es.um.tds.onlyCash.persistencia.RepositorioCategorias;
 
 public class AdaptadorCSV implements IImportador{
 

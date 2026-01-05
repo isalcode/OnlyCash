@@ -1,4 +1,4 @@
-package es.um.tds.onlyCash.repositorios;
+package es.um.tds.onlyCash.persistencia;
 
 import java.util.*;
 
@@ -6,6 +6,7 @@ import java.util.*;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 import es.um.tds.onlyCash.modelo.CuentaCompartida;
+import es.um.tds.onlyCash.modelo.repositorios.ICuentasRepositorio;
 
 public class RepositorioCuentasCompartidas implements ICuentasRepositorio{
 	

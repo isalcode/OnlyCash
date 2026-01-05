@@ -1,4 +1,4 @@
-package es.um.tds.onlyCash.repositorios;
+package es.um.tds.onlyCash.modelo.repositorios;
 
 import es.um.tds.onlyCash.modelo.Categoria;
 

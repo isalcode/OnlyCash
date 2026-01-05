@@ -7,4 +7,13 @@
   },
   "fechaSuperacion" : "2026-01-05",
   "tipo" : "MENSUALCATEGORIA"
+}, {
+  "cantidad" : 40.0,
+  "id" : 1,
+  "categoria" : {
+    "tipo" : "Entretenimiento"
+  },
+  "superado" : true,
+  "fechaSuperacion" : "2026-01-05",
+  "tipo" : "SEMANALCATEGORIA"
 } ]

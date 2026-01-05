@@ -1,7 +1,8 @@
-package es.um.tds.onlyCash.repositorios;
+package es.um.tds.onlyCash.persistencia;
 
 import java.util.Collections;
 import es.um.tds.onlyCash.modelo.limites.*;
+import es.um.tds.onlyCash.modelo.repositorios.ILimitesRepositorio;
 
 import java.util.List;
 

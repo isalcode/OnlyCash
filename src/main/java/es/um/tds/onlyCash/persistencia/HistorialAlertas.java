@@ -1,4 +1,4 @@
-package es.um.tds.onlyCash.repositorios;
+package es.um.tds.onlyCash.persistencia;
 
 import java.util.Collections;
 import java.util.List;
@@ -6,6 +6,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 
 
 import es.um.tds.onlyCash.modelo.limites.ILimite;
+import es.um.tds.onlyCash.modelo.repositorios.IAlertasRepositorio;
 
 
 

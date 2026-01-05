@@ -1,4 +1,4 @@
-package es.um.tds.onlyCash.repositorios;
+package es.um.tds.onlyCash.persistencia;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 
 import es.um.tds.onlyCash.modelo.Categoria;
 import es.um.tds.onlyCash.modelo.Gasto;
+import es.um.tds.onlyCash.modelo.repositorios.IGastosRepositorio;
 
 public class RepositorioGastos implements IGastosRepositorio{
 

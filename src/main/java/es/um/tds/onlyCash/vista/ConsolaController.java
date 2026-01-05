@@ -43,7 +43,7 @@ public class ConsolaController {
 
 	        textoConsola.addEventFilter(KeyEvent.KEY_PRESSED, this::procesarEventoTeclado);
 	        
-	        // Opcional: Si hacen clic en el historial, al intentar escribir movemos el cursor al final
+	       
 	        textoConsola.setOnMouseClicked(e -> {
 	            if (textoConsola.getCaretPosition() < limiteEditable) {
 	                // Solo dejamos el cursor ahí para copiar texto, 
@@ -66,7 +66,6 @@ public class ConsolaController {
 	    }
 	    
 	    private void procesarEventoTeclado(KeyEvent event) {
-	        // 1. Detectar ENTER
 	        if (event.getCode() == KeyCode.ENTER) {
 	            event.consume();
 	            manejarComando();
@@ -81,18 +80,17 @@ public class ConsolaController {
 	            if (event.getCode() == KeyCode.BACK_SPACE) {
 	                event.consume();
 	            }
-	            // Si intenta borrar (Supr/Delete) -> BLOQUEAR
+	            // Si intenta borrar bloquear
 	            else if (event.getCode() == KeyCode.DELETE) {
 	                event.consume();
 	            }
-	            // Si intenta escribir cualquier letra o número en el pasado -> BLOQUEAR Y MOVER AL FINAL
+	            // Si escribimos en el historial, poner cursor en el prompt
 	            else if (esTeclaDeEscritura(event)) {
 	                event.consume();
 	                textoConsola.positionCaret(textoConsola.getText().length()); // Lo mandamos al presente
 	            }
 	        }
 	        
-	        // 4. Caso especial: Cursor justo EN el límite (solo para Backspace)
 	        if (event.getCode() == KeyCode.BACK_SPACE && textoConsola.getCaretPosition() == limiteEditable) {
 	            // Si no hay selección, pero estamos justo en el borde, no dejar borrar el prompt
 	            if (textoConsola.getSelection().getLength() == 0) {
@@ -100,7 +98,7 @@ public class ConsolaController {
 	            }
 	        }
 	        
-	        // 5. Bloquear subir con flechas al historial (opcional, por estética)
+
 	        if (event.getCode() == KeyCode.UP && textoConsola.getCaretPosition() <= limiteEditable) {
 	             event.consume();
 	        }
@@ -112,7 +110,7 @@ public class ConsolaController {
 	    	String textoTotal = textoConsola.getText();
 	    	
 	    	if (textoTotal.length() < limiteEditable) {
-	             textoTotal = prompt; // Recuperación defensiva
+	             textoTotal = prompt;
 	        }
 	    	
 	    	String orden = textoTotal.substring(limiteEditable);
@@ -153,8 +151,6 @@ public class ConsolaController {
 	    
 	    //Metodo auxiliar
 	    private boolean esTeclaDeEscritura(KeyEvent event) {
-	        // Si no es una tecla de control (Ctrl, Alt, etc) y no es navegación...
-	        // Asumimos que es una letra, número o símbolo.
 	        return !event.isControlDown() && !event.isAltDown() && !event.isMetaDown()
 	                && event.getText().length() > 0 
 	                && !event.getCode().isNavigationKey()
