@@ -159,7 +159,7 @@ public class ControladorDeModelo {
 	public List<ILimite> importarGastos(File fichero) {
 	    IImportador importador = factoriaImportadores.crearImportador(fichero);
 	    
-	    // Si no hay importador, devolvemos una lista vacía para no romper nada
+	    // Si no hay importador, devolvemos una lista vacía 
 	    if(importador == null) {
 	        return new ArrayList<>(); 
 	    }
@@ -169,18 +169,9 @@ public class ControladorDeModelo {
 	    if(nuevosGastos!=null && !nuevosGastos.isEmpty()) {
 		    for(Gasto g : nuevosGastos) {
 		    	if (g.getCategoria() != null) {
-		            String nombreCat = g.getCategoria().getTipo();
-		            Categoria categoriaReal = this.getCategoria(nombreCat);
-		            
-		            if (categoriaReal != null) {
-	                    g.setCategoria(categoriaReal);
-	                    categoriaReal.addGasto(g);
-	                }
+		           g.getCategoria().addGasto(g);
+			        repositorioGastos.add(g);
 		        }
-		    	
-		    	
-		        repositorioGastos.add(g);
-		        
 		    }
 	    }
 		    
