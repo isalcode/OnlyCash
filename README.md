@@ -109,19 +109,19 @@ Este diagrama de interacción representa la historia de usuario sobre la creaci�
 
 <img src="imagenes/diagramaInteraccion.png">
 
-# Arquitectura de la aplicación
+## Arquitectura de la aplicación
 
 La aplicación ha sido diseñada siguiendo el patrón arquitectónico de Modelo-Vista-Controlador. Este nos permite una clara separación de responsabilidades, lo que facilita el mantenimiento y la posible expansión de las utilidades de la aplicación en un futuro.
 
-## Modelo
+### Modelo
 
 Esta parte encapsula la lógica de y las reglas, así como la gestión de datos. Este es completamente independiente a la interfaz de usuario.
 
-## Vista
+### Vista
 
 Se encarga de mostrar los datos al usuario y de capturar las acciones de este para tratar los datos de la manera correspondiente.
 
-## Controlador
+### Controlador
 
 Actúa como intermediario entre el modelo y la vista. La clase ControladordeModelo se asegura de realizar todas las acciones que solicita la vista, no permitiendo que esta manipule los datos directamente.
 
