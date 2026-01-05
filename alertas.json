@@ -1,10 +1,19 @@
 [ {
-  "cantidad" : 60.0,
+  "cantidad" : 2.0,
   "id" : 0,
   "superado" : true,
   "categoria" : {
-    "tipo" : "Transporte"
+    "tipo" : "Comida"
   },
-  "fechaSuperacion" : "2026-01-04",
+  "fechaSuperacion" : "2026-01-05",
+  "tipo" : "MENSUALCATEGORIA"
+}, {
+  "cantidad" : 2.0,
+  "id" : 0,
+  "superado" : true,
+  "categoria" : {
+    "tipo" : "Comida"
+  },
+  "fechaSuperacion" : "2026-01-05",
   "tipo" : "MENSUALCATEGORIA"
 } ]

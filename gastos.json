@@ -1,8 +1,32 @@
 [ {
   "id" : 0,
-  "descripcion" : "TEREN",
-  "cantidad" : 80.0,
-  "fecha" : "2026-01-04",
+  "descripcion" : "Desayuno en cafetería (con tarjeta)",
+  "cantidad" : 4.5,
+  "fecha" : "2022-01-03",
+  "categoria" : {
+    "tipo" : "Comida"
+  }
+}, {
+  "id" : 1,
+  "descripcion" : "Bocadillo y refresco (efectivo)",
+  "cantidad" : 5.25,
+  "fecha" : "2022-02-26",
+  "categoria" : {
+    "tipo" : "Comida"
+  }
+}, {
+  "id" : 2,
+  "descripcion" : "Café y bollería (efectivo)",
+  "cantidad" : 3.2,
+  "fecha" : "2022-02-21",
+  "categoria" : {
+    "tipo" : "Comida"
+  }
+}, {
+  "id" : 3,
+  "descripcion" : "das",
+  "cantidad" : 150.0,
+  "fecha" : "2026-01-05",
   "categoria" : {
     "tipo" : "Transporte"
   }

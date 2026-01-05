@@ -7,6 +7,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 
 import es.um.tds.onlyCash.modelo.limites.ILimite;
 
+
+
 public class HistorialAlertas implements IAlertasRepositorio{
 	
 	private static HistorialAlertas instancia;

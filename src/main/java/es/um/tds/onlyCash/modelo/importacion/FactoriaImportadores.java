@@ -18,7 +18,7 @@ public class FactoriaImportadores {
 		String nombre = fichero.getName().toLowerCase();
 		
 		if(nombre.endsWith(".csv")) {
-			return new ImportadorCSV();
+			return new AdaptadorCSV();
 		}
 		
 		return null;
