@@ -17,6 +17,14 @@ public class RepositorioCuentasCompartidas implements ICuentasRepositorio{
 	
 	private RepositorioCuentasCompartidas() {
 		this.cuentas = manejador.cargar(RUTA_FICHERO, new TypeReference<List<CuentaCompartida>>() {});
+		if (!cuentas.isEmpty()) {
+	        int maxId = cuentas.stream()
+	                           .mapToInt(CuentaCompartida::getId)
+	                           .max()
+	                           .orElse(0);
+	        
+	        CuentaCompartida.establecerContador(maxId);
+	    }
 	}
 	
 	public static RepositorioCuentasCompartidas getInstancia() {

@@ -1,8 +1,0 @@
-[ {
-  "cantidad" : 150.0,
-  "id" : 0,
-  "superado" : false,
-  "fechaSuperacion" : null,
-  "categoria" : null,
-  "tipo" : "SEMANAL"
-} ]
