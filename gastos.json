@@ -1,57 +1,49 @@
 [ {
   "id" : 0,
-  "descripcion" : "Desayuno en cafetería (con tarjeta)",
-  "cantidad" : 4.5,
-  "fecha" : "2022-01-03",
+  "descripcion" : "Tren",
+  "cantidad" : 100.0,
+  "fecha" : "2026-01-05",
   "categoria" : {
-    "tipo" : "Comida"
+    "tipo" : "Transporte"
   }
 }, {
   "id" : 1,
-  "descripcion" : "Bocadillo y refresco (efectivo)",
-  "cantidad" : 5.25,
-  "fecha" : "2022-02-26",
+  "descripcion" : "compra",
+  "cantidad" : 60.0,
+  "fecha" : "2026-01-05",
   "categoria" : {
-    "tipo" : "Comida"
+    "tipo" : "Alimentación"
   }
 }, {
   "id" : 2,
-  "descripcion" : "Café y bollería (efectivo)",
-  "cantidad" : 3.2,
-  "fecha" : "2022-02-21",
-  "categoria" : {
-    "tipo" : "Comida"
-  }
-}, {
-  "id" : 3,
-  "descripcion" : "zelda botw",
+  "descripcion" : "Concierto",
   "cantidad" : 80.0,
   "fecha" : "2026-01-05",
   "categoria" : {
     "tipo" : "Entretenimiento"
   }
 }, {
-  "id" : 4,
-  "descripcion" : "Desayuno en cafetería (con tarjeta)",
-  "cantidad" : 4.5,
-  "fecha" : "2022-01-03",
+  "id" : 3,
+  "descripcion" : "avion",
+  "cantidad" : 50.0,
+  "fecha" : "2026-01-21",
   "categoria" : {
-    "tipo" : "Comida"
+    "tipo" : "Transporte"
+  }
+}, {
+  "id" : 4,
+  "descripcion" : "Compra",
+  "cantidad" : 120.0,
+  "fecha" : "2026-01-13",
+  "categoria" : {
+    "tipo" : "Alimentación"
   }
 }, {
   "id" : 5,
-  "descripcion" : "Bocadillo y refresco (efectivo)",
-  "cantidad" : 5.25,
-  "fecha" : "2022-02-26",
+  "descripcion" : "playstation5",
+  "cantidad" : 200.0,
+  "fecha" : "2026-01-18",
   "categoria" : {
-    "tipo" : "Comida"
-  }
-}, {
-  "id" : 6,
-  "descripcion" : "Café y bollería (efectivo)",
-  "cantidad" : 3.2,
-  "fecha" : "2022-02-21",
-  "categoria" : {
-    "tipo" : "Comida"
+    "tipo" : "Entretenimiento"
   }
 } ]
