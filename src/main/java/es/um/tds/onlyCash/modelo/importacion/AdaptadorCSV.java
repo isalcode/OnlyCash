@@ -15,7 +15,6 @@ public class AdaptadorCSV implements IImportador{
 
 
 	private LectorCSV lector;
-	private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("M/d/yyyy H:m");
 	
 	public AdaptadorCSV() {
         this.lector = new LectorCSV();
