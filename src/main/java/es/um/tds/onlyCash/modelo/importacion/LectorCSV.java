@@ -1,36 +1,78 @@
 package es.um.tds.onlyCash.modelo.importacion;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collections;
+import java.nio.file.Files;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.LinkedList;
 import java.util.List;
+
+import es.um.tds.onlyCash.modelo.Categoria;
+import es.um.tds.onlyCash.modelo.Gasto;
+import es.um.tds.onlyCash.persistencia.RepositorioCategorias;
 
 public class LectorCSV {
 	
-	public List<String[]> leerFicheroCSV(File fichero) {
-        if (fichero == null || !fichero.exists()) {
-            return Collections.emptyList();
-        }
-
-        List<String[]> filas = new ArrayList<>();
-
-        try (BufferedReader br = new BufferedReader(new FileReader(fichero))) {
-            String linea;
-            br.readLine(); 
-            
-            while ((linea = br.readLine()) != null) {
-                if (linea.trim().isEmpty()) continue;
+	private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("M/d/yyyy H:m");
+	
+	public List<Gasto> leerFicheroCSV(File fichero) {
+		
+		List<Gasto> gastosImportados = new LinkedList<>();
+		RepositorioCategorias repoCategorias = RepositorioCategorias.getInstancia();
+		
+		
+		try {
+			List<String> lineas = Files.readAllLines(fichero.toPath());
+			
+			//  1 para saltar cabecera
+			for(int i=1; i<lineas.size(); i++) {
+				String linea = lineas.get(i);
+				if(linea.trim().isEmpty()) continue;
+				
+				String[] campos = linea.split(",");
+				if(campos.length < 7) continue;
+				
+				String fechaStr = campos[0].trim();
+                String cuenta = campos[1].trim();
+                String metodoPago = campos[2].trim();
+                String nombreCategoria = campos[3].trim(); 
+                String nota = campos[4].trim();
+                String pagador = campos[5].trim();
+                String cantidadStr = campos[6].trim();
                 
-                String[] columnas = linea.split(","); 
-                filas.add(columnas);
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-            return Collections.emptyList();
-        }
-        return filas;
+                if(!pagador.equalsIgnoreCase("Me")) continue;
+                
+                LocalDate fecha;
+                try {
+                    fecha = LocalDate.parse(fechaStr, FORMATO_FECHA);
+                } catch (DateTimeParseException e) {
+                    continue; 
+                }
+                
+                Categoria categoria = repoCategorias.getCategoria(nombreCategoria);
+                if (categoria == null) continue; 
+                
+                String descripcion = nota + " (" + metodoPago + ")";
+                if (!cuenta.equalsIgnoreCase("Personal")) {
+                    descripcion += " [" + cuenta + "]";
+                }
+
+                double cantidad;
+                try {
+                    cantidad = Double.parseDouble(cantidadStr);
+                } catch (NumberFormatException e) {
+                    continue;
+                }
+
+                Gasto nuevoGasto = new Gasto(descripcion, categoria, cantidad, fecha);
+                gastosImportados.add(nuevoGasto);
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		
+		return gastosImportados;
     }
 }

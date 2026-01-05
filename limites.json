@@ -1,10 +1,1 @@
-[ {
-  "cantidad" : 200.0,
-  "id" : 0,
-  "superado" : false,
-  "categoria" : {
-    "tipo" : "Transporte"
-  },
-  "fechaSuperacion" : null,
-  "tipo" : "MENSUALCATEGORIA"
-} ]
+[ ]

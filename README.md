@@ -109,19 +109,19 @@ Este diagrama de interacción representa la historia de usuario sobre la creaci�
 
 <img src="imagenes/diagramaInteraccion.png">
 
-## Arquitectura de la aplicación
+# Arquitectura de la aplicación
 
 La aplicación ha sido diseñada siguiendo el patrón arquitectónico de Modelo-Vista-Controlador. Este nos permite una clara separación de responsabilidades, lo que facilita el mantenimiento y la posible expansión de las utilidades de la aplicación en un futuro.
 
-### Modelo
+## Modelo
 
 Esta parte encapsula la lógica de y las reglas, así como la gestión de datos. Este es completamente independiente a la interfaz de usuario.
 
-### Vista
+## Vista
 
 Se encarga de mostrar los datos al usuario y de capturar las acciones de este para tratar los datos de la manera correspondiente.
 
-### Controlador
+## Controlador
 
 Actúa como intermediario entre el modelo y la vista. La clase ControladordeModelo se asegura de realizar todas las acciones que solicita la vista, no permitiendo que esta manipule los datos directamente.
 
@@ -129,28 +129,70 @@ Actúa como intermediario entre el modelo y la vista. La clase ControladordeMode
 
 A lo largo del desarrollo de la aplicación han surgido varios problemas que hemos solucionado utilizando los siguientes patrones de diseño.
 
-# Singleton
+### Singleton
 
 Utilizado para asegurarnos de existe una única instancia de los componentes centrales, proporcionando un punto de acceso global a ellos.
 Usado en: Controlador, Repositorios y Factorias.
 Este patrón nos asegura la consistencia de datos en toda la aplicación.
 
-# Repositorio
+### Repositorio
 
 Para desacoplar la lógica de negocio de la persistencia de datos. Se utiliza una interfaz repositorio padre y una interfaz hija para cada tipo de repositorio. Nos permite cambiar el método de persitencia de JSOn a cualquier otro fácilmente.
 
-# Adaptador
+### Adaptador
 
 Utilizado en la importación de datos, permitiendonos importar gastos desde ficheros de distintos formatos y también habilitando la extensión a nuevos formatos en el futuro. La clase LectorCSV se encarga de leer los datos del fichero y pasarselos al adaptador que es el que convierte estos en objetos Gasto que son los que maneja nuestro sistema.
 
-# Factoria
+### Factoria
 
 Utilizado para los comando, limites y adaptadores de importación. El trabajo de estas es devolver un objeto de la clase adecuada segun lo que se le pida, por ejemplo según el comando que introduce el usuario en la consola.
 
-# Estrategia
+### Estrategia
 
 Utilizado en la gestión de los limites de gastos. El sistema trata a todos los limites de la misma forma por la interfaz ILimite, pero cada tipo de limite tiene un algoritmo disinto para calcular si ha sido superado. Esto nos permite tambien añadir limites de otro tipo en el futuro.
 
-# Command
+### Command
 
 Todas las clases comando implementan la interfaz IComando e implementan el método ejecutar de manera independiente. Esto nos evita tener un switch enorme para cada posible comando del sistema y además, si en el futuro queremos añadir nuevos comandos solo tendríamos que crear la clase correspondiente e implementar el método ejecutar, sin tener que cambiar nada del código ya existente. 
+
+
+
+## Manual de usuario
+
+Al abrir la aplicación lo primero que veremos será la ventana Home, en esta ventana veremos 4 secciones. La primera, en la parte superior, es común es a todas las ventanas de la aplicación y aqui encontramos los 4 botones para navegar entre cada ventana. A continuación en la parte central tenemos la sección principal, aquí encontramos lo necesario para añadir un gasto Indicando la cantidad, fecha, categoría y descripción de este, rellenando los campos pertinentes y pulsando el botón "Añadir" para confirmar. Además junto al botón de añadir se encuentra el botón "Importar", que nos permitirá elegir un fichero del que importar gastos. Adicionalmente, junto al selector de categoría, tenemos la opción de crear una nueva categoría, escribiendo el nombre de esta y presionando el botón "+".
+
+
+<img src="imagenes/Home.png">
+ 
+
+En la parte dereecha, encontramos el filtro de búsqueda. En esta sección tenemos varias opciones para filtar los gastos existentes. Tenemos unas casillas que podemos marcar para elegir las categorías o meses de los que queremos ver los gastos. Además encontramos dos selectores de fechas, que nos permiten filtrar los gastos registrados entre esas dos fechas. Si pulsamos el boton de "Filtrar". Si presionamos este sin aplicar ningún filtro aparecerán todos los gastos que tengamos registrados.
+
+
+<img src="imagenes/filtro.png">
+ 
+
+En la imagen de abajo podemos ver un ejemplo en el que estamos filtrando los gastos que pertenecen a la categoría entretenimiento y se registraron en enero. Si nos fijamos en los resultados podemos observar que para cada gasto aparecen dos botones. "Borrar" que elimina el gasto y "Editar" que nos abrirá una ventana en la que podremos editar cualquier campo del gasto seleccionado.
+
+<img src="imagenes/filtro2.png">
+ 
+
+ En esta ventana de edición tendremos 4 campos con los valores actuales del gasto seleccionado y se nos dará la opción de modificar cualquiera de ellos. Al presionar el botón "Guardar" se confirmarán los cambios si existen.
+
+<img src="imagenes/editar.png">
+
+
+Para terminar con la ventan Home, en la parte izquierda encontramos la sección de gestón de limites. Empezando por abajo, aquí es donde crearemos nuestros limites. Podemos elegir si será de tipo mensual o semanal, estipular una cantidad para el límite y opcionalmente, asignarle una categoría a este.
+
+<img src="imagenes/limites.png">
+
+Una vez hayamos creado algún limite, estos aparecerán en el cuadro "Límites creados", aquí, igual que con los gastos, para cada límite aparecerá un botón de borrar que eliminará este del sistema.
+
+<img src="imagenes/lim2.png">
+
+Si superamos la cantidad estipulada por alguno de los límites, bajo las condiciones de este (temporal o de categoria) el sistema lanzará una alerta al usuario avisando de que se ha superado un limite, tras esto, en el apartado "Historia de notificaciones" podremos ver una notificacion por cada limite que se haya superado.
+
+
+<img src="imagenes/alerta.png">
+<img src="imagenes/lim3.png">
+
+

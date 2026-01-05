@@ -1,49 +1,25 @@
 [ {
   "id" : 0,
-  "descripcion" : "Tren",
-  "cantidad" : 100.0,
-  "fecha" : "2026-01-05",
+  "descripcion" : "Desayuno en cafetería (con tarjeta)",
+  "cantidad" : 4.5,
+  "fecha" : "2022-01-03",
   "categoria" : {
-    "tipo" : "Transporte"
+    "tipo" : "Comida"
   }
 }, {
   "id" : 1,
-  "descripcion" : "compra",
-  "cantidad" : 60.0,
-  "fecha" : "2026-01-05",
+  "descripcion" : "Bocadillo y refresco (efectivo)",
+  "cantidad" : 5.25,
+  "fecha" : "2022-02-26",
   "categoria" : {
-    "tipo" : "Alimentación"
+    "tipo" : "Comida"
   }
 }, {
   "id" : 2,
-  "descripcion" : "Concierto",
-  "cantidad" : 80.0,
-  "fecha" : "2026-01-05",
+  "descripcion" : "Café y bollería (efectivo)",
+  "cantidad" : 3.2,
+  "fecha" : "2022-02-21",
   "categoria" : {
-    "tipo" : "Entretenimiento"
-  }
-}, {
-  "id" : 3,
-  "descripcion" : "avion",
-  "cantidad" : 50.0,
-  "fecha" : "2026-01-21",
-  "categoria" : {
-    "tipo" : "Transporte"
-  }
-}, {
-  "id" : 4,
-  "descripcion" : "Compra",
-  "cantidad" : 120.0,
-  "fecha" : "2026-01-13",
-  "categoria" : {
-    "tipo" : "Alimentación"
-  }
-}, {
-  "id" : 5,
-  "descripcion" : "playstation5",
-  "cantidad" : 200.0,
-  "fecha" : "2026-01-18",
-  "categoria" : {
-    "tipo" : "Entretenimiento"
+    "tipo" : "Comida"
   }
 } ]

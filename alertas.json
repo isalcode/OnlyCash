@@ -1,0 +1,10 @@
+[ {
+  "cantidad" : 150.0,
+  "id" : 0,
+  "superado" : true,
+  "categoria" : {
+    "tipo" : "Entretenimiento"
+  },
+  "fechaSuperacion" : "2026-01-05",
+  "tipo" : "MENSUALCATEGORIA"
+} ]
