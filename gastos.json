@@ -1,0 +1,33 @@
+[ {
+  "id" : 0,
+  "descripcion" : "sadsa",
+  "cantidad" : 421.0,
+  "fecha" : "2026-01-05",
+  "categoria" : {
+    "tipo" : "Transporte"
+  }
+}, {
+  "id" : 1,
+  "descripcion" : "asd",
+  "cantidad" : 321.0,
+  "fecha" : "2026-01-05",
+  "categoria" : {
+    "tipo" : "Transporte"
+  }
+}, {
+  "id" : 2,
+  "descripcion" : "asd",
+  "cantidad" : 213.0,
+  "fecha" : "2026-01-05",
+  "categoria" : {
+    "tipo" : "Transporte"
+  }
+}, {
+  "id" : 3,
+  "descripcion" : "asdas",
+  "cantidad" : 213.0,
+  "fecha" : "2026-01-05",
+  "categoria" : {
+    "tipo" : "Transporte"
+  }
+} ]

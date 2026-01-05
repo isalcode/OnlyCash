@@ -67,9 +67,4 @@ public class Gasto {
 	public void setCategoria(Categoria categoria) {
 		this.categoria = categoria;
 	}
-	
-	
-	
-	
-
 }
