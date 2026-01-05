@@ -2,9 +2,8 @@ package es.um.tds.onlyCash.vista;
 
 import java.io.IOException;
 
-
-import es.um.tds.onlyCash.controlador.comandos.FactoriaComandos;
-import es.um.tds.onlyCash.controlador.comandos.IComando;
+import es.um.tds.onlyCash.comandos.FactoriaComandos;
+import es.um.tds.onlyCash.comandos.IComando;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.KeyCode;

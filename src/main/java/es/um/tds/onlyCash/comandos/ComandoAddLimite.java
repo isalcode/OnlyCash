@@ -1,4 +1,4 @@
-package es.um.tds.onlyCash.controlador.comandos;
+package es.um.tds.onlyCash.comandos;
 
 import es.um.tds.onlyCash.controlador.ControladorDeModelo;
 

@@ -1,4 +1,4 @@
-package es.um.tds.onlyCash.controlador.comandos;
+package es.um.tds.onlyCash.comandos;
 
 import java.io.File;
 import java.util.List;

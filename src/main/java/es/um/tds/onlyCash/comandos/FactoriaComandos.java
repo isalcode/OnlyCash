@@ -1,4 +1,4 @@
-package es.um.tds.onlyCash.controlador.comandos;
+package es.um.tds.onlyCash.comandos;
 
 import java.util.HashMap;
 import java.util.Map;

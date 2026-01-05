@@ -1,4 +1,4 @@
-package es.um.tds.onlyCash.controlador.comandos;
+package es.um.tds.onlyCash.comandos;
 
 public class ComandoAyuda implements IComando {
     @Override
