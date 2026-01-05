@@ -207,6 +207,32 @@ La ventana Estadisticas muestra un resumen de los gastos registrados en el sitem
 
 ### Ventana Cuentas Compartidas
 
-En la ventana de cuentas compartidas, en la parte inferior izquierda encontramos la lista de las cuentas compartidas creadas y junto a cada una de ellas dos botones "Borrar" que eliminará la cuenta correspondiente y"Abrir", que nos permitirá visualizar en la parte derecha de la ventana el saldo de todos los integrantes de esta así como añadir un gasto seleccionando una cantidad y 
+En la ventana de cuentas compartidas, en la parte inferior izquierda encontramos la lista de las cuentas compartidas creadas y junto a cada una de ellas dos botones "Borrar" que eliminará la cuenta correspondiente y"Abrir", que nos permitirá visualizar en la parte derecha de la ventana el saldo de todos los integrantes de esta así como añadir un gasto seleccionando una cantidad y un integrante.
+
+Cada vez que se añada un gasto se calcula que cantidad debe/le deben a cada integrante, muy útil para cuando es una persona la que paga en un restaurante, viaje, regalo, etc.
+
+Para crear una cuenta ponemos un nombre en el campo de texto y le asignamos (o no) un porcentaje. Cuando hayamos metido esos datos le damos a "+" y cuando ya hayamos añadido a todos los integrantes le damos a crear cuenta.
+
+Aquí tenemos 2 posibles opciones de creación de la cuenta:
+- Podemos asignar a todos los integrantes un porcentaje personalizado e ir viendo el porcentaje restante que queda por asignar a la derecha.
+- O bien se puede directamente sólo escribir los nombres de las personas y la propia aplicación hará una asignación de porcentajes igual para todos, es decir si hay 4 integrantes asignará 25% a todos.
 
 <img src="imagenes/CC.png">
+
+<img src="imagenes/CC1.png">
+
+Abajo muestro un ejemplo de una cuenta tras darle al botón "Abrir" y meterle un gasto de 30€ a nombre de Isa:
+
+<img src="imagenes/CC2.png">
+
+En este caso a Isa le deben 21€, por ello su saldo es ese y aparece en verde por ser en positivo, mientras que, Lucas debe 12€, que aparece en rojo y en negativo.
+
+## Ventana Consola 
+
+Si se prefiere utilizar una interfaz similar a la de la consola de cualquier sistema operativo, simplemente hay que acceder a la ventana "Consola" y teclear los comandos correspondientes a lo que se quiera hacer.
+
+Para tener una visión general de la funcionalidad que ofrece la consola debe escribir el comando "ayuda" y se mostrarán en la pantalla todos los comandos y su función, así como sus parámetros.
+
+<img src="imagenes/Consola.png">
+
+Aquí muestro un ejemplo de uso de algunos comandos:

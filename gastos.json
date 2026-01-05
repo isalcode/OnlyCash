@@ -22,4 +22,12 @@
   "categoria" : {
     "tipo" : "Comida"
   }
+}, {
+  "id" : 0,
+  "descripcion" : "churus",
+  "cantidad" : 30.0,
+  "fecha" : "2026-01-05",
+  "categoria" : {
+    "tipo" : "Gato"
+  }
 } ]

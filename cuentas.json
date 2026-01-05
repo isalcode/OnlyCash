@@ -1,11 +1,35 @@
 [ {
   "id" : 0,
   "saldos" : {
-    "Pablo" : 0.0,
-    "Isabel" : 0.0
+    "Isa" : 21.0,
+    "Sofia" : -3.0,
+    "Lucas" : -12.0,
+    "Juan" : -6.0
   },
   "porcentajes" : {
-    "Pablo" : 50.0,
-    "Isabel" : 50.0
+    "Lucas" : 40.0,
+    "Juan" : 20.0,
+    "Isa" : 30.0,
+    "Sofia" : 10.0
+  }
+}, {
+  "id" : 1,
+  "saldos" : {
+    "Isa" : 0.0,
+    "Lucia" : 0.0
+  },
+  "porcentajes" : {
+    "Isa" : 50.0,
+    "Lucia" : 50.0
+  }
+}, {
+  "id" : 2,
+  "saldos" : {
+    "A" : 0.0,
+    "L" : 0.0
+  },
+  "porcentajes" : {
+    "L" : 20.0,
+    "A" : 80.0
   }
 } ]
