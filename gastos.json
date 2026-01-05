@@ -22,4 +22,12 @@
   "categoria" : {
     "tipo" : "Comida"
   }
+}, {
+  "id" : 3,
+  "descripcion" : "das",
+  "cantidad" : 150.0,
+  "fecha" : "2026-01-05",
+  "categoria" : {
+    "tipo" : "Transporte"
+  }
 } ]

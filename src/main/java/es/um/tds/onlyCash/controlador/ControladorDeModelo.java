@@ -96,11 +96,14 @@ public class ControladorDeModelo {
 	//Método para borrar gasto
 	public void borrarGasto(int idGasto) {
 		Gasto gasto = repositorioGastos.buscarGastoPorId(idGasto);
-		Categoria cat = gasto.getCategoria();
-		cat.borrarGasto(gasto);
-		repositorioGastos.remove(gasto);
+		if(gasto!=null) {
+			Categoria cat = gasto.getCategoria();
+			cat.borrarGasto(gasto);
+			repositorioGastos.remove(gasto);
+		
+		}
 	}
-	
+		
 	//Método para crear nuevas categorias
 	public boolean addNuevaCategoria(String nombreCategoria) {
 		String nombreLimpio = nombreCategoria.trim();
