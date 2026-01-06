@@ -113,7 +113,7 @@ Esta parte encapsula la lógica y las reglas, así como la gestión de datos. Es
 
 ### Vista
 
-Formada por las clases HomeController, ConsolaController, EstadisticasController, EditarGastoController y CuentasCompController. Se encargan de darle funcionalidad a los botones de la interfaz para hacer la aplicación interactiva y que una acción del usuario desemboque en el comportamiento deseado de esta. No accede a los objetos de negocio, tan solo llama al controlador invocando al método correspondiente según qué evento haya ocurrido.
+Formada por las clases HomeController, ConsolaController, EstadisticasController, EditarGastoController y CuentasCompController. Se encargan de darle funcionalidad a los botones de la interfaz para hacer la aplicación interactiva y que una acción del usuario desemboque en el comportamiento deseado de este. No accede a los objetos de negocio, tan solo llama al controlador invocando al método correspondiente según qué evento haya ocurrido.
 
 ### Controlador
 
