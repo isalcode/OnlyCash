@@ -117,7 +117,12 @@ Formada por las clases HomeController, ConsolaController, EstadisticasController
 
 ### Controlador
 
-Actúa como intermediario entre el modelo y la vista. La clase ControladorDeModelo se asegura de realizar todas las acciones que solicita la vista, no permitiendo que esta manipule los datos directamente, cumpliéndose así el Patrón Experto.
+Actúa como intermediario entre el modelo y la vista. La clase ControladorDeModelo se asegura de realizar todas las acciones que solicita la vista, no permitiendo que esta manipule los datos directamente, cumpliéndose así el Patrón Experto. 
+
+
+## Decisiones de diseño
+
+Algunas de las decisiones de diseño más importantes son que a la hora de importar gastos, solo se importarán los gastos cuya categoría ya exista en el sistema, y los gastos pertenecientes a cuentas compartidas serán ignorados a no ser que el pagador sea "Me". Otras decisiones a tener cuenta son que para la realizacion del diseño gráfico del calendario de gastos y para la consola no se ha utilizado ninguna librería adicional. En cuanto al funcionamiento de la consola, hemos decidido no añadir funcionalidad relacionada con las cuentas compartidas ya que considerabamos que los comandos serian complejos y poco intuitivos.
 
 ## Patrones de diseño usados
 
@@ -155,7 +160,7 @@ Todas las clases comando implementan la interfaz IComando e implementan el méto
 
 ### Ventana Home
 
-Al abrir la aplicación lo primero que veremos será la ventana Home, en esta ventana veremos 4 secciones. La primera, en la parte superior, es común es a todas las ventanas de la aplicación y aqui encontramos los 4 botones para navegar entre cada ventana. A continuación en la parte central tenemos la sección principal, aquí encontramos lo necesario para añadir un gasto Indicando la cantidad, fecha, categoría y descripción de este, rellenando los campos pertinentes y pulsando el botón "Añadir" para confirmar. Además junto al botón de añadir se encuentra el botón "Importar", que nos permitirá elegir un fichero del que importar gastos. Adicionalmente, junto al selector de categoría, tenemos la opción de crear una nueva categoría, escribiendo el nombre de esta y presionando el botón "+".
+Al abrir la aplicación lo primero que veremos será la ventana Home, en esta ventana veremos 4 secciones. La primera, en la parte superior, es común es a todas las ventanas de la aplicación y aqui encontramos los 4 botones para navegar entre cada ventana. A continuación en la parte central tenemos la sección principal, aquí encontramos lo necesario para añadir un gasto Indicando la cantidad, fecha, categoría y descripción de este, rellenando los campos pertinentes y pulsando el botón "Añadir" para confirmar. Además junto al botón de añadir se encuentra el botón "Importar", que nos permitirá elegir un fichero del que importar gastos. Adicionalmente, junto al selector de categoría, tenemos la opción de crear una nueva categoría, escribiendo el nombre de esta y presionando el botón "+" y junto a este, existe la posibilidad de borrar una categoría del sistema, seleccionandola y presionando el botón con el icono de papelera.
 
 
 <img src="imagenes/Home.png">
