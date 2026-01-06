@@ -1,0 +1,11 @@
+[ {
+  "id" : 0,
+  "saldos" : {
+    "Pablo" : 0.0,
+    "Isa" : 0.0
+  },
+  "porcentajes" : {
+    "Pablo" : 50.0,
+    "Isa" : 50.0
+  }
+} ]

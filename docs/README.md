@@ -1,8 +1,8 @@
 # PROYECTO TDS: GESTIÓN DE GASTOS
 
-Isabel María Salcedo de Vicente || email: imaria.salcedo@um.es
+Isabel María Salcedo de Vicente || email: imaria.salcedo@um.es || Subgrupo 3.4
 
-Pablo Martínez Rodríguez || email: p.martinezrodriguez1@um.es
+Pablo Martínez Rodríguez || email: p.martinezrodriguez1@um.es || Subgrupo 3.3
 
 ## Introducción
 
@@ -10,11 +10,13 @@ En este documento presentamos la documentación para el proyecto de la asignatur
 
 A continuación, repasaremos algunos aspectos del proyecto fundamentales para su diseño y estructura, así como una explicación de las decisiones más importantes tomadas durante la realización, y terminaremos con un manual de usuario donde especificaremos el uso de la aplicación para que resulte sencillo e intuitivo.
 
+Para ejecutar la aplicación simplemente desde Eclipse, en el paquete es.um.tds, damos click derecho a "App.java" y le damos a "Run as Java Application"
+
 ## Diagrama UML
 
 Diagramas de clases UML sencillo incluyendo clases del modelo y repositorios.
 
-<img src="imagenes/UML.png">
+<img src="imagenes/finalUML.png">
 
 ## Historias de usuario
 
@@ -107,11 +109,11 @@ La aplicación ha sido diseñada siguiendo el patrón arquitectónico de Modelo-
 
 ### Modelo
 
-Esta parte encapsula la lógica de y las reglas, así como la gestión de datos. Este es completamente independiente a la interfaz de usuario.
+Esta parte encapsula la lógica y las reglas, así como la gestión de datos. Este es completamente independiente a la interfaz de usuario. Lo conforman las clases Gasto, Categoría, Limite, CuentaCompartida y los importadores. Estas entidades conforman la lógica de negocio y son la base del funcionamiento de la aplicación.
 
 ### Vista
 
-Se encarga de mostrar los datos al usuario y de capturar las acciones de este para tratar los datos de la manera correspondiente.
+Formada por las clases HomeController, ConsolaController, EstadisticasController, EditarGastoController y CuentasCompController. Se encargan de darle funcionalidad a los botones de la interfaz para hacer la aplicación interactiva y que una acción del usuario desemboque en el comportamiento deseado de esta. No accede a los objetos de negocio, tan solo llama al controlador invocando al método correspondiente según qué evento haya ocurrido.
 
 ### Controlador
 
@@ -225,7 +227,7 @@ Si se prefiere utilizar una interfaz similar a la de la consola de cualquier sis
 
 Para tener una visión general de la funcionalidad que ofrece la consola debe escribir el comando "ayuda" y se mostrarán en la pantalla todos los comandos y su función, así como sus parámetros.
 
-<img src="imagenes/Consola.png">
+<img src="imagenes/Cayuda.png">
 
 Aquí muestro un ejemplo de uso de algunos comandos:
 

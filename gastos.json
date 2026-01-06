@@ -1,9 +1,17 @@
 [ {
   "id" : 0,
-  "descripcion" : "churus",
-  "cantidad" : 30.0,
+  "descripcion" : "muchos churus",
+  "cantidad" : 32.0,
   "fecha" : "2026-01-05",
   "categoria" : {
     "tipo" : "Gato"
+  }
+}, {
+  "id" : 1,
+  "descripcion" : "taxi a casa",
+  "cantidad" : 10.0,
+  "fecha" : "2026-01-06",
+  "categoria" : {
+    "tipo" : "Transporte"
   }
 } ]

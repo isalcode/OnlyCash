@@ -14,9 +14,8 @@ public class ComandoAddGasto implements IComando {
 
     @Override
     public String ejecutar(String[] args) {
-        // Aceptamos 4 parámetros (sin fecha) O 5 parámetros (con fecha)
-        // args[0] es el nombre del comando "addgasto"
-        if (args.length < 4 || args.length > 5) {
+        //comprobación número de argumentos
+        if (args.length < 4) {
             return "USO: addgasto [Cantidad] [Categoria] [Descripción] (Opcional: [dd/MM/yyyy])";
         }
 
@@ -25,7 +24,49 @@ public class ComandoAddGasto implements IComando {
             double cantidad = Double.parseDouble(cantidadString);
             
             String cat = args[2];
-            String descripcion = args[3];
+         //descripción entrecomillada
+            String descripcion;
+            int indiceSiguienteArgumento;
+
+            if (args[3].startsWith("\"")) {
+                // Caso: Descripción entrecomillada
+                StringBuilder sb = new StringBuilder();
+                boolean comillaCierreEncontrada = false;
+                int i = 3;
+
+                for (; i < args.length; i++) {
+                    sb.append(args[i]);
+                    if (args[i].endsWith("\"")) {
+                        comillaCierreEncontrada = true;
+                        i++; 
+                        break;
+                    }
+                    sb.append(" ");
+                }
+
+                if (!comillaCierreEncontrada) {
+                    return "Error: La descripción comienza con comillas pero no se encontró la comilla de cierre.";
+                }
+
+                String rawDesc = sb.toString();
+                // Protección por si el string es solo una comilla (ej. error de input)
+                if (rawDesc.length() < 2) { 
+                    return "Error: Formato de descripción incorrecto.";
+                }
+                
+                // Quitamos las comillas del principio y del final
+                descripcion = rawDesc.substring(1, rawDesc.length() - 1);
+                indiceSiguienteArgumento = i;
+
+            } else {
+                descripcion = args[3];
+                indiceSiguienteArgumento = 4;
+            }
+
+            // comprobar que la descripción no esté vacía
+            if (descripcion == null || descripcion.trim().isEmpty()) {
+                return "Error: La descripción del gasto no puede estar vacía.";
+            }
             
 
             
@@ -37,7 +78,7 @@ public class ComandoAddGasto implements IComando {
             LocalDate fecha;
             
             if (args.length == 5) {
-                String fechaString = args[4];
+                String fechaString = args[indiceSiguienteArgumento];
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
                 fecha = LocalDate.parse(fechaString, formatter);
             } else {
